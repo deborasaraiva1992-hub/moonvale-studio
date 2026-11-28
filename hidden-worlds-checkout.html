@@ -313,6 +313,13 @@ footer::before{opacity:.08;animation-duration:24s;}
   .glimpse-btn{padding:clamp(8px,1.2vw,13px) clamp(14px,2.2vw,22px);}
   .glimpse-btn{font-size:clamp(.7rem,1.05vw,.9rem);}
 }
+/* Wider desktop screens: the parchment card grows a lot while this
+   paragraph stayed capped at a small size, leaving it looking tiny and
+   leaving empty space below it. Let it scale up further here, since
+   there's comfortably enough room in the card at these widths. */
+@media(min-width:1440px){
+  .glimpse-copy{font-size:clamp(1.1rem,1.5vw,1.55rem);line-height:1.4;}
+}
 
 /* PIECE 4 — FINAL ICON STRIP (code-built, no artwork) */
 .final-bar{border-top:1px solid rgba(216,192,138,.15);border-bottom:1px solid rgba(216,192,138,.15);padding:clamp(24px,4vw,40px) clamp(20px,4vw,48px);display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,3vw,40px);max-width:1300px;margin:0 auto;}
