@@ -815,6 +815,10 @@ footer::before{opacity:.08;animation-duration:24s;}
   .collection-card:hover .collection-card-label,.collection-card:focus-visible .collection-card-label{opacity:1;transform:translateY(0);}
 }
 @media(max-width:600px){.collection-card-label{font-size:1.05rem;bottom:16%;}}
+
+/* Raise the hero title/tagline/description block a bit on mobile only,
+   per request — desktop and tablet are untouched. */
+@media(max-width:600px){.hero-content{margin-top:clamp(-154px,calc(-28vw - 22px),-90px)!important;}}
 </style>
 </head>
 <body>
