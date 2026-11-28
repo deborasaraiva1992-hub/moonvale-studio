@@ -574,6 +574,12 @@ footer::before{opacity:.08;animation-duration:24s;}
     });
   });
   if(skipIntro){pt.classList.add('hide');}else{setTimeout(()=>{pt.classList.add('hide');},2800);}
+  window.addEventListener('pageshow',e=>{
+    if(e.persisted){
+      pt.classList.add('ready');
+      pt.classList.add('hide');
+    }
+  });
 })();
 </script>
 <script>

@@ -1040,6 +1040,12 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:-1;ba
     });
   });
   if(skipIntro){pt.classList.add('hide');}else{setTimeout(()=>{pt.classList.add('hide');},2800);}
+  window.addEventListener('pageshow',e=>{
+    if(e.persisted){
+      pt.classList.add('ready');
+      pt.classList.add('hide');
+    }
+  });
 })();
 </script>
 <script>
