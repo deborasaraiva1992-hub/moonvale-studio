@@ -10,4 +10,5 @@ Standard to follow whenever a new region/lore page is created (e.g. from the Atl
 
 - On the map's banner popup (e.g. `.dyn-region` in atlas.html): add this icon near the existing close (✕) button, so the person can jump straight back to the map/Atlas view.
 - On the region's own full page (reached after clicking through from the banner): add the same icon, placed prominently (e.g. near the top nav or as a floating button), linking back to the Atlas map (`atlas.html` or the specific map section).
-- The user will supply a custom-designed world-map icon (generated via ChatGPT/image tool) for this button — use that icon once provided rather than a generic/placeholder icon. Ask if it hasn't been supplied yet when this becomes relevant.
+- Style: a **round** icon-only button, matching the site's existing circular icon buttons (language globe, music toggle, hamburger menu) — thin gold border, translucent dark background, no visible text label. Add a `title`/`aria-label` (e.g. "Back to map") for a hover tooltip and accessibility, rather than a persistent visible caption.
+- The user will supply a custom-designed, detailed/elaborate world-map icon (generated via ChatGPT/image tool) to go inside that round button — use that icon once provided rather than a generic/placeholder icon. Ask if it hasn't been supplied yet when this becomes relevant.
