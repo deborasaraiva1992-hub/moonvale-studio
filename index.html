@@ -817,8 +817,13 @@ footer::before{opacity:.08;animation-duration:24s;}
 @media(max-width:600px){.collection-card-label{font-size:1.05rem;bottom:16%;}}
 
 /* Raise the hero title/tagline/description block a bit on mobile only,
-   per request — desktop and tablet are untouched. */
-@media(max-width:600px){.hero-content{margin-top:clamp(-154px,calc(-28vw - 22px),-90px)!important;}}
+   per request — desktop and tablet are untouched. The CTA button and
+   scroll cue are pulled back down by the same amount so only the text
+   moves; they stay exactly where they were before this change. */
+@media(max-width:600px){
+  .hero-content{margin-top:clamp(-154px,calc(-28vw - 22px),-90px)!important;}
+  .hero-primary-cta{margin-top:22px!important;}
+}
 </style>
 </head>
 <body>
