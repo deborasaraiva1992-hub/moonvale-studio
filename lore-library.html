@@ -271,7 +271,7 @@ footer::before{opacity:.08;animation-duration:24s;}
 .ripple{position:absolute;border-radius:50%;background:rgba(216,192,138,.22);transform:scale(0);animation:rippleAnim .5s ease-out forwards;pointer-events:none;}
 @keyframes rippleAnim{to{transform:scale(3);opacity:0;}}
 
-.mobile-close{position:absolute;top:24px;right:32px;font-size:2rem;color:var(--gold);cursor:pointer;background:none;border:none;}
+.mobile-close{position:absolute;top:calc(24px + env(safe-area-inset-top));right:32px;font-size:2rem;color:var(--gold);cursor:pointer;background:none;border:none;}
 
 @keyframes socialCelestial{0%,100%{filter:brightness(1);transform:scale(1) rotate(0deg);}50%{filter:brightness(1.25);transform:scale(1.08) rotate(12deg);}}
 
@@ -410,7 +410,7 @@ footer::before{opacity:.08;animation-duration:24s;}
       <li><a href="about.html" data-i18n="nav.about">ABOUT</a></li>
       <li><div class="language-picker" id="navLanguagePicker"></div></li>
     </ul>
-    <div class="language-picker nav-mobile-picker" id="mobileLanguagePicker"></div>
+    <div class="language-picker nav-mobile-picker nav-mobile" id="mobileLanguagePicker"></div>
     <div class="hamburger" onclick="openMenu()"><span></span><span></span><span></span></div>
   </div>
 </nav>
