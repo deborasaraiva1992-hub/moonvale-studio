@@ -167,10 +167,12 @@ footer::before{opacity:.08;animation-duration:24s;}
 
 /* LORE SCENE (shared background behind hero + atlas banner + cards) */
 .lore-scene-wrap{position:relative;background-image:url(lore-library-scene-bg-v2.webp);background-size:100% auto;background-position:top center;background-repeat:no-repeat;background-color:#050816;}
+.lore-scene-section{padding-top:26px;padding-bottom:26px;}
+.lore-scene-section .section-header{margin-bottom:26px;}
 
 /* HERO */
 .hero{position:relative;width:100%;display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:calc(clamp(58px,6vw,76px) + env(safe-area-inset-top));}
-.lore-scene-hero{min-height:clamp(480px,46vw,680px);}
+.lore-scene-hero{min-height:clamp(340px,31vw,480px);}
 .hero-img-wrap{position:relative;width:100%;overflow:hidden;}
 .hero-img-wrap img{width:100%;height:auto;display:block;object-fit:contain;object-position:center top;}
 .hero-img-overlay{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(5,8,22,.18) 0%,rgba(5,8,22,.02) 40%,rgba(5,8,22,.78) 82%,rgba(5,8,22,1) 100%);}
