@@ -166,7 +166,7 @@ footer::before{opacity:.08;animation-duration:24s;}
 @media(max-width:430px){.footer-col h5{font-size:.5rem!important;letter-spacing:1px!important;}.footer-col ul li a{font-size:.62rem!important;}}
 
 /* LORE SCENE (shared background behind hero + atlas banner + cards) */
-.lore-scene-wrap{position:relative;background-image:url(lore-library-scene-bg.webp);background-size:100% auto;background-position:top center;background-repeat:no-repeat;background-color:#050816;}
+.lore-scene-wrap{position:relative;background-image:url(lore-library-scene-bg-v2.webp);background-size:100% auto;background-position:top center;background-repeat:no-repeat;background-color:#050816;}
 
 /* HERO */
 .hero{position:relative;width:100%;display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:calc(clamp(58px,6vw,76px) + env(safe-area-inset-top));}
@@ -222,21 +222,25 @@ footer::before{opacity:.08;animation-duration:24s;}
 .lore-hero-tagline{max-width:680px;margin:0 auto clamp(20px,3vw,34px);color:rgba(245,241,232,.78);font-size:clamp(1rem,1.6vw,1.28rem);font-style:italic;line-height:1.55;text-shadow:0 2px 18px rgba(0,0,0,.65);}
 
 /* LORE ARCHIVE GRID */
-.lore-grid{display:grid;grid-template-columns:repeat(4,1fr) 2.25fr;gap:20px;}
+.lore-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;}
 .cat-card-desc{font-size:.74rem;color:var(--dim);margin-top:6px;line-height:1.35;}
-.lore-premium-card{position:relative;border-radius:8px;overflow:hidden;border:1px solid rgba(216,192,138,.35);}
-.lore-premium-card img{width:100%;height:100%;object-fit:cover;display:block;}
-.lore-premium-text{position:absolute;left:51%;right:4%;top:32%;}
-.lore-premium-name{font-family:'Cinzel',serif;font-size:clamp(1rem,1.7vw,1.35rem);letter-spacing:4px;color:var(--gold-hi);text-shadow:0 0 20px rgba(245,217,127,.3);}
-.lore-premium-desc{font-size:.78rem;color:var(--dim);margin-top:8px;line-height:1.4;}
-.lore-premium-btn{position:absolute;left:51%;right:4%;top:83%;text-align:center;display:block;padding:9px 0;border:1px solid rgba(216,192,138,.4);border-radius:40px;font-family:'Cinzel',serif;font-size:.62rem;letter-spacing:2px;color:var(--gold);background:rgba(5,8,22,.45);opacity:.9;}
 @media(max-width:900px){
   .lore-grid{grid-template-columns:repeat(2,1fr);}
-  .lore-premium-card{grid-column:1/-1;aspect-ratio:3/2;}
-  .lore-premium-text{top:30%;}
 }
 @media(max-width:600px){
   .lore-grid{grid-template-columns:1fr;}
+}
+
+/* FORBIDDEN BESTIARY BANNER */
+.lore-bestiary-banner{position:relative;border-radius:8px;overflow:hidden;aspect-ratio:3/2;}
+.lore-bestiary-banner img{width:100%;height:100%;object-fit:cover;display:block;}
+.lore-bestiary-text{position:absolute;left:51%;right:4%;top:28%;text-align:left;}
+.lore-bestiary-title{font-family:'Cinzel',serif;font-size:clamp(1.3rem,3vw,2.2rem);letter-spacing:3px;color:var(--gold-hi);text-shadow:0 0 24px rgba(245,217,127,.35);margin-bottom:10px;}
+.lore-bestiary-desc{font-size:clamp(.8rem,1.3vw,1rem);color:var(--dim);font-style:italic;margin-bottom:clamp(14px,2vw,22px);}
+.lore-bestiary-btn{display:inline-flex;align-items:center;gap:8px;padding:clamp(10px,1.4vw,14px) clamp(20px,2.8vw,34px);border:1px solid rgba(216,192,138,.5);border-radius:40px;font-family:'Cinzel',serif;font-size:clamp(.6rem,1vw,.74rem);letter-spacing:2.2px;color:var(--gold);background:rgba(5,8,22,.5);}
+@media(max-width:600px){
+  .lore-bestiary-text{left:50%;right:3%;top:20%;}
+  .lore-bestiary-desc{display:none;}
 }
 
 /* ATLAS MINI BANNER */
@@ -463,6 +467,15 @@ footer::before{opacity:.08;animation-duration:24s;}
   </section>
 
   <section class="section fade-in lore-scene-section" id="lore-archive">
+    <div class="section-header">
+      <div class="section-ornament">
+        <span class="section-ornament-line"></span>
+        <span class="section-ornament-sym">✦</span>
+        <h2 class="section-title" data-i18n="lore.archive.title">EXPLORE THE ARCHIVE</h2>
+        <span class="section-ornament-sym">✦</span>
+        <span class="section-ornament-line"></span>
+      </div>
+    </div>
     <div class="lore-grid">
       <a href="regions.html" class="cat-card">
         <img src="lore-regions-card.webp" alt="" loading="lazy">
@@ -492,13 +505,16 @@ footer::before{opacity:.08;animation-duration:24s;}
           <p class="cat-card-desc" data-i18n="lore.cat.chronicles.desc">Events, eras and major happenings across the worlds.</p>
         </div>
       </a>
-      <div class="lore-premium-card">
-        <img src="lore-bestiary-card.webp" alt="" loading="lazy">
-        <div class="lore-premium-text">
-          <span class="lore-premium-name" data-i18n="lore.cat.bestiary.name">BESTIARY</span>
-          <p class="lore-premium-desc" data-i18n="lore.cat.bestiary.desc">The creatures, beasts and mythic beings of our worlds.</p>
-        </div>
-        <span class="lore-premium-btn" data-i18n="lore.cat.bestiary.cta">UNLOCK THE BESTIARY</span>
+    </div>
+  </section>
+
+  <section class="section fade-in lore-scene-section">
+    <div class="lore-bestiary-banner">
+      <img src="lore-bestiary-card.webp" alt="" loading="lazy">
+      <div class="lore-bestiary-text">
+        <h2 class="lore-bestiary-title" data-i18n="lore.bestiary.title">THE FORBIDDEN BESTIARY</h2>
+        <p class="lore-bestiary-desc" data-i18n="lore.bestiary.desc">Discover the creatures that dwell beyond the known realms.</p>
+        <span class="lore-bestiary-btn" data-i18n="lore.cat.bestiary.cta">🔒 UNLOCK THE BESTIARY</span>
       </div>
     </div>
   </section>
