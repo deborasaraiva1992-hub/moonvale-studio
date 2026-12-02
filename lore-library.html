@@ -178,6 +178,7 @@ footer::before{opacity:.08;animation-duration:24s;}
 .hero-img-overlay{position:absolute;inset:0;background:linear-gradient(to bottom,transparent 55%,rgba(5,8,22,1) 100%);}
 .hero-content{position:absolute;inset:0;top:calc(clamp(58px,6vw,76px) + env(safe-area-inset-top));margin:0 auto;padding:22% clamp(18px,5vw,72px) clamp(24px,4vw,52px);display:flex;flex-direction:column;justify-content:flex-start;align-items:center;max-width:min(640px,42%);pointer-events:none;}
 .lore-hero-badge{display:inline-block;font-family:'Cinzel',serif;font-size:clamp(.6rem,.95vw,.78rem);letter-spacing:3px;color:var(--gold);border:1px solid rgba(216,192,138,.45);border-radius:4px;padding:8px 18px;margin-bottom:clamp(16px,2.4vw,26px);background:rgba(5,8,22,.4);}
+.lore-hero-panel{display:flex;flex-direction:column;align-items:center;padding:28px 36px;border-radius:16px;background:rgba(5,8,22,.52);backdrop-filter:blur(3px);}
 .hero-title,.hero-subtitle,.lore-hero-tagline,.hero-primary-cta{pointer-events:auto;}
 .hero-eyebrow{font-family:'Cinzel',serif;font-size:.62rem;letter-spacing:6px;color:var(--gold);opacity:.85;margin-bottom:16px;}
 .hero-title{font-family:'Cinzel',serif;font-size:clamp(2.6rem,6.8vw,6.4rem);font-weight:400;letter-spacing:clamp(2px,.7vw,7px);line-height:1;margin-bottom:clamp(8px,1.2vw,14px);color:var(--gold-hi);text-shadow:0 0 50px rgba(245,217,127,.4),0 0 100px rgba(155,142,196,.15);}
@@ -448,11 +449,13 @@ footer::before{opacity:.08;animation-duration:24s;}
       <div class="hero-img-overlay"></div>
     </div>
     <div class="hero-content">
-      <span class="hero-eyebrow" data-i18n="lore.hero.the">THE</span>
-      <h1 class="hero-title" data-i18n="lore.hero.title">LORE LIBRARY</h1>
-      <span class="lore-hero-badge" data-i18n="lore.hero.subtitle">A REALM BETWEEN WORLDS</span>
-      <p class="lore-hero-tagline" data-i18n="lore.hero.tagline">The living archive of Ethernia and Fantasy, where worlds, memories and untold stories are preserved among the stars.</p>
-      <a href="#lore-archive" class="hero-primary-cta" data-i18n="lore.hero.cta">ENTER THE ARCHIVE</a>
+      <div class="lore-hero-panel">
+        <span class="hero-eyebrow" data-i18n="lore.hero.the">THE</span>
+        <h1 class="hero-title" data-i18n="lore.hero.title">LORE LIBRARY</h1>
+        <span class="lore-hero-badge" data-i18n="lore.hero.subtitle">A REALM BETWEEN WORLDS</span>
+        <p class="lore-hero-tagline" data-i18n="lore.hero.tagline">The living archive of Ethernia and Fantasy, where worlds, memories and untold stories are preserved among the stars.</p>
+        <a href="#lore-archive" class="hero-primary-cta" data-i18n="lore.hero.cta">ENTER THE ARCHIVE</a>
+      </div>
     </div>
   </section>
 
