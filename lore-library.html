@@ -193,7 +193,8 @@ footer::before{opacity:.08;animation-duration:24s;}
 /* SECTION BASE */
 .section{max-width:1400px;margin:0 auto;padding:0 48px;}
 .section-header{text-align:center;margin-bottom:50px;}
-.lore-scene-section .section-header{display:inline-block;margin-left:50%;transform:translateX(-50%);padding:14px 40px;border-radius:10px;background:rgba(5,8,22,.6);border:1px solid rgba(216,192,138,.5);box-shadow:0 0 24px rgba(216,192,138,.1),inset 0 0 18px rgba(216,192,138,.06);backdrop-filter:blur(3px);}
+.lore-scene-section .section-header{display:inline-block;margin-left:50%;transform:translateX(-50%);padding:18px 60px;background-image:url(lore-button-badge-2.webp);background-size:100% 100%;background-repeat:no-repeat;}
+.lore-scene-section .section-ornament-line,.lore-scene-section .section-ornament-sym{display:none;}
 .section-ornament{display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:12px;}
 .section-ornament-line{width:35px;height:1px;background:var(--gold);opacity:.4;}
 .section-ornament-sym{color:var(--gold);font-size:.85rem;opacity:.6;}
@@ -221,6 +222,7 @@ footer::before{opacity:.08;animation-duration:24s;}
 .cat-card:hover::before{left:150%;}
 
 .lore-btn-badge{background-image:url(lore-button-badge.webp);background-size:100% 100%;background-repeat:no-repeat;border:none!important;border-radius:0!important;}
+.lore-btn-badge-2{background-image:url(lore-button-badge-2.webp);background-size:100% 100%;background-repeat:no-repeat;border:none!important;border-radius:0!important;}
 .hero-primary-cta{display:inline-flex;align-items:center;justify-content:center;padding:clamp(14px,1.8vw,19px) clamp(32px,4vw,52px);font-family:'Cinzel',serif;font-size:clamp(.64rem,.8vw,.76rem);letter-spacing:3px;color:var(--gold-hi);text-decoration:none;transition:transform .25s,filter .25s;}
 .hero-primary-cta:hover{transform:translateY(-2px);border-color:var(--gold-hi);box-shadow:0 0 34px rgba(216,192,138,.24),0 14px 38px rgba(0,0,0,.34);}
 
@@ -241,7 +243,7 @@ footer::before{opacity:.08;animation-duration:24s;}
 .lore-bestiary-banner{position:relative;width:100vw;left:50%;transform:translateX(-50%);overflow:hidden;}
 .lore-bestiary-banner img{width:100%;height:auto;display:block;}
 .lore-bestiary-overlay{position:absolute;left:30%;right:24%;top:0;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;}
-.lore-bestiary-badge{display:inline-flex;align-items:center;gap:6px;font-family:'Cinzel',serif;font-size:clamp(.54rem,.85vw,.68rem);letter-spacing:2px;color:var(--gold-hi);border:1px solid rgba(216,192,138,.5);border-radius:40px;padding:5px 14px;margin-bottom:clamp(10px,1.6vw,16px);background:rgba(5,8,22,.55);}
+.lore-bestiary-badge{display:inline-flex;align-items:center;gap:6px;font-family:'Cinzel',serif;font-size:clamp(.54rem,.85vw,.68rem);letter-spacing:2px;color:var(--gold-hi);padding:10px 28px;margin-bottom:clamp(10px,1.6vw,16px);}
 .lore-bestiary-title{font-family:'Cinzel',serif;font-size:clamp(1.1rem,2.6vw,2rem);letter-spacing:2px;color:var(--gold-hi);text-shadow:0 2px 14px rgba(0,0,0,.9),0 0 30px rgba(155,142,196,.3);margin-bottom:10px;}
 .lore-bestiary-desc{font-size:clamp(.66rem,1vw,.85rem);color:rgba(245,241,232,.9);font-style:italic;margin-bottom:clamp(12px,1.8vw,20px);text-shadow:0 2px 8px rgba(0,0,0,.95);line-height:1.4;}
 .lore-bestiary-btn{display:inline-flex;align-items:center;gap:8px;padding:clamp(12px,1.6vw,16px) clamp(30px,3.8vw,48px);font-family:'Cinzel',serif;font-size:clamp(.6rem,1vw,.74rem);letter-spacing:2.2px;color:var(--gold);transition:transform .25s,filter .25s;}
@@ -467,7 +469,7 @@ footer::before{opacity:.08;animation-duration:24s;}
       <div class="lore-hero-panel">
         <span class="hero-eyebrow" data-i18n="lore.hero.the">THE</span>
         <h1 class="hero-title" data-i18n="lore.hero.title">LORE LIBRARY</h1>
-        <span class="lore-hero-badge lore-btn-badge" data-i18n="lore.hero.subtitle">A REALM BETWEEN WORLDS</span>
+        <span class="lore-hero-badge lore-btn-badge-2" data-i18n="lore.hero.subtitle">A REALM BETWEEN WORLDS</span>
         <p class="lore-hero-tagline" data-i18n="lore.hero.tagline">The living archive of Ethernia and Fantasy, where worlds, memories and untold stories are preserved among the stars.</p>
         <a href="#lore-archive" class="hero-primary-cta lore-btn-badge" data-i18n="lore.hero.cta">ENTER THE ARCHIVE</a>
       </div>
@@ -532,7 +534,7 @@ footer::before{opacity:.08;animation-duration:24s;}
     <div class="lore-bestiary-banner">
       <img src="lore-bestiary-banner-v3.webp" alt="" loading="lazy">
       <div class="lore-bestiary-overlay">
-        <span class="lore-bestiary-badge" data-i18n="lore.bestiary.badge">👑 PREMIUM CONTENT</span>
+        <span class="lore-bestiary-badge lore-btn-badge-2" data-i18n="lore.bestiary.badge">👑 PREMIUM CONTENT</span>
         <h2 class="lore-bestiary-title" data-i18n="lore.bestiary.title">THE FORBIDDEN BESTIARY</h2>
         <p class="lore-bestiary-desc" data-i18n="lore.bestiary.desc">Discover the creatures that dwell beyond the known realms.</p>
         <span class="lore-bestiary-btn lore-btn-badge" data-i18n="lore.cat.bestiary.cta">🔒 UNLOCK THE BESTIARY</span>
