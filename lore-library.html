@@ -662,6 +662,15 @@ document.addEventListener('click',e=>{
 
 function openMenu(){document.getElementById('mobileMenu').classList.add('open');}
 function closeMenu(){document.getElementById('mobileMenu').classList.remove('open');}
+
+// ── ENTER THE ARCHIVE: land with the category cards fully in view, bottom-aligned ──
+document.querySelector('.hero-primary-cta')?.addEventListener('click',e=>{
+  e.preventDefault();
+  const archive=document.getElementById('lore-archive');
+  if(!archive)return;
+  const target=archive.getBoundingClientRect().bottom+window.scrollY-window.innerHeight;
+  window.scrollTo({top:Math.max(target,0),behavior:'smooth'});
+});
 </script>
 </body>
 </html>
