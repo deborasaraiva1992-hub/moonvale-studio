@@ -87,7 +87,15 @@
       'hero.eyebrow':'CARTOGRAPHY OF WORLDS','hero.pretitle':'THE ATLAS OF','hero.sub':'Explore the realms. Discover the legends.','hero.cta':'EXPLORE THE MAP',
       'filter.all':'ALL REALMS','beacon.text':'SELECT A REALM TO BEGIN',
       'banner.title':'THE STARS REMEMBER','banner.text':'Ancient realms connected by starlight, shadow and forgotten legends.','banner.cta':'or browse the full archive',
-      'panel.lore':'⊞ READ THE LORE','panel.open':'EXPLORE REGION'
+      'panel.lore':'⊞ READ THE LORE','panel.open':'EXPLORE REGION',
+      'lore.hero.the':'THE','lore.hero.title':'LORE LIBRARY','lore.hero.subtitle':'A Realm Between Worlds','lore.hero.tagline':'The living archive of Ethernia and Fantasy, where worlds, memories and untold stories are preserved among the stars.','lore.hero.cta':'ENTER THE ARCHIVE',
+      'lore.atlas.kicker':'The Celestial Cartography','lore.atlas.title':'THE LIVING ATLAS','lore.atlas.desc':'Explore the lands of Ethernia and Fantasy. Discover their cities, peoples and secrets.','lore.atlas.cta':'EXPLORE THE ATLAS',
+      'lore.cat.regions.name':'REGIONS','lore.cat.regions.desc':'Lands, cities and places of Ethernia and Fantasy.',
+      'lore.cat.characters.name':'CHARACTERS','lore.cat.characters.desc':'The people, allies and legends that shape our stories.',
+      'lore.cat.relics.name':'RELICS','lore.cat.relics.desc':'Artefacts of power, ancient origins and hidden purposes.',
+      'lore.cat.chronicles.name':'CHRONICLES','lore.cat.chronicles.desc':'Events, eras and major happenings across the worlds.',
+      'lore.cat.bestiary.name':'BESTIARY','lore.cat.bestiary.desc':'The creatures, beasts and mythic beings of our worlds.','lore.cat.bestiary.cta':'UNLOCK THE BESTIARY',
+      'lore.archive.title':'EXPLORE THE CATEGORIES','lore.bestiary.badge':'👑 PREMIUM CONTENT','lore.bestiary.title':'THE FORBIDDEN BESTIARY','lore.bestiary.desc':'Discover the creatures that dwell beyond the known realms.'
     },
     pt:{
       'nav.home':'INÍCIO','nav.ethernia':'ETHERNIA','nav.fantasy':'FANTASY','nav.lore':'BIBLIOTECA DE LORE','nav.artefacts':'ARTEFACTOS','nav.about':'SOBRE',
@@ -173,7 +181,15 @@
       'hero.eyebrow':'CARTOGRAFIA DOS MUNDOS','hero.pretitle':'O ATLAS DE','hero.sub':'Explore os reinos. Descubra as lendas.','hero.cta':'EXPLORAR O MAPA',
       'filter.all':'TODOS OS REINOS','beacon.text':'SELECIONE UM REINO PARA COMEÇAR',
       'banner.title':'AS ESTRELAS SE LEMBRAM','banner.text':'Reinos antigos conectados por luz estelar, sombra e lendas esquecidas.','banner.cta':'ou explore o arquivo completo',
-      'panel.lore':'⊞ LER A LENDA','panel.open':'EXPLORAR REGIÃO'
+      'panel.lore':'⊞ LER A LENDA','panel.open':'EXPLORAR REGIÃO',
+      'lore.hero.the':'THE','lore.hero.title':'LORE LIBRARY','lore.hero.subtitle':'Um Reino Entre Mundos','lore.hero.tagline':'O arquivo vivo de Ethernia e Fantasy, onde mundos, memórias e histórias não contadas são preservados entre as estrelas.','lore.hero.cta':'ENTRAR NO ARQUIVO',
+      'lore.atlas.kicker':'A Cartografia Celestial','lore.atlas.title':'O ATLAS VIVO','lore.atlas.desc':'Explore as terras de Ethernia e Fantasy. Descubra suas cidades, povos e segredos.','lore.atlas.cta':'EXPLORAR O ATLAS',
+      'lore.cat.regions.name':'REGIÕES','lore.cat.regions.desc':'Terras, cidades e lugares de Ethernia e Fantasy.',
+      'lore.cat.characters.name':'PERSONAGENS','lore.cat.characters.desc':'As pessoas, aliados e lendas que moldam nossas histórias.',
+      'lore.cat.relics.name':'RELÍQUIAS','lore.cat.relics.desc':'Artefatos de poder, origens antigas e propósitos ocultos.',
+      'lore.cat.chronicles.name':'CRÔNICAS','lore.cat.chronicles.desc':'Eventos, eras e grandes acontecimentos pelos mundos.',
+      'lore.cat.bestiary.name':'BESTIÁRIO','lore.cat.bestiary.desc':'As criaturas, feras e seres míticos dos nossos mundos.','lore.cat.bestiary.cta':'DESBLOQUEAR O BESTIÁRIO',
+      'lore.archive.title':'EXPLORE AS CATEGORIAS','lore.bestiary.badge':'👑 CONTEÚDO PREMIUM','lore.bestiary.title':'O BESTIÁRIO PROIBIDO','lore.bestiary.desc':'Descubra as criaturas que habitam além dos reinos conhecidos.'
     },
     es:{
       'nav.home':'INICIO','nav.ethernia':'ETHERNIA','nav.fantasy':'FANTASY','nav.lore':'BIBLIOTECA DE LORE','nav.artefacts':'ARTEFACTOS','nav.about':'ACERCA DE',
@@ -259,7 +275,15 @@
       'hero.eyebrow':'CARTOGRAFÍA DE LOS MUNDOS','hero.pretitle':'EL ATLAS DE','hero.sub':'Explora los reinos. Descubre las leyendas.','hero.cta':'EXPLORAR EL MAPA',
       'filter.all':'TODOS LOS REINOS','beacon.text':'SELECCIONA UN REINO PARA COMENZAR',
       'banner.title':'LAS ESTRELLAS RECUERDAN','banner.text':'Reinos antiguos conectados por luz estelar, sombra y leyendas olvidadas.','banner.cta':'o explora el archivo completo',
-      'panel.lore':'⊞ LEER LA LEYENDA','panel.open':'EXPLORAR REGIÓN'
+      'panel.lore':'⊞ LEER LA LEYENDA','panel.open':'EXPLORAR REGIÓN',
+      'lore.hero.the':'THE','lore.hero.title':'LORE LIBRARY','lore.hero.subtitle':'Un Reino Entre Mundos','lore.hero.tagline':'El archivo vivo de Ethernia y Fantasy, donde mundos, memorias e historias no contadas se preservan entre las estrellas.','lore.hero.cta':'ENTRAR AL ARCHIVO',
+      'lore.atlas.kicker':'La Cartografía Celestial','lore.atlas.title':'EL ATLAS VIVO','lore.atlas.desc':'Explora las tierras de Ethernia y Fantasy. Descubre sus ciudades, pueblos y secretos.','lore.atlas.cta':'EXPLORAR EL ATLAS',
+      'lore.cat.regions.name':'REGIONES','lore.cat.regions.desc':'Tierras, ciudades y lugares de Ethernia y Fantasy.',
+      'lore.cat.characters.name':'PERSONAJES','lore.cat.characters.desc':'Las personas, aliados y leyendas que dan forma a nuestras historias.',
+      'lore.cat.relics.name':'RELIQUIAS','lore.cat.relics.desc':'Artefactos de poder, orígenes antiguos y propósitos ocultos.',
+      'lore.cat.chronicles.name':'CRÓNICAS','lore.cat.chronicles.desc':'Eventos, eras y grandes acontecimientos en los mundos.',
+      'lore.cat.bestiary.name':'BESTIARIO','lore.cat.bestiary.desc':'Las criaturas, bestias y seres míticos de nuestros mundos.','lore.cat.bestiary.cta':'DESBLOQUEAR EL BESTIARIO',
+      'lore.archive.title':'EXPLORA LAS CATEGORÍAS','lore.bestiary.badge':'👑 CONTENIDO PREMIUM','lore.bestiary.title':'EL BESTIARIO PROHIBIDO','lore.bestiary.desc':'Descubre las criaturas que habitan más allá de los reinos conocidos.'
     }
   };
   function detectLanguage(){

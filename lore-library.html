@@ -165,17 +165,25 @@ footer::before{opacity:.08;animation-duration:24s;}
 @media(max-width:700px){.footer-col h5{font-size:.56rem!important;letter-spacing:1.6px!important;}.footer-col ul li a{font-size:.68rem!important;line-height:1.3!important;}}
 @media(max-width:430px){.footer-col h5{font-size:.5rem!important;letter-spacing:1px!important;}.footer-col ul li a{font-size:.62rem!important;}}
 
+/* LORE SCENE (shared background behind hero + atlas banner + cards) */
+.lore-scene-wrap{position:relative;background-color:#050816;}
+.lore-scene-section{padding-top:0;padding-bottom:0;}
+#lore-archive{margin-top:-235px;position:relative;z-index:2;padding-bottom:18px;}
+.lore-scene-section .section-header{margin-bottom:26px;}
+
 /* HERO */
-.hero{position:relative;width:100%;display:flex;flex-direction:column;align-items:center;text-align:center;background:#050816;padding-top:62px;}
+.hero{position:relative;width:100%;display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:calc(60px + env(safe-area-inset-top));}
+.lore-scene-hero{min-height:clamp(340px,31vw,480px);}
 .hero-img-wrap{position:relative;width:100%;overflow:hidden;}
-.hero-img-wrap img{width:100%;height:auto;display:block;animation:kenBurns 24s ease-in-out infinite alternate;transform-origin:center top;}
-@keyframes kenBurns{0%{transform:scale(1);}100%{transform:scale(1.05);}}
-.hero-img-overlay{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(5,8,22,.3) 0%,rgba(5,8,22,.0) 20%,rgba(5,8,22,.1) 55%,rgba(5,8,22,.85) 82%,rgba(5,8,22,1) 100%);}
-.hero-img-overlay::before{content:'';position:absolute;top:0;left:0;right:0;height:100px;background:linear-gradient(to bottom,rgba(5,8,22,.45),transparent);}
-.hero-content{position:relative;z-index:2;padding:0 24px 60px;max-width:900px;width:100%;margin-top:-90px;}
-.hero-eyebrow{font-family:'Cinzel',serif;font-size:.62rem;letter-spacing:6px;color:var(--gold);opacity:.85;margin-bottom:16px;}
-.hero-title{font-family:'Cinzel',serif;font-size:clamp(2.8rem,8.5vw,6.5rem);font-weight:400;letter-spacing:7px;line-height:1;margin-bottom:16px;color:var(--gold-hi);text-shadow:0 0 50px rgba(245,217,127,.4),0 0 100px rgba(155,142,196,.15);}
-.hero-subtitle{font-size:clamp(1rem,2.2vw,1.4rem);color:var(--dim);font-style:italic;font-weight:300;margin-bottom:40px;max-width:620px;margin-left:auto;margin-right:auto;}
+.hero-img-wrap img{width:100%;height:auto;display:block;object-fit:contain;object-position:center top;}
+.hero-img-overlay{position:absolute;inset:0;background:linear-gradient(to bottom,transparent 55%,rgba(5,8,22,1) 100%);}
+.hero-content{position:absolute;inset:0;top:calc(clamp(58px,6vw,76px) + env(safe-area-inset-top));margin:0 auto;padding:20% clamp(18px,5vw,72px) clamp(24px,4vw,52px);display:flex;flex-direction:column;justify-content:flex-start;align-items:center;max-width:min(820px,58%);pointer-events:none;}
+.lore-hero-badge{display:inline-block;font-family:'Cinzel',serif;font-size:clamp(.85rem,1.4vw,1.15rem);letter-spacing:3px;color:var(--gold);text-shadow:0 2px 14px rgba(0,0,0,.9),0 0 24px rgba(245,217,127,.4);margin-bottom:clamp(12px,1.8vw,20px);}
+.lore-hero-panel{display:flex;flex-direction:column;align-items:center;}
+.hero-title,.hero-subtitle,.lore-hero-tagline,.hero-primary-cta{pointer-events:auto;}
+.hero-eyebrow{font-family:'Cinzel',serif;font-size:clamp(.85rem,1.6vw,1.3rem);letter-spacing:8px;color:var(--gold-hi);opacity:1;margin-bottom:16px;text-shadow:0 2px 14px rgba(0,0,0,.9),0 0 30px rgba(245,217,127,.5);}
+.hero-title{font-family:'Cinzel',serif;font-size:clamp(2rem,5.4vw,5.2rem);font-weight:400;letter-spacing:clamp(1px,.5vw,5px);line-height:1;margin-bottom:clamp(8px,1.2vw,14px);color:#ffea82;text-shadow:0 4px 18px rgba(0,0,0,.9),0 0 40px rgba(255,234,130,.75),0 0 80px rgba(255,234,130,.4),0 0 120px rgba(255,234,130,.2);white-space:nowrap;}
+.hero-subtitle{font-size:clamp(1rem,2.2vw,1.4rem);color:var(--dim);font-style:italic;font-weight:300;margin-bottom:clamp(12px,2vw,22px);max-width:620px;margin-left:auto;margin-right:auto;text-shadow:0 2px 18px rgba(0,0,0,.65);}
 
 .scroll-cue{display:flex;flex-direction:column;align-items:center;gap:8px;font-family:'Cinzel',serif;font-size:.56rem;letter-spacing:4px;color:var(--gold);opacity:.6;}
 .scroll-mouse{width:20px;height:32px;border:1.5px solid var(--gold);border-radius:10px;position:relative;display:flex;justify-content:center;}
@@ -183,13 +191,13 @@ footer::before{opacity:.08;animation-duration:24s;}
 @keyframes scrollWheel{0%{top:5px;opacity:1;}100%{top:17px;opacity:0;}}
 
 /* SECTION BASE */
-.section{max-width:1400px;margin:0 auto;padding:60px 48px;}
+.section{max-width:1400px;margin:0 auto;padding:0 48px;}
 .section-header{text-align:center;margin-bottom:50px;}
 .section-ornament{display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:12px;}
 .section-ornament-line{width:35px;height:1px;background:var(--gold);opacity:.4;}
 .section-ornament-sym{color:var(--gold);font-size:.85rem;opacity:.6;}
-.section-title{font-family:'Cinzel',serif;font-size:clamp(1.1rem,2.2vw,1.7rem);letter-spacing:4px;font-weight:400;}
-.section-sub{font-size:clamp(.82rem,1.4vw,1rem);color:var(--dim);font-style:italic;margin-top:10px;}
+.section-title{font-family:'Cinzel',serif;font-size:clamp(1.1rem,2.2vw,1.7rem);letter-spacing:4px;font-weight:400;text-shadow:0 2px 14px rgba(0,0,0,.85),0 0 30px rgba(0,0,0,.6);white-space:nowrap;}
+.section-sub{font-size:clamp(.82rem,1.4vw,1rem);color:var(--dim);font-style:italic;margin-top:10px;text-shadow:0 2px 12px rgba(0,0,0,.85);}
 .section-divider{width:100%;max-width:1400px;margin:0 auto;border:none;border-top:1px solid rgba(216,192,138,.08);}
 
 /* CATEGORY CARDS */
@@ -199,9 +207,8 @@ footer::before{opacity:.08;animation-duration:24s;}
   border:1px solid var(--border);cursor:pointer;text-decoration:none;
   transition:transform .35s,box-shadow .35s,border-color .35s;display:block;
 }
-.cat-card:hover{transform:translateY(-8px) scale(1.02);border-color:var(--gold);box-shadow:0 12px 40px rgba(0,0,0,.5),0 0 24px rgba(216,192,138,.12);}
-.cat-card img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s;}
-.cat-card:hover img{transform:scale(1.05);}
+.cat-card:hover{transform:translateY(-8px);border-color:var(--gold);box-shadow:0 12px 40px rgba(0,0,0,.5),0 0 24px rgba(216,192,138,.12);}
+.cat-card img{width:100%;height:100%;object-fit:cover;display:block;}
 .cat-card-label{
   position:absolute;bottom:0;left:0;right:0;
   padding:28px 16px 22px;
@@ -212,35 +219,61 @@ footer::before{opacity:.08;animation-duration:24s;}
 .cat-card::before{content:'';position:absolute;top:0;left:-100%;width:60%;height:100%;background:linear-gradient(90deg,transparent,rgba(245,217,127,.1),transparent);transform:skewX(-20deg);transition:left .5s;z-index:3;pointer-events:none;}
 .cat-card:hover::before{left:150%;}
 
-/* ATLAS MINI BANNER */
-.atlas-mini{
-  position:relative;border-radius:8px;overflow:hidden;
-  border:1px solid var(--border);
-  display:block;text-decoration:none;
-  transition:border-color .35s,box-shadow .35s;
+.lore-btn-badge{background-image:url(lore-button-badge.webp);background-size:100% 100%;background-repeat:no-repeat;border:none!important;border-radius:0!important;}
+.lore-btn-badge-2{background-image:url(lore-button-badge-2.webp);background-size:100% 100%;background-repeat:no-repeat;border:none!important;border-radius:0!important;}
+.lore-btn-badge-3{background-image:url(lore-premium-badge.webp);background-size:100% 100%;background-repeat:no-repeat;border:none!important;border-radius:0!important;}
+.lore-btn-badge-4{background-image:url(lore-bestiary-lock-badge.webp);background-size:100% 100%;background-repeat:no-repeat;border:none!important;border-radius:0!important;}
+.hero-primary-cta{display:inline-flex;align-items:center;justify-content:center;margin-top:clamp(30px,2.3vw,44px);padding:clamp(23px,3vw,32px) clamp(32px,4.2vw,53px);font-family:'Cinzel',serif;font-size:clamp(.85rem,1.3vw,1.05rem);letter-spacing:3px;color:var(--gold-hi);text-decoration:none;transition:transform .25s,filter .25s;}
+.hero-primary-cta:hover{transform:translateY(-2px);border-color:var(--gold-hi);box-shadow:0 0 34px rgba(216,192,138,.24),0 14px 38px rgba(0,0,0,.34);}
+
+/* LORE HERO TAGLINE */
+.lore-hero-tagline{max-width:680px;margin:clamp(16px,1.3vw,24px) auto clamp(12px,1.8vw,20px);color:rgba(245,241,232,.9);font-size:clamp(1rem,1.6vw,1.28rem);font-style:italic;line-height:1.55;text-shadow:0 2px 6px rgba(0,0,0,1),0 4px 20px rgba(0,0,0,.9);}
+
+/* LORE ARCHIVE GRID */
+.lore-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;width:100vw;left:50%;position:relative;transform:translateX(-50%);padding:0 clamp(16px,3vw,48px);box-sizing:border-box;}
+.cat-card-desc{font-size:.74rem;color:var(--dim);margin-top:6px;line-height:1.35;}
+@media(max-width:900px){
+  .lore-grid{grid-template-columns:repeat(2,1fr);}
 }
-.atlas-mini:hover{border-color:var(--gold);box-shadow:0 0 40px rgba(216,192,138,.08);}
-.atlas-mini img{width:100%;height:auto;display:block;transition:transform .6s;}
-.atlas-mini:hover img{transform:scale(1.02);}
-.atlas-mini-overlay{
-  position:absolute;inset:0;
-  background:linear-gradient(to bottom,rgba(5,8,22,.05) 0%,rgba(5,8,22,.0) 60%,rgba(5,8,22,.55) 100%);
-  display:flex;flex-direction:column;align-items:center;justify-content:flex-end;
-  padding:36px;
-}
-.atlas-mini-btn{
-  display:inline-flex;align-items:center;gap:10px;
-  padding:13px 32px;border:1px solid rgba(216,192,138,.5);border-radius:3px;
-  font-family:'Cinzel',serif;font-size:.7rem;letter-spacing:3px;
-  color:var(--gold);background:rgba(5,8,22,.6);backdrop-filter:blur(8px);
-  transition:all .3s;
-}
-.atlas-mini:hover .atlas-mini-btn{border-color:var(--gold);background:rgba(216,192,138,.12);box-shadow:0 0 25px rgba(216,192,138,.15);}
-.atlas-mini-btn svg{transition:transform .3s;}
-.atlas-mini:hover .atlas-mini-btn svg{transform:translateX(3px);}
 @media(max-width:600px){
-  .atlas-mini-overlay{padding:18px;}
-  .atlas-mini-btn{padding:10px 22px;font-size:.62rem;}
+  .lore-grid{grid-template-columns:1fr;}
+}
+
+/* FORBIDDEN BESTIARY BANNER */
+.lore-bestiary-banner{position:relative;width:100vw;left:50%;transform:translateX(-50%);overflow:hidden;}
+.lore-bestiary-banner img{width:100%;height:auto;display:block;}
+.lore-bestiary-overlay{position:absolute;left:31.5%;right:32.5%;top:18%;bottom:19%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;}
+.lore-bestiary-badge{display:inline-block;width:clamp(220px,26vw,320px);aspect-ratio:3/1;margin-top:clamp(-56px,-4.4vw,-36px);margin-bottom:clamp(10px,1.6vw,16px);}
+.lore-bestiary-title{font-family:'Cinzel',serif;font-size:clamp(1.1rem,2.6vw,2rem);letter-spacing:2px;color:var(--gold-hi);text-shadow:0 2px 14px rgba(0,0,0,.9),0 0 30px rgba(155,142,196,.3);margin-bottom:10px;}
+.lore-bestiary-desc{font-size:clamp(.66rem,1vw,.85rem);color:rgba(245,241,232,.9);font-style:italic;margin-bottom:clamp(12px,1.8vw,20px);text-shadow:0 2px 8px rgba(0,0,0,.95);line-height:1.4;}
+.lore-bestiary-btn{display:inline-flex;align-items:center;padding:clamp(24px,3.2vw,34px) clamp(28px,3.6vw,42px) clamp(24px,3.2vw,34px) clamp(80px,9.6vw,108px);font-family:'Cinzel',serif;font-size:clamp(.85rem,1.3vw,1.05rem);letter-spacing:2.2px;color:var(--gold);transition:transform .25s,filter .25s;}
+.lore-bestiary-btn:hover{transform:translateY(-2px);filter:brightness(1.15);}
+@media(max-width:600px){
+  .lore-bestiary-overlay{left:28%;right:4%;}
+  .lore-bestiary-desc{display:none;}
+  .lore-bestiary-title{font-size:1rem;}
+}
+
+/* ATLAS MINI BANNER */
+.atlas-mini{position:relative;display:block;text-decoration:none;transition:transform .35s;width:100vw;left:50%;transform:translateX(-50%);}
+.atlas-mini:hover{transform:translateX(-50%) translateY(-3px);}
+.atlas-mini img{width:100%;height:auto;display:block;}
+.atlas-mini-overlay{position:absolute;left:48%;right:6%;top:0;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;}
+.atlas-mini-kicker{font-family:'Cinzel',serif;font-size:clamp(.72rem,1.2vw,.95rem);letter-spacing:3px;color:var(--gold);text-shadow:0 2px 10px rgba(0,0,0,.9);margin-bottom:8px;}
+.atlas-mini-title{font-family:'Cinzel',serif;font-size:clamp(1.5rem,3.6vw,2.8rem);letter-spacing:2px;color:var(--gold-hi);text-shadow:0 2px 14px rgba(0,0,0,.9),0 0 30px rgba(245,217,127,.3);margin-bottom:14px;white-space:nowrap;}
+.atlas-mini-desc{font-size:clamp(.82rem,1.3vw,1.05rem);color:rgba(245,241,232,.9);font-style:italic;margin-bottom:clamp(16px,2.2vw,26px);text-shadow:0 2px 8px rgba(0,0,0,.95);line-height:1.4;}
+.atlas-mini-btn{
+  display:inline-flex;align-items:center;
+  padding:clamp(18px,2.4vw,26px) clamp(26px,3.4vw,42px);
+  font-family:'Cinzel',serif;font-size:clamp(.85rem,1.3vw,1.05rem);letter-spacing:2.4px;
+  color:var(--gold);
+  transition:transform .25s,filter .25s;
+}
+.atlas-mini:hover .atlas-mini-btn{transform:translateY(-2px);filter:brightness(1.15);}
+@media(max-width:600px){
+  .atlas-mini-overlay{left:44%;right:4%;top:0;bottom:0;}
+  .atlas-mini-desc{display:none;}
+  .atlas-mini-title{font-size:1rem;}
 }
 
 /* ARCHIVE GRID */
@@ -290,7 +323,7 @@ footer::before{opacity:.08;animation-duration:24s;}
 @media(max-width:900px){
   
   .section{padding:50px 24px;}
-  .hero-content{margin-top:-60px;padding:0 20px 50px;}
+  .hero-content{padding:26% 20px 50px;max-width:min(640px,80%);}
   .archive-grid{grid-template-columns:repeat(2,1fr);}
   
 }
@@ -298,9 +331,10 @@ footer::before{opacity:.08;animation-duration:24s;}
   
   .section{padding:42px 16px;}
   .hero{padding-top:58px;}
-  .hero-content{margin-top:-40px;padding:0 16px 42px;}
-  .hero-title{font-size:clamp(2.2rem,9vw,3.5rem);letter-spacing:4px;}
+  .hero-content{padding:24% 16px 42px;max-width:min(640px,90%);}
+  .hero-title{font-size:clamp(2.2rem,9vw,3.5rem);letter-spacing:4px;white-space:normal;}
   .hero-subtitle{font-size:.9rem;}
+  .section-title{font-size:clamp(.9rem,4.4vw,1.1rem);letter-spacing:2px;}
   .filter-tabs{gap:8px;}
   .filter-tab{padding:8px 18px;font-size:.62rem;}
   .category-grid{grid-template-columns:repeat(2,1fr);gap:12px;}
@@ -425,7 +459,88 @@ footer::before{opacity:.08;animation-duration:24s;}
   <a href="about.html" data-i18n="nav.about" onclick="closeMenu()">ABOUT</a>
 </div>
 
-<!-- PAGE CONTENT: rebuilding from scratch -->
+<div class="lore-scene-wrap">
+  <section class="hero lore-scene-hero">
+    <div class="hero-img-wrap">
+      <img src="lore-library-hero-v2.webp" alt="" loading="eager">
+      <div class="hero-img-overlay"></div>
+    </div>
+    <div class="hero-content">
+      <div class="lore-hero-panel">
+        <h1 class="hero-title" data-i18n="lore.hero.title">LORE LIBRARY</h1>
+        <span class="lore-hero-badge" data-i18n="lore.hero.subtitle">A REALM BETWEEN WORLDS</span>
+        <p class="lore-hero-tagline" data-i18n="lore.hero.tagline">The living archive of Ethernia and Fantasy, where worlds, memories and untold stories are preserved among the stars.</p>
+        <a href="#lore-archive" class="hero-primary-cta lore-btn-badge" data-i18n="lore.hero.cta">ENTER THE ARCHIVE</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section fade-in lore-scene-section" id="lore-archive">
+    <div class="section-header">
+      <div class="section-ornament">
+        <span class="section-ornament-line"></span>
+        <span class="section-ornament-sym">✦</span>
+        <h2 class="section-title" data-i18n="lore.archive.title">EXPLORE THE CATEGORIES</h2>
+        <span class="section-ornament-sym">✦</span>
+        <span class="section-ornament-line"></span>
+      </div>
+    </div>
+    <div class="lore-grid">
+      <a href="regions.html" class="cat-card">
+        <img src="lore-regions-card.webp" alt="" loading="lazy">
+        <div class="cat-card-label">
+          <span class="cat-card-name" data-i18n="lore.cat.regions.name">REGIONS</span>
+          <p class="cat-card-desc" data-i18n="lore.cat.regions.desc">Lands, cities and places of Ethernia and Fantasy.</p>
+        </div>
+      </a>
+      <a href="characters.html" class="cat-card">
+        <img src="lore-characters-card.webp" alt="" loading="lazy">
+        <div class="cat-card-label">
+          <span class="cat-card-name" data-i18n="lore.cat.characters.name">CHARACTERS</span>
+          <p class="cat-card-desc" data-i18n="lore.cat.characters.desc">The people, allies and legends that shape our stories.</p>
+        </div>
+      </a>
+      <a href="relics.html" class="cat-card">
+        <img src="lore-relics-card.webp" alt="" loading="lazy">
+        <div class="cat-card-label">
+          <span class="cat-card-name" data-i18n="lore.cat.relics.name">RELICS</span>
+          <p class="cat-card-desc" data-i18n="lore.cat.relics.desc">Artefacts of power, ancient origins and hidden purposes.</p>
+        </div>
+      </a>
+      <a href="chronicles.html" class="cat-card">
+        <img src="lore-chronicles-card.webp" alt="" loading="lazy">
+        <div class="cat-card-label">
+          <span class="cat-card-name" data-i18n="lore.cat.chronicles.name">CHRONICLES</span>
+          <p class="cat-card-desc" data-i18n="lore.cat.chronicles.desc">Events, eras and major happenings across the worlds.</p>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <section class="section fade-in lore-scene-section">
+    <a href="atlas.html" class="atlas-mini">
+      <img src="lore-atlas-banner-v3.webp" alt="Moonvale Atlas" loading="lazy">
+      <div class="atlas-mini-overlay">
+        <span class="atlas-mini-kicker" data-i18n="lore.atlas.kicker">The Celestial Cartography</span>
+        <h2 class="atlas-mini-title" data-i18n="lore.atlas.title">THE LIVING ATLAS</h2>
+        <p class="atlas-mini-desc" data-i18n="lore.atlas.desc">Explore the lands of Ethernia and Fantasy. Discover their cities, peoples and secrets.</p>
+        <span class="atlas-mini-btn lore-btn-badge" data-i18n="lore.atlas.cta">EXPLORE THE ATLAS</span>
+      </div>
+    </a>
+  </section>
+
+  <section class="section fade-in lore-scene-section">
+    <div class="lore-bestiary-banner">
+      <img src="lore-bestiary-banner-v3.webp" alt="" loading="lazy">
+      <div class="lore-bestiary-overlay">
+        <span class="lore-bestiary-badge lore-btn-badge-3" data-i18n-label="lore.bestiary.badge" role="img" aria-label="Premium Content"></span>
+        <h2 class="lore-bestiary-title" data-i18n="lore.bestiary.title">THE FORBIDDEN BESTIARY</h2>
+        <p class="lore-bestiary-desc" data-i18n="lore.bestiary.desc">Discover the creatures that dwell beyond the known realms.</p>
+        <span class="lore-bestiary-btn lore-btn-badge-4" data-i18n="lore.cat.bestiary.cta">UNLOCK THE BESTIARY</span>
+      </div>
+    </div>
+  </section>
+</div>
 
 <footer>
   <div class="footer-inner">
@@ -547,6 +662,15 @@ document.addEventListener('click',e=>{
 
 function openMenu(){document.getElementById('mobileMenu').classList.add('open');}
 function closeMenu(){document.getElementById('mobileMenu').classList.remove('open');}
+
+// ── ENTER THE ARCHIVE: land with the category cards fully in view, bottom-aligned ──
+document.querySelector('.hero-primary-cta')?.addEventListener('click',e=>{
+  e.preventDefault();
+  const archive=document.getElementById('lore-archive');
+  if(!archive)return;
+  const target=archive.getBoundingClientRect().bottom+window.scrollY-window.innerHeight;
+  window.scrollTo({top:Math.max(target,0),behavior:'smooth'});
+});
 </script>
 </body>
 </html>
