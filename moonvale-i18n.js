@@ -95,7 +95,7 @@
       'lore.cat.relics.name':'RELICS','lore.cat.relics.desc':'Artefacts of power, ancient origins and hidden purposes.',
       'lore.cat.chronicles.name':'CHRONICLES','lore.cat.chronicles.desc':'Events, eras and major happenings across the worlds.',
       'lore.cat.bestiary.name':'BESTIARY','lore.cat.bestiary.desc':'The creatures, beasts and mythic beings of our worlds.','lore.cat.bestiary.cta':'UNLOCK THE BESTIARY',
-      'lore.archive.title':'EXPLORE THE COLLECTIONS','lore.bestiary.badge':'👑 PREMIUM CONTENT','lore.bestiary.title':'THE FORBIDDEN BESTIARY','lore.bestiary.desc':'Discover the creatures that dwell beyond the known realms.'
+      'lore.archive.title':'EXPLORE THE CATEGORIES','lore.bestiary.badge':'👑 PREMIUM CONTENT','lore.bestiary.title':'THE FORBIDDEN BESTIARY','lore.bestiary.desc':'Discover the creatures that dwell beyond the known realms.'
     },
     pt:{
       'nav.home':'INÍCIO','nav.ethernia':'ETHERNIA','nav.fantasy':'FANTASY','nav.lore':'BIBLIOTECA DE LORE','nav.artefacts':'ARTEFACTOS','nav.about':'SOBRE',
@@ -189,7 +189,7 @@
       'lore.cat.relics.name':'RELÍQUIAS','lore.cat.relics.desc':'Artefatos de poder, origens antigas e propósitos ocultos.',
       'lore.cat.chronicles.name':'CRÔNICAS','lore.cat.chronicles.desc':'Eventos, eras e grandes acontecimentos pelos mundos.',
       'lore.cat.bestiary.name':'BESTIÁRIO','lore.cat.bestiary.desc':'As criaturas, feras e seres míticos dos nossos mundos.','lore.cat.bestiary.cta':'DESBLOQUEAR O BESTIÁRIO',
-      'lore.archive.title':'EXPLORE AS COLEÇÕES','lore.bestiary.badge':'👑 CONTEÚDO PREMIUM','lore.bestiary.title':'O BESTIÁRIO PROIBIDO','lore.bestiary.desc':'Descubra as criaturas que habitam além dos reinos conhecidos.'
+      'lore.archive.title':'EXPLORE AS CATEGORIAS','lore.bestiary.badge':'👑 CONTEÚDO PREMIUM','lore.bestiary.title':'O BESTIÁRIO PROIBIDO','lore.bestiary.desc':'Descubra as criaturas que habitam além dos reinos conhecidos.'
     },
     es:{
       'nav.home':'INICIO','nav.ethernia':'ETHERNIA','nav.fantasy':'FANTASY','nav.lore':'BIBLIOTECA DE LORE','nav.artefacts':'ARTEFACTOS','nav.about':'ACERCA DE',
@@ -283,7 +283,7 @@
       'lore.cat.relics.name':'RELIQUIAS','lore.cat.relics.desc':'Artefactos de poder, orígenes antiguos y propósitos ocultos.',
       'lore.cat.chronicles.name':'CRÓNICAS','lore.cat.chronicles.desc':'Eventos, eras y grandes acontecimientos en los mundos.',
       'lore.cat.bestiary.name':'BESTIARIO','lore.cat.bestiary.desc':'Las criaturas, bestias y seres míticos de nuestros mundos.','lore.cat.bestiary.cta':'DESBLOQUEAR EL BESTIARIO',
-      'lore.archive.title':'EXPLORA LAS COLECCIONES','lore.bestiary.badge':'👑 CONTENIDO PREMIUM','lore.bestiary.title':'EL BESTIARIO PROHIBIDO','lore.bestiary.desc':'Descubre las criaturas que habitan más allá de los reinos conocidos.'
+      'lore.archive.title':'EXPLORA LAS CATEGORÍAS','lore.bestiary.badge':'👑 CONTENIDO PREMIUM','lore.bestiary.title':'EL BESTIARIO PROHIBIDO','lore.bestiary.desc':'Descubre las criaturas que habitan más allá de los reinos conocidos.'
     }
   };
   function detectLanguage(){
