@@ -356,6 +356,13 @@ footer::before{opacity:.08;animation-duration:24s;}
 .dyn-default__text{font-size:clamp(1rem,1.6vw,1.25rem);color:var(--cream-dim);font-style:italic;margin:0 auto 1.6rem;max-width:460px;line-height:1.5;}
 .dyn-default__link{margin-top:.4rem;padding:.78em 1.8em;font-size:clamp(.9rem,1.4vw,1.15rem);border-width:2px;border-color:var(--gold-hi);color:var(--gold-hi);background:rgba(245,217,127,.08);box-shadow:0 0 16px rgba(245,217,127,.45),0 0 2px rgba(245,217,127,.6);text-shadow:0 0 8px rgba(245,217,127,.5);}
 .dyn-default__link:hover{box-shadow:0 0 22px rgba(245,217,127,.65),0 0 3px rgba(245,217,127,.8);}
+@media(min-width:861px) and (max-width:1300px){
+  /* Tablet: the enlarged desktop sizing overflows the banner's dark
+     safe zone at this width, so scale back down to fit comfortably. */
+  .dyn-default__title{font-size:clamp(1.3rem,3vw,1.8rem);margin-bottom:.5rem;}
+  .dyn-default__text{font-size:clamp(.82rem,1.3vw,.95rem);margin-bottom:.9rem;}
+  .dyn-default__link{padding:.5em 1.3em;font-size:clamp(.62rem,1vw,.75rem);}
+}
 @media(max-width:480px){
   .dyn-default__content{max-width:300px;}
   .dyn-default__star{font-size:.78rem;margin-bottom:.35rem;}
