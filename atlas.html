@@ -345,17 +345,25 @@ footer::before{opacity:.08;animation-duration:24s;}
   /* The art has a moon ornament near the top and desk/foreground
      clutter near the bottom; center the text in the open sky
      between them instead of centering within the whole banner. */
-  .dyn-default__content{position:absolute;inset:20% 0 29% 0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 clamp(1.4rem,4vw,3rem);}
+  .dyn-default__content{position:absolute;inset:20% 0 29% 0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 clamp(1.4rem,4vw,3rem);max-width:820px;}
 }
 @media(max-width:860px){
   .dyn-default__content{padding:clamp(1.4rem,5vw,2rem) 1.2rem;max-width:360px;}
   .dyn-default__veil{background:linear-gradient(180deg,var(--ink) 0%,rgba(5,8,22,.75) 18%,transparent 38%,transparent 62%,rgba(11,18,40,.75) 82%,var(--ink-deep) 100%),radial-gradient(ellipse 36% 21% at 50% 55.6%,rgba(5,8,22,.78) 0%,rgba(5,8,22,.5) 45%,rgba(5,8,22,.18) 75%,transparent 92%),radial-gradient(ellipse farthest-corner at center,transparent 75%,rgba(5,8,22,.35) 100%);}
 }
 .dyn-default__star{font-size:1rem;color:var(--gold);opacity:.7;margin-bottom:.6rem;}
-.dyn-default__title{font-family:var(--font-d);font-size:clamp(1.3rem,2.8vw,2.3rem);letter-spacing:.09em;color:var(--cream);margin-bottom:.7rem;white-space:nowrap;}
-.dyn-default__text{font-size:clamp(.95rem,1.3vw,1.15rem);color:var(--cream-dim);font-style:italic;margin:0 auto 1.3rem;max-width:460px;line-height:1.5;}
-.dyn-default__link{margin-top:.4rem;padding:.5em 1.3em;font-size:.6rem;border-width:2px;border-color:var(--gold-hi);color:var(--gold-hi);background:rgba(245,217,127,.08);box-shadow:0 0 16px rgba(245,217,127,.45),0 0 2px rgba(245,217,127,.6);text-shadow:0 0 8px rgba(245,217,127,.5);}
+.dyn-default__title{font-family:var(--font-d);font-size:clamp(2rem,4.6vw,3.6rem);letter-spacing:.09em;color:var(--cream);margin-bottom:1rem;white-space:nowrap;}
+.dyn-default__text{font-size:clamp(1rem,1.6vw,1.25rem);color:var(--cream-dim);font-style:italic;margin:0 auto 1.6rem;max-width:460px;line-height:1.5;}
+.dyn-default__link{margin-top:.4rem;padding:.78em 1.8em;font-size:clamp(.9rem,1.4vw,1.15rem);border-width:2px;border-color:var(--gold-hi);color:var(--gold-hi);background:rgba(245,217,127,.08);box-shadow:0 0 16px rgba(245,217,127,.45),0 0 2px rgba(245,217,127,.6);text-shadow:0 0 8px rgba(245,217,127,.5);}
 .dyn-default__link:hover{box-shadow:0 0 22px rgba(245,217,127,.65),0 0 3px rgba(245,217,127,.8);}
+@media(min-width:861px) and (max-width:1300px){
+  /* Tablet: the enlarged desktop sizing overflows the banner's dark
+     safe zone at this width, so scale back down to fit comfortably. */
+  .dyn-default__content{inset:13% 0 29% 0;}
+  .dyn-default__title{font-size:clamp(1.3rem,3vw,1.8rem);margin-bottom:.5rem;}
+  .dyn-default__text{font-size:clamp(.82rem,1.3vw,.95rem);margin-bottom:.9rem;}
+  .dyn-default__link{padding:.5em 1.3em;font-size:clamp(.62rem,1vw,.75rem);}
+}
 @media(max-width:480px){
   .dyn-default__content{max-width:300px;}
   .dyn-default__star{font-size:.78rem;margin-bottom:.35rem;}
