@@ -176,7 +176,8 @@ footer::before{opacity:.08;animation-duration:24s;}
 .lore-scene-hero{min-height:clamp(340px,31vw,480px);}
 .hero-img-wrap{position:relative;width:100%;overflow:hidden;}
 .hero-img-wrap img{width:100%;height:auto;display:block;object-fit:contain;object-position:center top;}
-.hero-img-overlay{position:absolute;inset:0;background:linear-gradient(to bottom,transparent 32%,rgba(5,8,22,.55) 48%,rgba(5,8,22,.88) 62%,rgba(5,8,22,1) 100%);}
+.hero-img-overlay{position:absolute;inset:0;background:linear-gradient(to bottom,transparent 55%,rgba(5,8,22,1) 100%);}
+.hero-fade{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 24% 16% at 50% 40%,rgba(5,8,22,.97) 0%,rgba(5,8,22,.9) 40%,rgba(5,8,22,.6) 65%,transparent 88%);}
 .hero-content{position:absolute;inset:0;top:calc(clamp(58px,6vw,76px) + env(safe-area-inset-top));margin:0 auto;padding:20% clamp(18px,5vw,72px) clamp(24px,4vw,52px);display:flex;flex-direction:column;justify-content:flex-start;align-items:center;max-width:min(820px,58%);pointer-events:none;}
 .lore-hero-badge{display:inline-block;font-family:'Cinzel',serif;font-size:clamp(.85rem,1.4vw,1.15rem);letter-spacing:3px;color:var(--gold);text-shadow:0 2px 14px rgba(5,8,22,.9),0 0 24px rgba(245,217,127,.4);margin-bottom:clamp(12px,1.8vw,20px);}
 .lore-hero-panel{display:flex;flex-direction:column;align-items:center;}
@@ -466,6 +467,7 @@ footer::before{opacity:.08;animation-duration:24s;}
     <div class="hero-img-wrap">
       <img src="lore-library-hero-v2.webp" alt="" loading="eager">
       <div class="hero-img-overlay"></div>
+      <div class="hero-fade"></div>
     </div>
     <div class="hero-content">
       <div class="lore-hero-panel">
