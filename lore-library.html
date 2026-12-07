@@ -670,6 +670,8 @@ footer::before{opacity:.08;animation-duration:24s;}
     }
     update(){this.x+=this.vx;this.y+=this.vy;this.alpha+=this.da;if(this.alpha<.4||this.alpha>1)this.da*=-1;if(this.y<-5||this.x<W*.1||this.x>W*.9)this.reset(false);}
     draw(){
+      const dx=(this.x-W*.5)/(W*.3),dy=(this.y-H*.4)/(H*.15);
+      if(dx*dx+dy*dy<1)return;
       const col=this.gold?[245,217,127]:[205,190,235];
       const [r,g,b]=col;
       const glowR=this.size*3.2;
