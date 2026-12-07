@@ -645,15 +645,14 @@ footer::before{opacity:.08;animation-duration:24s;}
     draw(){
       const col=this.gold?[245,217,127]:[205,190,235];
       const [r,g,b]=col;
-      const glowR=this.size*2.2;
+      const glowR=this.size*3.6;
       const grad=ctx.createRadialGradient(this.x,this.y,0,this.x,this.y,glowR);
       grad.addColorStop(0,`rgba(255,250,235,${this.alpha})`);
-      grad.addColorStop(.4,`rgba(${r},${g},${b},${this.alpha*.6})`);
+      grad.addColorStop(.3,`rgba(${r},${g},${b},${this.alpha*.7})`);
+      grad.addColorStop(.65,`rgba(${r},${g},${b},${this.alpha*.22})`);
       grad.addColorStop(1,`rgba(${r},${g},${b},0)`);
       ctx.beginPath();ctx.arc(this.x,this.y,glowR,0,Math.PI*2);ctx.fillStyle=grad;ctx.fill();
-      const len=this.size*3.2,thin=Math.max(.6,this.size*.4);
-      ctx.strokeStyle=`rgba(255,252,240,${this.alpha})`;ctx.lineWidth=thin;ctx.lineCap='round';
-      ctx.beginPath();ctx.moveTo(this.x-len,this.y);ctx.lineTo(this.x+len,this.y);ctx.moveTo(this.x,this.y-len);ctx.lineTo(this.x,this.y+len);ctx.stroke();
+      ctx.beginPath();ctx.arc(this.x,this.y,this.size*.7,0,Math.PI*2);ctx.fillStyle=`rgba(255,253,245,${Math.min(1,this.alpha*1.3)})`;ctx.fill();
     }
   }
   const n=window.innerWidth<600?150:350;const stars=[];
