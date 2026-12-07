@@ -644,7 +644,7 @@ footer::before{opacity:.08;animation-duration:24s;}
     update(){this.x+=this.vx;this.y+=this.vy;this.alpha+=this.da;if(this.alpha<.02||this.alpha>.45)this.da*=-1;if(this.y<-5||this.x<-5||this.x>W+5)this.reset(false);}
     draw(){ctx.beginPath();ctx.arc(this.x,this.y,this.size,0,Math.PI*2);ctx.fillStyle=this.gold?`rgba(216,192,138,${this.alpha})`:`rgba(155,142,196,${this.alpha*.6})`;ctx.fill();}
   }
-  const n=window.innerWidth<600?40:80;const stars=[];
+  const n=window.innerWidth<600?90:220;const stars=[];
   for(let i=0;i<n;i++)stars.push(new Star());
   function animate(){ctx.clearRect(0,0,W,H);stars.forEach(s=>{s.update();s.draw();});requestAnimationFrame(animate);}
   animate();
