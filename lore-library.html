@@ -640,9 +640,23 @@ footer::before{opacity:.08;animation-duration:24s;}
   const R=(a,b)=>a+Math.random()*(b-a);
   class Star{
     constructor(){this.reset(true);}
-    reset(init){this.x=R(0,W);this.y=init?R(0,H):H+5;this.size=R(.4,2.2);this.alpha=R(.15,.7);this.da=R(.004,.012)*(Math.random()>.5?1:-1);this.vx=R(-.05,.05);this.vy=R(-.07,.01);this.gold=Math.random()>.4;}
-    update(){this.x+=this.vx;this.y+=this.vy;this.alpha+=this.da;if(this.alpha<.08||this.alpha>.85)this.da*=-1;if(this.y<-5||this.x<-5||this.x>W+5)this.reset(false);}
-    draw(){ctx.beginPath();ctx.arc(this.x,this.y,this.size,0,Math.PI*2);ctx.fillStyle=this.gold?`rgba(216,192,138,${this.alpha})`:`rgba(155,142,196,${this.alpha*.6})`;ctx.fill();}
+    reset(init){this.x=R(0,W);this.y=init?R(0,H):H+5;this.size=R(.6,2.6);this.alpha=R(.2,.75);this.da=R(.004,.012)*(Math.random()>.5?1:-1);this.vx=R(-.05,.05);this.vy=R(-.07,.01);this.gold=Math.random()>.4;this.spark=this.size>1.5;}
+    update(){this.x+=this.vx;this.y+=this.vy;this.alpha+=this.da;if(this.alpha<.1||this.alpha>.9)this.da*=-1;if(this.y<-5||this.x<-5||this.x>W+5)this.reset(false);}
+    draw(){
+      const col=this.gold?[245,217,127]:[205,190,235];
+      const [r,g,b]=col;
+      const glowR=this.size*(this.spark?4.2:3);
+      const grad=ctx.createRadialGradient(this.x,this.y,0,this.x,this.y,glowR);
+      grad.addColorStop(0,`rgba(255,250,235,${this.alpha})`);
+      grad.addColorStop(.35,`rgba(${r},${g},${b},${this.alpha*.75})`);
+      grad.addColorStop(1,`rgba(${r},${g},${b},0)`);
+      ctx.beginPath();ctx.arc(this.x,this.y,glowR,0,Math.PI*2);ctx.fillStyle=grad;ctx.fill();
+      if(this.spark){
+        const len=this.size*3.4,thin=Math.max(.5,this.size*.35);
+        ctx.strokeStyle=`rgba(255,252,240,${this.alpha*.9})`;ctx.lineWidth=thin;ctx.lineCap='round';
+        ctx.beginPath();ctx.moveTo(this.x-len,this.y);ctx.lineTo(this.x+len,this.y);ctx.moveTo(this.x,this.y-len);ctx.lineTo(this.x,this.y+len);ctx.stroke();
+      }
+    }
   }
   const n=window.innerWidth<600?150:350;const stars=[];
   for(let i=0;i<n;i++)stars.push(new Star());
