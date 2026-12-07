@@ -640,9 +640,9 @@ footer::before{opacity:.08;animation-duration:24s;}
   const R=(a,b)=>a+Math.random()*(b-a);
   class Star{
     constructor(){this.reset(true);}
-    reset(init){this.x=R(0,W);this.y=init?R(0,H):H+5;this.size=R(.5,2.4);this.alpha=R(.15,.65);this.da=R(.003,.01)*(Math.random()>.5?1:-1);this.vx=R(-.05,.05);this.vy=R(-.07,.01);this.gold=Math.random()>.4;}
-    update(){this.x+=this.vx;this.y+=this.vy;this.alpha+=this.da;if(this.alpha<.08||this.alpha>.75)this.da*=-1;if(this.y<-5||this.x<-5||this.x>W+5)this.reset(false);}
-    draw(){ctx.beginPath();ctx.arc(this.x,this.y,this.size,0,Math.PI*2);ctx.fillStyle=this.gold?`rgba(216,192,138,${this.alpha})`:`rgba(155,142,196,${this.alpha*.6})`;ctx.fill();}
+    reset(init){this.x=R(0,W);this.y=init?R(0,H):H+5;this.size=R(1,3.6);this.alpha=R(.35,.95);this.da=R(.014,.03)*(Math.random()>.5?1:-1);this.vx=R(-.05,.05);this.vy=R(-.07,.01);this.gold=Math.random()>.4;}
+    update(){this.x+=this.vx;this.y+=this.vy;this.alpha+=this.da;if(this.alpha<.2||this.alpha>1)this.da*=-1;if(this.y<-5||this.x<-5||this.x>W+5)this.reset(false);}
+    draw(){ctx.save();ctx.shadowColor=this.gold?`rgba(245,217,127,${this.alpha})`:`rgba(190,170,230,${this.alpha})`;ctx.shadowBlur=this.size*4;ctx.beginPath();ctx.arc(this.x,this.y,this.size,0,Math.PI*2);ctx.fillStyle=this.gold?`rgba(255,240,200,${this.alpha})`:`rgba(210,195,240,${this.alpha})`;ctx.fill();ctx.restore();}
   }
   const n=window.innerWidth<600?60:130;const stars=[];
   for(let i=0;i<n;i++)stars.push(new Star());
