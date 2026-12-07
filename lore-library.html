@@ -320,7 +320,7 @@ footer::before{opacity:.08;animation-duration:24s;}
 
 @keyframes socialCelestial{0%,100%{filter:brightness(1);transform:scale(1) rotate(0deg);}50%{filter:brightness(1.25);transform:scale(1.08) rotate(12deg);}}
 
-#particles-canvas{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:1;opacity:.92;}
+#particles-canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;opacity:.92;}
 .mist-layer{position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(ellipse 55% 40% at 25% 45%,rgba(216,192,138,.03) 0%,transparent 70%),radial-gradient(ellipse 45% 35% at 75% 60%,rgba(155,142,196,.02) 0%,transparent 70%);animation:mistDrift 22s ease-in-out infinite alternate;}
 @keyframes mistDrift{0%{transform:translateX(0);}50%{transform:translateX(10px) translateY(-6px);}100%{transform:translateX(-8px) translateY(5px);}}
 
@@ -434,7 +434,6 @@ footer::before{opacity:.08;animation-duration:24s;}
 </div>
 
 
-<canvas id="particles-canvas"></canvas>
 <div class="mist-layer"></div>
 <div id="musicPlayer" onclick="toggleMusic()">
   <span id="musicIcon">♪</span>
@@ -492,6 +491,7 @@ footer::before{opacity:.08;animation-duration:24s;}
       <div class="hero-flame" style="left:89.75%;top:50.3%;--fs:.9;--d:2s;--dl:.9s" aria-hidden="true"></div>
       <div class="hero-flame" style="left:92.5%;top:52.1%;--fs:.75;--d:2.5s;--dl:1.1s" aria-hidden="true"></div>
       <div class="hero-flame" style="left:93.5%;top:63.8%;--fs:.85;--d:2.2s;--dl:.75s" aria-hidden="true"></div>
+      <canvas id="particles-canvas"></canvas>
     </div>
     <div class="hero-content">
       <div class="lore-hero-panel">
@@ -659,7 +659,7 @@ footer::before{opacity:.08;animation-duration:24s;}
   const c=document.getElementById('particles-canvas');
   const ctx=c.getContext('2d');
   let W,H;
-  function resize(){W=c.width=window.innerWidth;H=c.height=window.innerHeight;}
+  function resize(){const r=c.parentElement.getBoundingClientRect();W=c.width=r.width;H=c.height=r.height;}
   resize();window.addEventListener('resize',resize,{passive:true});
   const R=(a,b)=>a+Math.random()*(b-a);
   class Star{
