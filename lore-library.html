@@ -492,8 +492,6 @@ footer::before{opacity:.08;animation-duration:24s;}
       <div class="hero-flame" style="left:97.5%;top:24%;--fs:.95;--d:2.6s;--dl:.3s" aria-hidden="true"></div>
       <div class="hero-flame" style="left:24.75%;top:50.3%;--fs:.9;--d:1.9s;--dl:.6s" aria-hidden="true"></div>
       <div class="hero-flame" style="left:2.1%;top:63%;--fs:.75;--d:2.3s;--dl:.15s" aria-hidden="true"></div>
-      <div class="hero-flame" style="left:8.4%;top:76.3%;--fs:.7;--d:2.8s;--dl:.45s" aria-hidden="true"></div>
-      <div class="hero-flame" style="left:10.7%;top:76.2%;--fs:.7;--d:2.4s;--dl:1.3s" aria-hidden="true"></div>
       <div class="hero-flame" style="left:87%;top:50%;--fs:.9;--d:2s;--dl:.9s" aria-hidden="true"></div>
       <div class="hero-flame" style="left:90.2%;top:52.5%;--fs:.75;--d:2.5s;--dl:1.1s" aria-hidden="true"></div>
       <div class="hero-flame" style="left:96.5%;top:62.1%;--fs:.7;--d:2.2s;--dl:.75s" aria-hidden="true"></div>
@@ -679,6 +677,8 @@ footer::before{opacity:.08;animation-duration:24s;}
     draw(){
       const dx=(this.x-W*.5)/(W*.3),dy=(this.y-H*.4)/(H*.15);
       if(dx*dx+dy*dy<1)return;
+      const ex=(this.x-W*.87)/(W*.07),ey=(this.y-H*.37)/(H*.1);
+      if(ex*ex+ey*ey<1)return;
       const col=this.gold?[245,217,127]:[205,190,235];
       const [r,g,b]=col;
       const glowR=this.size*2.2;
