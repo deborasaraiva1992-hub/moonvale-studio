@@ -170,6 +170,9 @@ footer::before{opacity:.08;animation-duration:24s;}
 .lore-scene-section{padding-top:0;padding-bottom:0;}
 #lore-archive{margin-top:-235px;position:relative;z-index:2;padding-bottom:18px;}
 .lore-scene-section .section-header{margin-bottom:26px;}
+@media(min-width:601px) and (max-width:1365px){
+  #lore-archive{margin-top:calc(-28.1vw + 148.9px);}
+}
 
 /* HERO */
 .hero{position:relative;width:100%;display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:calc(60px + env(safe-area-inset-top));}
@@ -268,6 +271,18 @@ footer::before{opacity:.08;animation-duration:24s;}
   .lore-bestiary-desc{display:none;}
   .lore-bestiary-title{font-size:1rem;}
 }
+@media(min-width:601px) and (max-width:1366px){
+  .lore-bestiary-badge{margin-top:clamp(-16px,-1.2vw,-8px);margin-bottom:clamp(6px,1vw,10px);}
+  .lore-bestiary-desc{margin-bottom:clamp(14px,2vw,22px);}
+  .lore-bestiary-btn{padding-top:clamp(12px,1.8vw,18px);padding-bottom:clamp(12px,1.8vw,18px);}
+}
+@media(min-width:601px) and (max-width:900px){
+  .lore-bestiary-overlay{top:8%;bottom:8%;}
+  .lore-bestiary-badge{width:160px;margin-top:-4px;margin-bottom:4px;}
+  .lore-bestiary-title{margin-bottom:6px;}
+  .lore-bestiary-desc{display:none;}
+  .lore-bestiary-btn{padding-top:7px;padding-bottom:7px;}
+}
 
 /* ATLAS MINI BANNER */
 .atlas-mini{position:relative;display:block;text-decoration:none;transition:transform .35s;width:100vw;left:50%;transform:translateX(-50%);}
@@ -291,6 +306,20 @@ footer::before{opacity:.08;animation-duration:24s;}
   .atlas-mini-overlay{left:44%;right:4%;top:0;bottom:0;}
   .atlas-mini-desc{display:none;}
   .atlas-mini-title{font-size:1rem;}
+}
+@media(min-width:601px) and (max-width:1366px){
+  .atlas-mini-overlay{top:max(7%,calc(64px + env(safe-area-inset-top)));}
+  .atlas-mini-kicker{margin-bottom:6px;}
+  .atlas-mini-title{margin-bottom:8px;}
+  .atlas-mini-desc{margin-bottom:clamp(12px,2vw,18px);}
+  .atlas-mini-btn{padding-top:clamp(9px,1.2vw,13px);padding-bottom:clamp(9px,1.2vw,13px);}
+}
+@media(min-width:601px) and (max-width:900px){
+  .atlas-mini-overlay{top:max(5%,calc(36px + env(safe-area-inset-top)));}
+  .atlas-mini-kicker{margin-bottom:3px;}
+  .atlas-mini-title{margin-bottom:4px;}
+  .atlas-mini-desc{display:none;}
+  .atlas-mini-btn{padding-top:7px;padding-bottom:7px;}
 }
 
 /* ARCHIVE GRID */
