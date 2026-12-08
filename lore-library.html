@@ -704,7 +704,7 @@ footer::before{opacity:.08;animation-duration:24s;}
     constructor(){this.reset(true);}
     reset(init){
       const skyL=W*.115,skyR=W*.885,skyBottom=H*.465;
-      this.x=R(skyL,skyR);this.y=init?R(0,skyBottom):skyBottom+5;this.size=R(.3,.85);this.alpha=R(.4,.85);this.da=R(.004,.012)*(Math.random()>.5?1:-1);this.vx=R(-.05,.05);this.vy=R(-.07,.01);this.gold=Math.random()>.4;
+      this.x=R(skyL,skyR);this.y=init?R(0,skyBottom):skyBottom+5;this.size=R(.65,1.4);this.alpha=R(.55,.95);this.da=R(.004,.012)*(Math.random()>.5?1:-1);this.vx=R(-.05,.05);this.vy=R(-.07,.01);this.gold=Math.random()>.4;
     }
     update(){this.x+=this.vx;this.y+=this.vy;this.alpha+=this.da;if(this.alpha<.4||this.alpha>1)this.da*=-1;if(this.y<-5||this.x<W*.1||this.x>W*.9)this.reset(false);}
     draw(){
