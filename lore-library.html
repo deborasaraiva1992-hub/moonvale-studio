@@ -697,7 +697,7 @@ footer::before{opacity:.08;animation-duration:24s;}
   const c=document.getElementById('particles-canvas');
   const ctx=c.getContext('2d');
   let W,H;
-  function resize(){const r=c.parentElement.getBoundingClientRect();W=c.width=r.width;H=c.height=r.height;}
+  function resize(){const r=c.parentElement.getBoundingClientRect();const dpr=window.devicePixelRatio||1;W=r.width;H=r.height;c.width=W*dpr;c.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);}
   resize();window.addEventListener('resize',resize,{passive:true});
   const R=(a,b)=>a+Math.random()*(b-a);
   class Star{
