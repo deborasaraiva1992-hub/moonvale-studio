@@ -227,6 +227,10 @@ footer::before{opacity:.08;animation-duration:24s;}
   text-align:center;
 }
 .cat-card-name{font-family:'Cinzel',serif;font-size:clamp(.85rem,1.4vw,1.1rem);letter-spacing:4px;color:var(--gold-hi);text-shadow:0 0 20px rgba(245,217,127,.3);}
+@media(hover:hover) and (pointer:fine){
+  .cat-card-label{opacity:0;transform:translateY(8px);transition:opacity .35s ease,transform .35s ease;}
+  .cat-card:hover .cat-card-label,.cat-card:focus-visible .cat-card-label{opacity:1;transform:translateY(0);}
+}
 .cat-card::before{content:'';position:absolute;top:0;left:-100%;width:60%;height:100%;background:linear-gradient(90deg,transparent,rgba(245,217,127,.1),transparent);transform:skewX(-20deg);transition:left .5s;z-index:3;pointer-events:none;}
 .cat-card:hover::before{left:150%;}
 
