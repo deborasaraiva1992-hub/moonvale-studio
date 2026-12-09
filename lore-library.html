@@ -244,6 +244,7 @@ footer::before{opacity:.08;animation-duration:24s;}
 .hero-primary-cta{display:inline-flex;align-items:center;justify-content:center;margin-top:clamp(30px,2.3vw,44px);padding:clamp(23px,3vw,32px) clamp(32px,4.2vw,53px);font-family:'Cinzel',serif;font-size:clamp(.85rem,1.3vw,1.05rem);letter-spacing:3px;color:var(--gold-hi);text-decoration:none;transition:transform .25s,filter .25s;}
 .hero-primary-cta:hover{transform:translateY(-2px);border-color:var(--gold-hi);filter:drop-shadow(0 0 22px rgba(216,192,138,.24)) drop-shadow(0 10px 26px rgba(0,0,0,.34));}
 .lore-scroll-cue{display:none;}
+.lore-scroll-text{font-family:'Cinzel',serif;color:var(--gold);text-decoration:none;}
 .scroll-mouse{width:26px;height:42px;border:2px solid var(--gold);border-radius:13px;position:relative;display:flex;justify-content:center;box-shadow:0 0 16px rgba(216,192,138,.35);}
 .scroll-mouse::after{content:'';width:3.5px;height:7px;background:var(--gold);border-radius:2px;position:absolute;top:7px;animation:scrollWheel 2s ease-in-out infinite;}
 @keyframes scrollWheel{0%{top:7px;opacity:1;}100%{top:22px;opacity:0;}}
@@ -390,9 +391,10 @@ footer::before{opacity:.08;animation-duration:24s;}
   .lore-hero-badge{font-size:clamp(.56rem,2vw,.8rem);margin-bottom:8px;transform:translateY(8px);}
   .lore-hero-tagline{font-size:clamp(.7rem,2.2vw,1rem);margin:8px auto;max-width:255px;}
   .hero-primary-cta{display:none;}
-  .lore-scroll-cue{display:flex;justify-content:center;margin-top:14px;animation:scrollCueBounce 2.2s ease-in-out infinite;}
+  .lore-scroll-cue{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:14px;animation:scrollCueBounce 2.2s ease-in-out infinite;text-decoration:none;}
   .lore-scroll-cue .scroll-mouse{width:18px;height:26px;border-width:1.5px;}
   .lore-scroll-cue .scroll-mouse::after{width:2.5px;height:5px;}
+  .lore-scroll-text{font-size:.5rem;letter-spacing:2.5px;}
   .section-title{font-size:clamp(.9rem,4.4vw,1.1rem);letter-spacing:2px;}
   .filter-tabs{gap:8px;}
   .filter-tab{padding:8px 18px;font-size:.62rem;}
@@ -547,7 +549,7 @@ footer::before{opacity:.08;animation-duration:24s;}
         <span class="lore-hero-badge" data-i18n="lore.hero.subtitle">A REALM BETWEEN WORLDS</span>
         <p class="lore-hero-tagline" data-i18n="lore.hero.tagline">The living archive of Ethernia and Fantasy, where worlds, memories and untold stories are preserved among the stars.</p>
         <a href="#lore-archive" class="hero-primary-cta lore-btn-badge" data-i18n="lore.hero.cta">ENTER THE ARCHIVE</a>
-        <a href="#lore-archive" class="lore-scroll-cue" aria-label="Scroll to explore"><span class="scroll-mouse"></span></a>
+        <a href="#lore-archive" class="lore-scroll-cue" aria-label="Scroll to explore"><span class="scroll-mouse"></span><span class="lore-scroll-text" data-i18n="home.scroll">SCROLL TO DISCOVER</span></a>
       </div>
     </div>
   </section>
