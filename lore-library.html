@@ -276,14 +276,13 @@ footer::before{opacity:.08;animation-duration:24s;}
 /* LORE FINAL BANNER */
 .lore-final-banner{position:relative;width:100vw;left:50%;transform:translateX(-50%);overflow:hidden;}
 .lore-final-banner img{width:100%;height:auto;display:block;}
-.lore-final-shade{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 48% 42% at 50% 26%,rgba(5,8,22,.6) 0%,rgba(5,8,22,.34) 55%,transparent 80%);}
-.lore-final-overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;padding:6% 8% 0;}
-.lore-final-line1{font-family:'Cinzel',serif;font-weight:400;font-size:clamp(1.2rem,2.6vw,2.1rem);letter-spacing:1px;line-height:1.35;color:var(--gold-hi);text-shadow:0 2px 14px rgba(0,0,0,.95),0 0 30px rgba(245,217,127,.3);margin-bottom:14px;max-width:680px;}
-.lore-final-line2{max-width:520px;font-size:clamp(.78rem,1.2vw,1.02rem);color:rgba(245,241,232,.92);font-style:italic;line-height:1.5;text-shadow:0 2px 10px rgba(0,0,0,.98);}
-@media(max-width:600px){
-  .lore-final-line1{font-size:.85rem;letter-spacing:.5px;margin-bottom:6px;}
-  .lore-final-line2{font-size:.6rem;line-height:1.4;}
-}
+.lore-final-fade-top,.lore-final-fade-bottom{position:absolute;left:0;right:0;height:9%;pointer-events:none;z-index:2;}
+.lore-final-fade-top{top:0;background:linear-gradient(180deg,#050816 0%,transparent 100%);}
+.lore-final-fade-bottom{bottom:0;background:linear-gradient(0deg,#050816 0%,transparent 100%);}
+.lore-final-shade{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 48% 42% at 50% 20%,rgba(5,8,22,.6) 0%,rgba(5,8,22,.34) 55%,transparent 80%);}
+.lore-final-overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;padding:4.2% 8% 0;}
+.lore-final-line1{font-family:'Cinzel',serif;font-weight:400;font-size:clamp(.75rem,2.6vw,2.1rem);letter-spacing:1px;line-height:1.35;color:var(--gold-hi);text-shadow:0 2px 14px rgba(0,0,0,.95),0 0 30px rgba(245,217,127,.3);margin-bottom:1.6%;max-width:680px;}
+.lore-final-line2{max-width:520px;font-size:clamp(.45rem,1.2vw,1.02rem);color:rgba(245,241,232,.92);font-style:italic;line-height:1.5;text-shadow:0 2px 10px rgba(0,0,0,.98);}
 @media(max-width:600px){
   .lore-bestiary-overlay{left:28%;right:4%;}
   .lore-bestiary-desc{display:none;}
@@ -639,6 +638,8 @@ footer::before{opacity:.08;animation-duration:24s;}
   <section class="section fade-in lore-scene-section">
     <div class="lore-final-banner">
       <img src="lore-final-banner.webp" alt="" loading="lazy">
+      <div class="lore-final-fade-top"></div>
+      <div class="lore-final-fade-bottom"></div>
       <div class="lore-final-shade"></div>
       <div class="lore-final-overlay">
         <h2 class="lore-final-line1" data-i18n="lore.final.line1">Histórias, Mundos e Memórias em um Só Arquivo.</h2>
