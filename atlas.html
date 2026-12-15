@@ -1210,10 +1210,11 @@ document.querySelectorAll('.landmark').forEach(g=>{
 
   g.addEventListener('mouseenter',e=>{
     if(data){
+      const t=regionText(data,key);
       const realmCls=data.realm==='ethernia'?'eth':data.realm==='fantasy'?'fan':'astral';
       ttRealm.textContent=data.realm==='ethernia'?'ETHERNIA':data.realm==='fantasy'?'FANTASY':'ASTRAL SEA';
       ttRealm.className='tt-realm '+realmCls;
-      ttName.textContent=data.name; ttSub.textContent=data.sub;
+      ttName.textContent=t.name; ttSub.textContent=t.sub;
       tooltip.className='atlas-tooltip show '+realmCls;
     } else if(special){
       ttRealm.textContent=special.realm; ttRealm.className='tt-realm fut';
