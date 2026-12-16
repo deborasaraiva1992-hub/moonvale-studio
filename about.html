@@ -209,7 +209,8 @@ footer::before{opacity:.08;animation-duration:24s;}
 @media(max-width:700px){.hero-content{transform:translateY(35px);}}
 .hero-text-panel{padding:0 clamp(12px,3vw,32px);max-width:640px;text-align:center;}
 .hero-eyebrow{font-family:'Cinzel',serif;font-size:clamp(.5rem,.85vw,.6rem);letter-spacing:5px;color:var(--gold);opacity:.85;margin-bottom:12px;}
-.hero-title{font-family:'Cinzel',serif;font-size:clamp(1.7rem,4.4vw,3.1rem);font-weight:400;letter-spacing:4px;line-height:1.1;margin-bottom:12px;color:var(--gold-hi);text-shadow:0 0 40px rgba(245,217,127,.32);text-wrap:balance;}
+.hero-title{font-family:'Cinzel',serif;font-size:clamp(1.7rem,4.4vw,3.1rem);font-weight:400;letter-spacing:4px;line-height:1.1;margin-bottom:12px;color:var(--gold-hi);background:linear-gradient(100deg,var(--gold) 0%,#fff7dc 18%,var(--gold-hi) 36%,var(--gold) 54%,#fff7dc 72%,var(--gold-hi) 90%,var(--gold) 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 0 2px rgba(5,8,22,.92)) drop-shadow(0 0 6px rgba(5,8,22,.7)) drop-shadow(0 0 22px rgba(155,142,196,.35)) drop-shadow(0 3px 10px rgba(0,0,0,.7));animation:titleShimmer 9s ease-in-out infinite;text-wrap:balance;}
+@keyframes titleShimmer{0%,100%{background-position:0% 50%;}50%{background-position:100% 50%;}}
 .hero-subtitle{font-size:clamp(.72rem,1.3vw,.95rem);color:var(--dim);font-style:italic;font-weight:300;line-height:1.55;max-width:440px;margin:0 auto;}
 .hero-rule{width:56px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:16px auto 0;}
 .hero-scroll-cue{display:flex;flex-direction:column;align-items:center;gap:10px;font-family:'Cinzel',serif;font-size:.62rem;letter-spacing:4px;color:var(--gold);margin-top:28px;animation:heroScrollBounce 2.2s ease-in-out infinite;}
