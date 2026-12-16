@@ -200,6 +200,17 @@ footer::before{content:'';position:absolute;inset:0;pointer-events:none;backgrou
 @media(max-width:600px){.section{padding:50px 16px;}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;}}
 
+/* ── CATEGORY CARDS — same positioning as artefacts.html's collection
+   grid: zero top padding so the row sits flush against the hero's
+   own bottom fade, no gap between them. ── */
+.bst-cat-section{padding-top:0;max-width:1700px;}
+.bst-cat-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(10px,2vw,22px);}
+.bst-cat-card{flex:0 1 calc((100% - 6 * clamp(10px,2vw,22px)) / 7);max-width:190px;text-align:center;}
+.bst-cat-card img{width:100%;height:auto;display:block;filter:drop-shadow(0 10px 26px rgba(0,0,0,.6));}
+.bst-cat-name{display:block;margin-top:10px;font-family:'Cinzel',serif;font-size:.68rem;letter-spacing:2px;color:var(--gold);text-transform:uppercase;}
+@media(max-width:900px){.bst-cat-card{flex:0 1 calc((100% - 3 * clamp(10px,2vw,22px)) / 4);max-width:160px;}}
+@media(max-width:600px){.bst-cat-section{padding-bottom:40px;}.bst-cat-grid{gap:10px;}.bst-cat-card{flex:0 1 calc((100% - 20px) / 3);max-width:120px;}.bst-cat-name{font-size:.48rem;letter-spacing:1px;margin-top:6px;}}
+
 /* ── Moonvale global polish: compact footer, safe anchors ── */
 :where(section,[id]){scroll-margin-top:calc(84px + env(safe-area-inset-top));}
 @media(max-width:700px){:where(section,[id]){scroll-margin-top:calc(72px + env(safe-area-inset-top));}}
@@ -327,6 +338,40 @@ footer::before{content:'';position:absolute;inset:0;pointer-events:none;backgrou
     <h1 id="bst-title" data-i18n="bestiary.hero.title">BESTIARY</h1>
     <p class="bst-subtitle" data-i18n="bestiary.hero.subtitle">From ancient dragons to creatures no map has ever named.</p>
     <a class="bst-scroll" href="#bst-categories"><span data-i18n="bestiary.hero.scroll">SCROLL TO DISCOVER</span><i aria-hidden="true"></i></a>
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<section class="section fade-in bst-cat-section" id="bst-categories">
+  <div class="bst-cat-grid">
+    <div class="bst-cat-card">
+      <img src="bestiary-cat-dragons.webp" alt="Dragons" loading="lazy">
+      <span class="bst-cat-name" data-i18n="bestiary.cat.dragons">DRAGONS</span>
+    </div>
+    <div class="bst-cat-card">
+      <img src="bestiary-cat-wolves.webp" alt="Wolves" loading="lazy">
+      <span class="bst-cat-name" data-i18n="bestiary.cat.wolves">WOLVES</span>
+    </div>
+    <div class="bst-cat-card">
+      <img src="bestiary-cat-griffins.webp" alt="Griffins" loading="lazy">
+      <span class="bst-cat-name" data-i18n="bestiary.cat.griffins">GRIFFINS</span>
+    </div>
+    <div class="bst-cat-card">
+      <img src="bestiary-cat-serpents.webp" alt="Sea Serpents" loading="lazy">
+      <span class="bst-cat-name" data-i18n="bestiary.cat.serpents">SEA SERPENTS</span>
+    </div>
+    <div class="bst-cat-card">
+      <img src="bestiary-cat-spirits.webp" alt="Forest Spirits" loading="lazy">
+      <span class="bst-cat-name" data-i18n="bestiary.cat.spirits">FOREST SPIRITS</span>
+    </div>
+    <div class="bst-cat-card">
+      <img src="bestiary-cat-fae.webp" alt="Fae" loading="lazy">
+      <span class="bst-cat-name" data-i18n="bestiary.cat.fae">FAE</span>
+    </div>
+    <div class="bst-cat-card">
+      <img src="bestiary-cat-phoenix.webp" alt="Phoenix" loading="lazy">
+      <span class="bst-cat-name" data-i18n="bestiary.cat.phoenix">PHOENIX</span>
+    </div>
   </div>
 </section>
 
