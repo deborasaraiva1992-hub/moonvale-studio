@@ -17,6 +17,7 @@
     if(file==='lore-library.html')return'lore';
     if(file==='hidden-worlds.html')return'lore';
     if(file==='hidden-worlds-checkout.html')return'lore';
+    if(file==='bestiary.html')return'lore';
     if(file==='artefacts.html')return'shop';
     if(file==='chronicles.html'||file==='relics.html'||file==='characters.html'||file==='regions.html')return'lore';
     if(document.querySelector('.realm-ethernia'))return'ethernia';
