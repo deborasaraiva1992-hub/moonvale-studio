@@ -178,11 +178,13 @@ footer::before{content:'';position:absolute;inset:0;pointer-events:none;backgrou
 .bst-hero__content{position:absolute;inset:0;top:calc(72px + env(safe-area-inset-top));z-index:2;max-width:740px;margin-inline:auto;text-align:center;text-shadow:0 0 1px rgba(0,0,0,1),0 1px 4px rgba(0,0,0,.98),0 3px 14px rgba(0,0,0,.9),0 8px 32px rgba(0,0,0,.7);display:flex;flex-direction:column;justify-content:center;align-items:center;padding:clamp(12px,2.4vw,28px) clamp(12px,3vw,32px);pointer-events:none;}
 @media(min-width:901px){.bst-hero__content{transform:translateY(-48px);}}
 .bst-scroll{pointer-events:auto;}
-.bst-eyebrow{font-family:'Cinzel',serif;font-size:clamp(.62rem,1.05vw,.82rem);letter-spacing:clamp(2.6px,.55vw,6px);color:var(--bst);text-transform:uppercase;display:inline-flex;align-items:center;gap:14px;}
+.bst-eyebrow{font-family:'Cinzel',serif;font-size:clamp(.62rem,1.05vw,.82rem);letter-spacing:clamp(2.6px,.55vw,6px);text-transform:uppercase;display:inline-flex;align-items:center;gap:14px;}
+.bst-eyebrow-text{background:linear-gradient(90deg,var(--gold) 0%,var(--bst) 55%,var(--gold) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;}
 .bst-eyebrow::before,.bst-eyebrow::after{content:'';width:clamp(28px,5vw,68px);height:1px;background:linear-gradient(90deg,transparent,var(--bst),transparent);opacity:.7;}
 .bst-hero h1{font-family:'Cinzel',serif;font-size:clamp(2.1rem,5.6vw,4.6rem);font-weight:400;letter-spacing:clamp(3px,.9vw,10px);line-height:1;margin:12px 0 18px;color:var(--gold-hi);background:linear-gradient(100deg,var(--gold) 0%,#fff7dc 18%,var(--gold-hi) 36%,var(--gold) 54%,#fff7dc 72%,var(--gold-hi) 90%,var(--gold) 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 0 2px rgba(5,8,22,.92)) drop-shadow(0 0 6px rgba(5,8,22,.7)) drop-shadow(0 0 22px rgba(208,82,58,.4)) drop-shadow(0 3px 10px rgba(0,0,0,.7));animation:titleShimmer 9s ease-in-out infinite;}
 .bst-subtitle{font-size:clamp(.8rem,1.6vw,1.24rem);font-style:italic;color:rgba(232,196,186,.92);max-width:540px;margin:22px auto 0;line-height:1.45;}
-.bst-scroll{position:static;display:flex;flex-direction:column;gap:9px;align-items:center;width:max-content;margin:clamp(22px,3.6vh,38px) auto 0;font-family:'Cinzel',serif;font-size:clamp(.58rem,.7vw,.72rem);letter-spacing:4px;color:var(--bst);text-decoration:none;text-shadow:0 0 1px rgba(0,0,0,1),0 1px 4px rgba(0,0,0,.95),0 3px 16px rgba(5,8,22,.85);transition:opacity .35s ease,visibility .35s ease;animation:scrollFloat 2.8s ease-in-out infinite;}
+.bst-scroll{position:static;display:flex;flex-direction:column;gap:9px;align-items:center;width:max-content;margin:clamp(22px,3.6vh,38px) auto 0;font-family:'Cinzel',serif;font-size:clamp(.58rem,.7vw,.72rem);letter-spacing:4px;text-decoration:none;text-shadow:0 0 1px rgba(0,0,0,1),0 1px 4px rgba(0,0,0,.95),0 3px 16px rgba(5,8,22,.85);transition:opacity .35s ease,visibility .35s ease;animation:scrollFloat 2.8s ease-in-out infinite;}
+.bst-scroll-text{background:linear-gradient(90deg,var(--gold) 0%,var(--bst) 55%,var(--gold) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;}
 .bst-scroll i{display:block;position:relative;width:23px;height:34px;border:1px solid rgba(208,82,58,.82);border-radius:14px;box-shadow:0 0 12px rgba(208,82,58,.1);}
 .bst-scroll i::after{content:'✦';position:absolute;top:4px;left:50%;font-size:8px;line-height:8px;color:var(--bst);text-shadow:0 0 8px rgba(208,82,58,.8);transform:translateX(-50%);animation:scrollDot 1.8s ease-in-out infinite;}
 .bst-scroll.is-hidden{opacity:0;visibility:hidden;pointer-events:none;}
@@ -339,10 +341,10 @@ footer::before{content:'';position:absolute;inset:0;pointer-events:none;backgrou
   <span class="bst-sparkle" aria-hidden="true"></span>
   <span class="bst-sparkle" aria-hidden="true"></span>
   <div class="bst-hero__content">
-    <p class="bst-eyebrow" data-i18n="bestiary.hero.eyebrow">WHERE LEGENDS TAKE SHAPE</p>
+    <p class="bst-eyebrow"><span class="bst-eyebrow-text" data-i18n="bestiary.hero.eyebrow">WHERE LEGENDS TAKE SHAPE</span></p>
     <h1 id="bst-title" data-i18n="bestiary.hero.title">BESTIARY</h1>
     <p class="bst-subtitle" data-i18n="bestiary.hero.subtitle">From ancient dragons to creatures no map has ever named.</p>
-    <a class="bst-scroll" href="#bst-categories"><span data-i18n="bestiary.hero.scroll">SCROLL TO DISCOVER</span><i aria-hidden="true"></i></a>
+    <a class="bst-scroll" href="#bst-categories"><span class="bst-scroll-text" data-i18n="bestiary.hero.scroll">SCROLL TO DISCOVER</span><i aria-hidden="true"></i></a>
   </div>
 </section>
 
