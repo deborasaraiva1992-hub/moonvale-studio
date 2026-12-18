@@ -203,7 +203,7 @@ footer::before{content:'';position:absolute;inset:0;pointer-events:none;backgrou
 /* ── CATEGORY CARDS — same positioning as artefacts.html's collection
    grid: zero top padding so the row sits flush against the hero's
    own bottom fade, no gap between them. ── */
-.bst-cat-section{padding-top:0;margin-top:clamp(-120px,-6vw,-40px);max-width:none;padding-left:0;padding-right:0;}
+.bst-cat-section{padding-top:0;padding-bottom:0;margin-top:clamp(-120px,-6vw,-40px);max-width:none;padding-left:0;padding-right:0;}
 .bst-cat-panel{position:relative;padding:clamp(20px,3vw,40px) 0 clamp(28px,3.6vw,48px);}
 .bst-cat-header{display:flex;align-items:center;justify-content:center;gap:16px;margin-bottom:clamp(24px,3.4vw,42px);padding:0 clamp(16px,3vw,48px);}
 .bst-cat-orn{color:var(--bst);font-size:.85rem;opacity:.8;}
@@ -214,7 +214,7 @@ footer::before{content:'';position:absolute;inset:0;pointer-events:none;backgrou
 .bst-cat-frame img{width:100%;height:100%;object-fit:contain;display:block;filter:drop-shadow(0 10px 26px rgba(0,0,0,.6));}
 .bst-cat-name{position:absolute;left:8px;right:8px;bottom:16%;text-align:center;padding:10px 6px;background:radial-gradient(ellipse 85% 62% at center,rgba(5,8,22,.82) 0%,rgba(5,8,22,.55) 50%,rgba(5,8,22,0) 78%);font-family:'Cinzel',serif;font-size:clamp(.5rem,1vw,.78rem);letter-spacing:1.5px;color:var(--gold-hi);text-shadow:0 0 20px rgba(245,217,127,.3);text-transform:uppercase;}
 @media(max-width:1100px){.bst-cat-grid{grid-template-columns:repeat(4,1fr);}}
-@media(max-width:600px){.bst-cat-section{padding-bottom:40px;}.bst-cat-header{gap:10px;margin-bottom:18px;}.bst-cat-grid{grid-template-columns:repeat(2,1fr);gap:8px;}.bst-cat-name{font-size:.56rem;letter-spacing:1px;padding:8px 4px;}}
+@media(max-width:600px){.bst-cat-header{gap:10px;margin-bottom:18px;}.bst-cat-grid{grid-template-columns:repeat(2,1fr);gap:8px;}.bst-cat-name{font-size:.56rem;letter-spacing:1px;padding:8px 4px;}}
 
 /* ── ETHERNIA CREATURES BANNER — same left/right bounds as the
    category grid (full-bleed technique, same clamp padding) ── */
