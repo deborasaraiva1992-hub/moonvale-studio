@@ -187,6 +187,16 @@ footer::before{content:'';position:absolute;inset:0;pointer-events:none;backgrou
 .bst-scroll i::after{content:'✦';position:absolute;top:4px;left:50%;font-size:8px;line-height:8px;color:var(--bst);text-shadow:0 0 8px rgba(208,82,58,.8);transform:translateX(-50%);animation:scrollDot 1.8s ease-in-out infinite;}
 .bst-scroll.is-hidden{opacity:0;visibility:hidden;pointer-events:none;}
 @keyframes sparkleTwinkle{0%,100%{opacity:0;transform:scale(.4);}50%{opacity:1;transform:scale(1);}}
+/* ── HERO AAA EFFECTS ── */
+.bst-hero__eyeglow{position:absolute;z-index:1;left:21.3%;top:21.5%;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:radial-gradient(circle,rgba(255,190,100,.95) 0%,rgba(255,100,30,.55) 45%,transparent 75%);pointer-events:none;animation:eyeGlowPulse 2.6s ease-in-out infinite;}
+@keyframes eyeGlowPulse{0%,100%{opacity:.55;transform:scale(.8);}50%{opacity:1;transform:scale(1.2);}}
+.bst-hero__lightning{position:absolute;z-index:1;left:85%;top:20%;width:30%;height:34%;margin:-17% 0 0 -15%;background:radial-gradient(ellipse at 45% 40%,rgba(255,255,255,.95) 0%,rgba(215,225,255,.5) 22%,transparent 58%);opacity:0;pointer-events:none;mix-blend-mode:screen;animation:lightningFlash 7.5s linear infinite;}
+@keyframes lightningFlash{0%,91%{opacity:0;}91.4%{opacity:.85;}91.8%{opacity:.1;}92.3%{opacity:.75;}93%{opacity:0;}100%{opacity:0;}}
+.bst-hero__mist{position:absolute;z-index:1;left:3%;top:52%;width:94%;height:26%;pointer-events:none;filter:blur(7px);background:radial-gradient(ellipse 22% 60% at 18% 50%,rgba(255,255,255,.13) 0%,transparent 72%),radial-gradient(ellipse 28% 55% at 52% 55%,rgba(255,240,230,.11) 0%,transparent 72%),radial-gradient(ellipse 20% 50% at 84% 42%,rgba(255,255,255,.12) 0%,transparent 72%);animation:heroMistDrift 20s ease-in-out infinite alternate;}
+@keyframes heroMistDrift{0%{transform:translateX(-2%);}100%{transform:translateX(2.5%);}}
+.bst-ember{position:absolute;z-index:1;width:3px;height:3px;border-radius:50%;background:#ffb347;box-shadow:0 0 6px 2px rgba(255,140,40,.8);pointer-events:none;opacity:0;animation:emberRise 5s ease-in infinite;}
+@keyframes emberRise{0%{opacity:0;transform:translateY(0) scale(1);}12%{opacity:1;}78%{opacity:.55;}100%{opacity:0;transform:translateY(-110px) scale(.35);}}
+@media(max-width:700px){.bst-hero__lightning{width:44%;height:30%;left:82%;}}
 @keyframes bloom{to{opacity:.72}}
 @keyframes titleShimmer{0%,100%{background-position:0% 50%;}50%{background-position:100% 50%;}}
 @keyframes scrollFloat{50%{transform:translateY(-4px)}}
@@ -389,7 +399,20 @@ footer::before{content:'';position:absolute;inset:0;pointer-events:none;backgrou
 
 <!-- HERO -->
 <section class="bst-hero" aria-labelledby="bst-title">
-  <div class="bst-hero__image"><img src="bestiary-hero.webp" alt="A great red dragon beneath a blood moon, overlooking a fire-lit castle" draggable="false"></div>
+  <div class="bst-hero__image">
+    <img src="bestiary-hero.webp" alt="A great red dragon beneath a blood moon, overlooking a fire-lit castle" draggable="false">
+    <span class="bst-hero__eyeglow" aria-hidden="true"></span>
+    <span class="bst-hero__lightning" aria-hidden="true"></span>
+    <span class="bst-hero__mist" aria-hidden="true"></span>
+    <span class="bst-ember" style="left:6%;top:78%;animation-delay:0s" aria-hidden="true"></span>
+    <span class="bst-ember" style="left:11%;top:68%;animation-delay:.8s" aria-hidden="true"></span>
+    <span class="bst-ember" style="left:16%;top:82%;animation-delay:1.6s" aria-hidden="true"></span>
+    <span class="bst-ember" style="left:21%;top:60%;animation-delay:2.4s" aria-hidden="true"></span>
+    <span class="bst-ember" style="left:9%;top:55%;animation-delay:3.2s" aria-hidden="true"></span>
+    <span class="bst-ember" style="left:26%;top:74%;animation-delay:4s" aria-hidden="true"></span>
+    <span class="bst-ember" style="left:14%;top:48%;animation-delay:1.2s" aria-hidden="true"></span>
+    <span class="bst-ember" style="left:30%;top:66%;animation-delay:2.8s" aria-hidden="true"></span>
+  </div>
   <span class="bst-sparkle" aria-hidden="true"></span>
   <span class="bst-sparkle" aria-hidden="true"></span>
   <span class="bst-sparkle" aria-hidden="true"></span>
