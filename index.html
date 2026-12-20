@@ -106,6 +106,12 @@ nav{
   animation:mistRise 8s ease-in-out infinite alternate;
 }
 @keyframes mistRise{0%{opacity:.6;transform:translateY(0);}100%{opacity:.9;transform:translateY(-8px);}}
+/* ── HOME HERO LIGHT EFFECTS ── */
+.home-hero-moonglow{position:absolute;z-index:3;left:82.1%;top:16.6%;width:9%;height:16%;transform:translate(-50%,-50%);pointer-events:none;mix-blend-mode:screen;background:radial-gradient(ellipse at 50% 50%,rgba(255,250,235,.8) 0%,rgba(255,240,210,.4) 35%,transparent 72%);animation:homeGlowPulse 7s ease-in-out infinite;}
+.home-hero-crescentglow{position:absolute;z-index:3;left:47%;top:16%;width:16%;height:26%;transform:translate(-50%,-50%);pointer-events:none;mix-blend-mode:screen;background:radial-gradient(ellipse at 50% 50%,rgba(255,245,220,.75) 0%,rgba(245,217,127,.35) 40%,transparent 74%);animation:homeGlowPulse 6s ease-in-out .5s infinite;}
+.home-hero-cloudglow{position:absolute;z-index:3;left:23.6%;top:19.2%;width:34%;height:40%;transform:translate(-50%,-50%);pointer-events:none;mix-blend-mode:screen;background:radial-gradient(ellipse at 50% 45%,rgba(255,205,130,.55) 0%,rgba(255,170,80,.3) 35%,rgba(255,140,50,.12) 60%,transparent 80%);animation:homeGlowPulse 8s ease-in-out 1s infinite;}
+@keyframes homeGlowPulse{0%,100%{opacity:.7;}50%{opacity:1;}}
+@media(max-width:900px){.home-hero-moonglow,.home-hero-crescentglow,.home-hero-cloudglow{display:none;}}
 
 /* realm labels — now sit right above their portal buttons */
 .hero-realm-labels{display:none;} /* legacy, replaced by per-button labels */
@@ -893,6 +899,9 @@ footer::before{opacity:.08;animation-duration:24s;}
     <img src="home-hero.webp" alt="Moonvale — Between Stars and Stories" draggable="false">
     <div class="hero-img-overlay"></div>
     <div class="hero-mist"></div>
+    <span class="home-hero-cloudglow" aria-hidden="true"></span>
+    <span class="home-hero-crescentglow" aria-hidden="true"></span>
+    <span class="home-hero-moonglow" aria-hidden="true"></span>
   </div>
   <div class="hero-content">
     <div class="hero-logo">
