@@ -242,6 +242,7 @@ footer::before{content:'';position:absolute;inset:0;pointer-events:none;backgrou
 .bst-eth-cta:hover{transform:translateY(-2px);}
 /* ── BESTIARY SPOTLIGHT BANNER ── */
 .bst-spot-section{padding-top:0;}
+.bst-spot-wrap{width:100vw;position:relative;left:50%;transform:translateX(-50%);padding:0 clamp(16px,3vw,48px);box-sizing:border-box;}
 .bst-spot-banner{position:relative;display:block;width:100%;aspect-ratio:1944/809;border-radius:14px;overflow:hidden;text-decoration:none;}
 .bst-spot-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;user-select:none;}
 .bst-spot-panel{position:absolute;top:0;right:0;bottom:0;width:min(42%,520px);display:flex;flex-direction:column;justify-content:center;gap:clamp(8px,1vw,14px);padding:clamp(18px,3vw,42px) clamp(22px,3.6vw,50px);}
@@ -474,6 +475,7 @@ footer::before{content:'';position:absolute;inset:0;pointer-events:none;backgrou
 
 <!-- BESTIARY SPOTLIGHT -->
 <section class="section fade-in bst-spot-section">
+ <div class="bst-spot-wrap">
   <div class="bst-spot-banner">
     <img class="bst-spot-bg" src="bestiary-spotlight-dragon.webp" alt="" loading="lazy">
     <div class="bst-spot-panel">
@@ -488,6 +490,7 @@ footer::before{content:'';position:absolute;inset:0;pointer-events:none;backgrou
       <span class="bst-spot-cta" data-i18n="bestiary.spot.cta">Read the Record →</span>
     </div>
   </div>
+ </div>
 </section>
 
 <!-- FOOTER -->
