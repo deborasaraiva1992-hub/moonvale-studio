@@ -186,6 +186,17 @@ footer::before{opacity:.08;animation-duration:24s;}
 .fan-moon-glow{position:absolute;z-index:1;left:65.2%;top:12.1%;width:13%;height:23%;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(235,240,255,.5) 0%,rgba(200,210,255,.28) 35%,rgba(160,170,230,.1) 60%,transparent 78%);mix-blend-mode:screen;pointer-events:none;animation:moonGlowPulse 7s ease-in-out infinite;}
 @keyframes moonGlowPulse{0%,100%{opacity:.6;transform:translate(-50%,-50%) scale(.94);}50%{opacity:1;transform:translate(-50%,-50%) scale(1.08);}}
 @media(max-width:900px){.fan-moon-glow{display:none;}}
+/* Warm flicker reinforcing three of the lit lanterns nearest the
+   camera, instead of a static glow — they already carry the light,
+   this just makes the flame feel alive. */
+.fan-lantern-glow{position:absolute;z-index:1;margin:-50% 0 0 -50%;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(255,225,170,.75) 0%,rgba(255,180,90,.45) 34%,rgba(255,140,50,.2) 60%,transparent 80%);mix-blend-mode:screen;animation-name:lanternFlicker;animation-timing-function:ease-in-out;animation-iteration-count:infinite;animation-duration:var(--d,2.6s);animation-delay:var(--dl,0s);}
+@keyframes lanternFlicker{0%,100%{opacity:.6;transform:scale(.9);}30%{opacity:1;transform:scale(1.08);}55%{opacity:.75;transform:scale(.96);}80%{opacity:1;transform:scale(1.05);}}
+/* A thin band of mist over the river at the base of the waterfalls,
+   for depth — same drifting technique as the Bestiary hero's mist. */
+.fan-river-mist{position:absolute;z-index:1;left:48%;top:60.9%;width:43%;height:21.3%;pointer-events:none;filter:blur(6px);background:radial-gradient(ellipse 26% 55% at 20% 55%,rgba(210,220,255,.14) 0%,transparent 72%),radial-gradient(ellipse 30% 50% at 55% 50%,rgba(220,225,245,.12) 0%,transparent 72%),radial-gradient(ellipse 24% 50% at 85% 45%,rgba(210,220,255,.13) 0%,transparent 72%);animation:riverMistDrift 22s ease-in-out infinite alternate;}
+@keyframes riverMistDrift{0%{transform:translateX(0) translateY(0);}100%{transform:translateX(2.5%) translateY(-3%);}}
+@media(max-width:900px){.fan-lantern-glow,.fan-river-mist{display:none;}}
+@media(prefers-reduced-motion:reduce){.fan-lantern-glow,.fan-river-mist{animation:none!important;}}
 .fan-sparkle{position:absolute;z-index:1;width:4px;height:4px;border-radius:50%;background:var(--fan);box-shadow:0 0 8px 2px rgba(155,142,196,.8);animation:sparkleTwinkle 4s ease-in-out infinite;}
 .fan-sparkle:nth-child(1){top:22%;left:30%;animation-delay:0s;}
 .fan-sparkle:nth-child(2){top:65%;left:68%;animation-delay:1.3s;width:3px;height:3px;}
@@ -399,6 +410,10 @@ footer::before{opacity:.08;animation-duration:24s;}
 <section class="fan-hero" aria-labelledby="fan-title">
   <div class="fan-hero__image"><img src="realm-of-shadows.webp" alt="Fantasy realm of shadows beneath an eternal moon" draggable="false"></div>
   <span class="fan-moon-glow" aria-hidden="true"></span>
+  <span class="fan-lantern-glow" style="left:12.1%;top:13%;width:26px;height:26px;--d:2.6s;--dl:0s" aria-hidden="true"></span>
+  <span class="fan-lantern-glow" style="left:2.3%;top:42%;width:20px;height:20px;--d:2.2s;--dl:.9s" aria-hidden="true"></span>
+  <span class="fan-lantern-glow" style="left:38%;top:49.7%;width:18px;height:18px;--d:3s;--dl:1.6s" aria-hidden="true"></span>
+  <span class="fan-river-mist" aria-hidden="true"></span>
   <span class="fan-sparkle" aria-hidden="true"></span>
   <span class="fan-sparkle" aria-hidden="true"></span>
   <span class="fan-sparkle" aria-hidden="true"></span>
