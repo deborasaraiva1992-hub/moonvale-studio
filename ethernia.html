@@ -780,6 +780,16 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:-1;ba
 /* A handful of slow-drifting sparkles behind the title — the site's
    ambient star canvas reads faintly against this bright sky, so the
    hero gets its own small, deliberate accents. */
+/* Sun glow/rays — a warm pulse layered over the sun already painted
+   into the art, plus faint rotating rays reinforcing its existing
+   halo rather than adding a second, competing light source. */
+.eth-sun-glow{position:absolute;z-index:1;left:21.2%;top:28.6%;width:18%;height:32%;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(255,250,225,.55) 0%,rgba(255,225,140,.32) 35%,rgba(255,200,100,.12) 60%,transparent 78%);mix-blend-mode:screen;pointer-events:none;animation:sunGlowPulse 6s ease-in-out infinite;}
+@keyframes sunGlowPulse{0%,100%{opacity:.65;transform:translate(-50%,-50%) scale(.92);}50%{opacity:1;transform:translate(-50%,-50%) scale(1.1);}}
+/* Slow-rising motes of light near the floating isles — reads as
+   drifting starlight rather than embers, matching this realm's tone. */
+.eth-stardust{position:absolute;z-index:1;width:3px;height:3px;border-radius:50%;background:#fff9e8;box-shadow:0 0 7px 2px rgba(255,240,180,.85);pointer-events:none;opacity:0;animation:stardustRise 7s ease-in infinite;}
+@keyframes stardustRise{0%{opacity:0;transform:translateY(0) scale(.8);}15%{opacity:1;}80%{opacity:.5;}100%{opacity:0;transform:translateY(-70px) scale(.3);}}
+@media(max-width:900px){.eth-sun-glow,.eth-stardust{display:none;}}
 .eth-sparkle{position:absolute;z-index:1;width:4px;height:4px;border-radius:50%;background:var(--gold-hi);box-shadow:0 0 8px 2px rgba(245,217,127,.8);animation:sparkleTwinkle 4s ease-in-out infinite;}
 .eth-sparkle:nth-child(1){top:22%;left:30%;animation-delay:0s;}
 .eth-sparkle:nth-child(2){top:65%;left:68%;animation-delay:1.3s;width:3px;height:3px;}
@@ -942,6 +952,12 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:-1;ba
 <main>
 <section class="eth-hero" aria-labelledby="eth-title">
   <div class="eth-hero__image"><img src="ethernia-hero-realm-of-light.webp" alt="Ethernia celestial city and guardian beneath starlight" width="3344" height="1882" fetchpriority="high" draggable="false"></div>
+  <span class="eth-sun-glow" aria-hidden="true"></span>
+  <span class="eth-stardust" style="left:66%;top:11.7%;animation-delay:0s" aria-hidden="true"></span>
+  <span class="eth-stardust" style="left:75.7%;top:13.8%;animation-delay:1.8s" aria-hidden="true"></span>
+  <span class="eth-stardust" style="left:58.6%;top:24.1%;animation-delay:3.4s" aria-hidden="true"></span>
+  <span class="eth-stardust" style="left:39.6%;top:31.7%;animation-delay:5.1s" aria-hidden="true"></span>
+  <span class="eth-stardust" style="left:58.2%;top:42.8%;animation-delay:2.4s" aria-hidden="true"></span>
   <span class="eth-sparkle" aria-hidden="true"></span>
   <span class="eth-sparkle" aria-hidden="true"></span>
   <span class="eth-sparkle" aria-hidden="true"></span>
