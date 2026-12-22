@@ -11,15 +11,19 @@
   };
 
   function detectZone(){
-    const file=location.pathname.split('/').pop();
-    if(file==='ethernia.html')return'ethernia';
-    if(file==='fantasy.html')return'fantasy';
-    if(file==='lore-library.html')return'lore';
-    if(file==='hidden-worlds.html')return'lore';
-    if(file==='hidden-worlds-checkout.html')return'lore';
-    if(file==='bestiary.html')return'lore';
-    if(file==='artefacts.html')return'shop';
-    if(file==='chronicles.html'||file==='relics.html'||file==='characters.html'||file==='regions.html')return'lore';
+    // Netlify's Pretty URLs strip the .html extension from in-site links
+    // (e.g. "/ethernia" instead of "/ethernia.html"), so normalize it away
+    // before comparing — otherwise every page served through a clicked link
+    // fails every check below and silently falls back to the general theme.
+    const file=location.pathname.split('/').pop().replace(/\.html$/,'');
+    if(file==='ethernia')return'ethernia';
+    if(file==='fantasy')return'fantasy';
+    if(file==='lore-library')return'lore';
+    if(file==='hidden-worlds')return'lore';
+    if(file==='hidden-worlds-checkout')return'lore';
+    if(file==='bestiary')return'lore';
+    if(file==='artefacts')return'shop';
+    if(file==='chronicles'||file==='relics'||file==='characters'||file==='regions')return'lore';
     if(document.querySelector('.realm-ethernia'))return'ethernia';
     if(document.querySelector('.realm-fantasy'))return'fantasy';
     // Any artefacts collection page (Dark Medieval Legends and the other
