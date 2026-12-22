@@ -180,6 +180,12 @@ footer::before{opacity:.08;animation-duration:24s;}
 .fan-hero__image img{width:100%;height:auto;display:block;object-fit:contain;filter:saturate(1.05) contrast(1.02);}
 .fan-hero__image::before{content:'';position:absolute;inset:0;z-index:1;background:radial-gradient(ellipse 74% 66% at 50% 42%,rgba(5,8,22,.62) 0%,rgba(5,8,22,.36) 52%,rgba(5,8,22,.1) 82%,transparent 96%),linear-gradient(180deg,transparent 70%,rgba(5,8,22,.32) 82%,rgba(5,8,22,.72) 92%,rgba(5,8,22,1) 100%);}
 .fan-hero__image::after{content:'';position:absolute;inset:0;z-index:2;background:radial-gradient(ellipse at 50% 38%,rgba(155,142,196,.22),transparent 36%),radial-gradient(ellipse at 50% 12%,rgba(179,214,255,.12),transparent 50%);animation:bloom 6s ease-in-out infinite alternate;pointer-events:none;}
+/* A cool, pale pulse behind the moon already painted into the art —
+   reinforces its glow through the clouds instead of adding a second
+   light source. */
+.fan-moon-glow{position:absolute;z-index:1;left:65.2%;top:12.1%;width:13%;height:23%;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(235,240,255,.5) 0%,rgba(200,210,255,.28) 35%,rgba(160,170,230,.1) 60%,transparent 78%);mix-blend-mode:screen;pointer-events:none;animation:moonGlowPulse 7s ease-in-out infinite;}
+@keyframes moonGlowPulse{0%,100%{opacity:.6;transform:translate(-50%,-50%) scale(.94);}50%{opacity:1;transform:translate(-50%,-50%) scale(1.08);}}
+@media(max-width:900px){.fan-moon-glow{display:none;}}
 .fan-sparkle{position:absolute;z-index:1;width:4px;height:4px;border-radius:50%;background:var(--fan);box-shadow:0 0 8px 2px rgba(155,142,196,.8);animation:sparkleTwinkle 4s ease-in-out infinite;}
 .fan-sparkle:nth-child(1){top:22%;left:30%;animation-delay:0s;}
 .fan-sparkle:nth-child(2){top:65%;left:68%;animation-delay:1.3s;width:3px;height:3px;}
@@ -392,6 +398,7 @@ footer::before{opacity:.08;animation-duration:24s;}
 <!-- HERO -->
 <section class="fan-hero" aria-labelledby="fan-title">
   <div class="fan-hero__image"><img src="realm-of-shadows.webp" alt="Fantasy realm of shadows beneath an eternal moon" draggable="false"></div>
+  <span class="fan-moon-glow" aria-hidden="true"></span>
   <span class="fan-sparkle" aria-hidden="true"></span>
   <span class="fan-sparkle" aria-hidden="true"></span>
   <span class="fan-sparkle" aria-hidden="true"></span>
