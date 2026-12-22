@@ -274,6 +274,7 @@ footer::before{opacity:.08;animation-duration:24s;}
 .unlock-img-wrap img{width:100%;height:auto;display:block;}
 .unlock-labels{position:absolute;left:4.85%;right:4.85%;top:70%;height:17%;display:grid;grid-template-columns:18.94% 20.02% 21.95% 19.99% 19.10%;align-items:center;}
 .unlock-labels span{display:flex;align-items:center;justify-content:center;height:100%;font-family:'Cinzel',serif;font-size:clamp(.3rem,1.45vw,1.05rem);letter-spacing:clamp(.2px,.15vw,1.5px);line-height:1.2;color:var(--gold-hi);text-transform:uppercase;text-align:center;padding:0 2%;text-shadow:0 1px 6px rgba(0,0,0,.85);}
+@media(max-width:900px){.unlock-labels{top:66%;height:24%;}.unlock-labels span{min-width:0;flex-direction:column;gap:1px;font-size:clamp(.34rem,2.3vw,.55rem);letter-spacing:.2px;line-height:1.2;padding:0 1%;white-space:nowrap;}}
 
 /* PIECE 3 — A GLIMPSE OF WHAT AWAITS YOU */
 .glimpse-section{padding:10px 0 30px;}
@@ -295,6 +296,8 @@ footer::before{opacity:.08;animation-duration:24s;}
   .glimpse-left>.glimpse-divider{display:none;}
   .glimpse-left{padding-top:9%;left:12%;width:34%;}
   .glimpse-kicker{right:auto;left:12%;width:34%;display:flex;align-items:center;justify-content:center;}
+  .glimpse-title span{white-space:nowrap;}
+  .glimpse-title{font-size:clamp(.42rem,1.7vw,1.5rem);}
 }
 .glimpse-lock{width:clamp(16px,3.4vw,34px);height:clamp(16px,3.4vw,34px);border-radius:50%;border:1px solid rgba(216,192,138,.5);display:flex;align-items:center;justify-content:center;color:var(--gold-hi);margin-bottom:clamp(2px,.6vw,10px);background:rgba(5,8,22,.6);flex-shrink:0;}
 .glimpse-lock svg{width:42%;height:42%;}
