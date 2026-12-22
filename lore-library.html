@@ -744,6 +744,11 @@ footer::before{opacity:.08;animation-duration:24s;}
   let W,H;
   function resize(){const r=c.parentElement.getBoundingClientRect();const dpr=window.devicePixelRatio||1;W=r.width;H=r.height;c.width=W*dpr;c.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);}
   resize();window.addEventListener('resize',resize,{passive:true});
+  // The hero image determines this canvas's parent height, but it may not
+  // have finished loading (or decoding) by the time resize() first runs —
+  // sizing the canvas against a still-collapsed wrapper traps every star
+  // in a sliver near the top, which never corrects itself without this.
+  if('ResizeObserver' in window)new ResizeObserver(resize).observe(c.parentElement);
   const R=(a,b)=>a+Math.random()*(b-a);
   class Star{
     constructor(){this.reset(true);}
