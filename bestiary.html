@@ -169,8 +169,8 @@ footer::before{content:'';position:absolute;inset:0;pointer-events:none;backgrou
 .bst-hero{position:relative;min-height:auto;padding-top:calc(72px + env(safe-area-inset-top));overflow:hidden;isolation:isolate;}
 .bst-hero__image{position:relative;width:100%;z-index:0;overflow:hidden;}
 .bst-hero__image img{width:100%;height:auto;display:block;object-fit:contain;filter:saturate(1.08) contrast(1.04);}
-.bst-hero__image::before{content:'';position:absolute;inset:0;z-index:1;background:radial-gradient(ellipse 30% 26% at 29% 19%,rgba(5,8,22,.6) 0%,rgba(5,8,22,.32) 60%,transparent 92%),radial-gradient(ellipse 74% 66% at 50% 42%,rgba(5,8,22,.62) 0%,rgba(5,8,22,.36) 52%,rgba(5,8,22,.1) 82%,transparent 96%),linear-gradient(to bottom,rgba(5,8,22,1) 0%,transparent 10%,transparent 55%,rgba(5,8,22,1) 100%);}
-.bst-hero__image::after{content:'';position:absolute;inset:0;z-index:2;background:radial-gradient(ellipse at 50% 38%,rgba(208,82,58,.22),transparent 36%),radial-gradient(ellipse at 50% 12%,rgba(245,217,127,.1),transparent 50%);animation:bloom 6s ease-in-out infinite alternate;pointer-events:none;}
+.bst-hero__image::before{content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(to bottom,rgba(5,8,22,1) 0%,transparent 10%,transparent 55%,rgba(5,8,22,1) 100%);}
+.bst-hero__image::after{content:'';position:absolute;inset:0;z-index:2;background:radial-gradient(ellipse at 50% 38%,rgba(208,82,58,.22),transparent 36%),radial-gradient(ellipse at 50% 12%,rgba(245,217,127,.1),transparent 50%),radial-gradient(ellipse 13% 20% at 29% 15%,rgba(255,246,222,.5) 0%,rgba(255,230,180,.22) 42%,transparent 78%);animation:bloom 6s ease-in-out infinite alternate;pointer-events:none;}
 .bst-sparkle{position:absolute;z-index:1;width:4px;height:4px;border-radius:50%;background:var(--bst);box-shadow:0 0 8px 2px rgba(208,82,58,.8);animation:sparkleTwinkle 4s ease-in-out infinite;}
 .bst-sparkle:nth-child(1){top:22%;left:30%;animation-delay:0s;}
 .bst-sparkle:nth-child(2){top:65%;left:68%;animation-delay:1.3s;width:3px;height:3px;}
@@ -187,11 +187,22 @@ footer::before{content:'';position:absolute;inset:0;pointer-events:none;backgrou
 .bst-scroll i::after{content:'✦';position:absolute;top:4px;left:50%;font-size:8px;line-height:8px;color:var(--bst);text-shadow:0 0 8px rgba(208,82,58,.8);transform:translateX(-50%);animation:scrollDot 1.8s ease-in-out infinite;}
 .bst-scroll.is-hidden{opacity:0;visibility:hidden;pointer-events:none;}
 @keyframes sparkleTwinkle{0%,100%{opacity:0;transform:scale(.4);}50%{opacity:1;transform:scale(1);}}
+/* ── HERO AAA EFFECTS ── */
+.bst-hero__eyeglow{position:absolute;z-index:1;left:21.3%;top:21.5%;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:radial-gradient(circle,rgba(255,190,100,.95) 0%,rgba(255,100,30,.55) 45%,transparent 75%);pointer-events:none;animation:eyeGlowPulse 2.6s ease-in-out infinite;}
+@keyframes eyeGlowPulse{0%,100%{opacity:.55;transform:scale(.8);}50%{opacity:1;transform:scale(1.2);}}
+.bst-hero__lightning{position:absolute;z-index:1;left:84%;top:9%;width:13%;height:11%;transform:translate(-50%,-50%);background:radial-gradient(ellipse at 50% 50%,rgba(255,255,255,1) 0%,rgba(220,230,255,.8) 25%,rgba(190,210,255,.4) 48%,transparent 72%);opacity:0;pointer-events:none;mix-blend-mode:screen;animation:lightningFlash 5s linear infinite;}
+@keyframes lightningFlash{0%,86%{opacity:0;}86.4%{opacity:1;}86.8%{opacity:.15;}87.3%{opacity:.9;}87.7%{opacity:.1;}88.3%{opacity:.6;}89%{opacity:0;}100%{opacity:0;}}
+.bst-hero__mist{position:absolute;z-index:1;left:3%;top:52%;width:94%;height:26%;pointer-events:none;filter:blur(7px);background:radial-gradient(ellipse 22% 60% at 18% 50%,rgba(255,255,255,.13) 0%,transparent 72%),radial-gradient(ellipse 28% 55% at 52% 55%,rgba(255,240,230,.11) 0%,transparent 72%),radial-gradient(ellipse 20% 50% at 84% 42%,rgba(255,255,255,.12) 0%,transparent 72%);animation:heroMistDrift 20s ease-in-out infinite alternate;}
+@keyframes heroMistDrift{0%{transform:translateX(-2%);}100%{transform:translateX(2.5%);}}
+.bst-ember{position:absolute;z-index:1;width:3px;height:3px;border-radius:50%;background:#ffb347;box-shadow:0 0 6px 2px rgba(255,140,40,.8);pointer-events:none;opacity:0;animation:emberRise 5s ease-in infinite;}
+@keyframes emberRise{0%{opacity:0;transform:translateY(0) scale(1);}12%{opacity:1;}78%{opacity:.55;}100%{opacity:0;transform:translateY(-110px) scale(.35);}}
+@media(max-width:700px){.bst-hero__lightning{width:20%;height:11%;left:82%;}}
 @keyframes bloom{to{opacity:.72}}
 @keyframes titleShimmer{0%,100%{background-position:0% 50%;}50%{background-position:100% 50%;}}
 @keyframes scrollFloat{50%{transform:translateY(-4px)}}
 @keyframes scrollDot{50%{transform:translate(-50%,11px);opacity:.2}}
-@media(max-width:900px){.bst-hero__content{max-width:none;padding:0 20px;}.bst-hero h1{font-size:clamp(1.6rem,7vw,2.4rem);letter-spacing:clamp(2px,.7vw,6px);margin-bottom:clamp(0px,.8vw,6px);}.bst-subtitle{font-size:clamp(.7rem,2.2vw,1rem);margin-top:clamp(10px,2vw,16px);}.bst-scroll{margin-top:clamp(4px,.8vh,10px);}}
+@media(max-width:900px){.bst-hero__content{max-width:none;padding:0 20px;}.bst-hero h1{font-size:clamp(1.6rem,7vw,2.4rem);letter-spacing:clamp(2px,.7vw,6px);margin-bottom:clamp(0px,.8vw,6px);}.bst-subtitle{font-size:clamp(.56rem,2vw,.8rem);margin-top:clamp(4px,1.4vw,10px);}.bst-scroll{margin-top:clamp(4px,.8vh,10px);}}
+@media(max-width:520px){.bst-scroll{display:flex;gap:7px;font-size:.6rem;letter-spacing:3px}.bst-scroll i{width:18px;height:27px}.bst-scroll i::after{top:4px;font-size:7px;line-height:7px}}
 @media(prefers-reduced-motion:reduce){.bst-hero__image img{transform:none!important}}
 
 /* SECTION BASE (kept for any future non-banner section) */
@@ -203,18 +214,102 @@ footer::before{content:'';position:absolute;inset:0;pointer-events:none;backgrou
 /* ── CATEGORY CARDS — same positioning as artefacts.html's collection
    grid: zero top padding so the row sits flush against the hero's
    own bottom fade, no gap between them. ── */
-.bst-cat-section{padding-top:0;max-width:none;padding-left:0;padding-right:0;}
+.bst-cat-section{padding-top:0;padding-bottom:0;margin-top:clamp(-120px,-6vw,-40px);max-width:none;padding-left:0;padding-right:0;}
 .bst-cat-panel{position:relative;padding:clamp(20px,3vw,40px) 0 clamp(28px,3.6vw,48px);}
 .bst-cat-header{display:flex;align-items:center;justify-content:center;gap:16px;margin-bottom:clamp(24px,3.4vw,42px);padding:0 clamp(16px,3vw,48px);}
 .bst-cat-orn{color:var(--bst);font-size:.85rem;opacity:.8;}
 .bst-cat-title{font-family:'Cinzel',serif;font-size:clamp(1.1rem,2.4vw,1.9rem);letter-spacing:4px;font-weight:400;color:var(--gold-hi);text-shadow:0 0 18px rgba(216,192,138,.2),0 0 34px rgba(208,82,58,.12);}
 .bst-cat-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:clamp(8px,1vw,18px);width:100vw;position:relative;left:50%;transform:translateX(-50%);padding:0 clamp(16px,3vw,48px);box-sizing:border-box;}
 .bst-cat-card{position:relative;aspect-ratio:2/3;border-radius:8px;overflow:hidden;border:1px solid var(--border);background:#050816;}
-.bst-cat-frame{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:7%;}
+.bst-cat-frame{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;}
 .bst-cat-frame img{width:100%;height:100%;object-fit:contain;display:block;filter:drop-shadow(0 10px 26px rgba(0,0,0,.6));}
-.bst-cat-name{position:absolute;left:8px;right:8px;bottom:8%;text-align:center;padding:10px 6px;background:radial-gradient(ellipse 85% 62% at center,rgba(5,8,22,.82) 0%,rgba(5,8,22,.55) 50%,rgba(5,8,22,0) 78%);font-family:'Cinzel',serif;font-size:clamp(.5rem,1vw,.78rem);letter-spacing:1.5px;color:var(--gold-hi);text-shadow:0 0 20px rgba(245,217,127,.3);text-transform:uppercase;}
+.bst-cat-name{position:absolute;left:8px;right:8px;bottom:16%;text-align:center;padding:10px 6px;background:radial-gradient(ellipse 85% 62% at center,rgba(5,8,22,.82) 0%,rgba(5,8,22,.55) 50%,rgba(5,8,22,0) 78%);font-family:'Cinzel',serif;font-size:clamp(.5rem,1vw,.78rem);letter-spacing:1.5px;color:var(--gold-hi);text-shadow:0 0 20px rgba(245,217,127,.3);text-transform:uppercase;}
 @media(max-width:1100px){.bst-cat-grid{grid-template-columns:repeat(4,1fr);}}
-@media(max-width:600px){.bst-cat-section{padding-bottom:40px;}.bst-cat-header{gap:10px;margin-bottom:18px;}.bst-cat-grid{grid-template-columns:repeat(2,1fr);gap:8px;}.bst-cat-name{font-size:.56rem;letter-spacing:1px;padding:8px 4px;}}
+@media(max-width:600px){.bst-cat-header{gap:10px;margin-bottom:18px;}.bst-cat-grid{grid-template-columns:repeat(3,1fr);gap:8px;}.bst-cat-name{font-size:.4rem;letter-spacing:.6px;padding:5px 3px;}}
+
+/* ── ETHERNIA CREATURES BANNER — same left/right bounds as the
+   category grid (full-bleed technique, same clamp padding) ── */
+.bst-eth-section{padding-top:0;padding-bottom:clamp(16px,2vw,32px);}
+.bst-eth-wrap{width:100vw;position:relative;left:50%;transform:translateX(-50%);padding:0 clamp(16px,3vw,48px);box-sizing:border-box;}
+.bst-eth-banner{position:relative;aspect-ratio:1983/793;width:100%;}
+.bst-eth-banner-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center;pointer-events:none;user-select:none;}
+.bst-eth-content{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;padding:9% 10% 7%;}
+.bst-eth-title{font-family:'Cinzel',serif;font-weight:700;font-size:clamp(.95rem,2.6vw,2rem);letter-spacing:3px;color:#3a1f0a;text-align:center;text-shadow:0 1px 0 rgba(255,255,255,.25);margin-bottom:.3em;}
+.bst-eth-sub{font-family:'Cormorant Garamond',serif;font-size:clamp(.6rem,1.15vw,1rem);color:#5a3c1f;text-align:center;margin-bottom:clamp(6px,1.4vw,18px);}
+.bst-eth-carousel{position:relative;display:flex;align-items:center;gap:clamp(4px,1vw,16px);width:100%;max-width:1320px;flex:1;min-height:0;}
+.bst-eth-viewport{overflow:hidden;flex:1;height:100%;}
+.bst-eth-track{display:flex;align-items:center;gap:clamp(8px,1.4vw,20px);height:100%;transition:transform .45s cubic-bezier(.4,0,.2,1);}
+.bst-eth-card{flex-shrink:0;display:flex;flex-direction:column;align-items:center;width:clamp(80px,13vw,170px);}
+.bst-eth-card-img{width:100%;aspect-ratio:1/1;border-radius:6px;border:2px solid #9a6a2a;box-shadow:0 2px 8px rgba(0,0,0,.35),inset 0 0 0 1px rgba(255,214,140,.5);overflow:hidden;background:#1a1006;}
+.bst-eth-card-img img{width:100%;height:100%;object-fit:cover;display:block;}
+.bst-eth-card-name{margin-top:clamp(3px,.6vw,8px);font-family:'Cinzel',serif;font-size:clamp(.42rem,1vw,.85rem);letter-spacing:.5px;color:#3a1f0a;text-align:center;}
+.bst-eth-btn{flex-shrink:0;width:clamp(22px,2.6vw,38px);height:clamp(22px,2.6vw,38px);border-radius:50%;border:2px solid #9a6a2a;background:rgba(58,31,10,.85);color:#f5d97f;font-size:clamp(.8rem,1.6vw,1.3rem);line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:transform .2s,background .2s;}
+.bst-eth-btn:hover{transform:scale(1.1);background:#3a1f0a;}
+.bst-eth-btn:disabled{opacity:.25;cursor:default;transform:none;}
+.bst-eth-dots{display:flex;justify-content:center;gap:6px;margin-top:clamp(2px,.4vw,6px);}
+.bst-eth-dot{width:6px;height:6px;border-radius:50%;background:rgba(58,31,10,.3);border:none;cursor:pointer;padding:0;transition:background .25s,transform .25s;}
+.bst-eth-dot.active{background:#7a1f1f;transform:scale(1.4);}
+.bst-eth-cta{margin-top:clamp(10px,1.8vw,22px);display:inline-flex;align-items:center;gap:8px;padding:clamp(6px,1vw,12px) clamp(14px,2.2vw,28px);background:linear-gradient(#5a1414,#3a0d0d);border:1px solid #c89a4a;border-radius:6px;color:#f5d97f;font-family:'Cinzel',serif;font-size:clamp(.5rem,1vw,.85rem);letter-spacing:1px;text-decoration:none;box-shadow:0 2px 10px rgba(0,0,0,.4);transition:transform .2s;}
+.bst-eth-cta:hover{transform:translateY(-2px);}
+/* ── BESTIARY SPOTLIGHT BANNER ── */
+.bst-spot-section{padding-top:0;padding-bottom:clamp(12px,1.8vw,24px);}
+.bst-spot-wrap{width:100vw;position:relative;left:50%;transform:translateX(-50%);padding:0 clamp(16px,3vw,48px);box-sizing:border-box;}
+.bst-spot-banner{position:relative;display:block;width:100%;aspect-ratio:1935/812;border-radius:14px;overflow:hidden;text-decoration:none;}
+.bst-spot-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;user-select:none;}
+.bst-spot-panel{position:absolute;top:3%;left:52.2%;right:17.3%;bottom:18.7%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(6px,.9vw,12px);padding:0 clamp(6px,1.2vw,16px);text-align:center;}
+.bst-spot-badge{position:relative;display:flex;align-items:center;justify-content:center;width:clamp(240px,34vw,400px);aspect-ratio:1988/667;margin-top:clamp(18px,3.2vw,52px);}
+.bst-spot-badge-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;user-select:none;}
+.bst-spot-badge-text{position:relative;z-index:1;font-family:'Cinzel',serif;font-size:clamp(.5rem,.88vw,.72rem);letter-spacing:1.2px;color:#f5d97f;text-transform:uppercase;text-shadow:0 1px 2px rgba(0,0,0,.7);padding:0 16%;text-align:center;white-space:nowrap;}
+.bst-spot-title{font-family:'Cinzel',serif;font-weight:700;font-size:clamp(1.5rem,3.2vw,2.6rem);letter-spacing:2px;color:#3a1f0a;margin:0;text-shadow:0 1px 0 rgba(255,255,255,.2);}
+.bst-spot-desc{font-family:'Cormorant Garamond',serif;font-size:clamp(.95rem,1.35vw,1.2rem);line-height:1.5;color:#4a2f1a;max-width:42ch;text-align:justify;}
+.bst-spot-stats{display:flex;flex-direction:column;gap:clamp(4px,.6vw,8px);margin-top:2px;}
+.bst-spot-stat{display:flex;align-items:center;gap:8px;font-family:'Cormorant Garamond',serif;font-size:clamp(.88rem,1.25vw,1.1rem);color:#4a2f1a;}
+.bst-spot-stat-icon{width:1.9em;height:1.9em;object-fit:contain;flex-shrink:0;filter:drop-shadow(0 1px 1px rgba(0,0,0,.25));}
+.bst-spot-stat-label{font-family:'Cinzel',serif;font-size:.78em;letter-spacing:1px;color:#5a2e12;text-transform:uppercase;}
+.bst-spot-cta{display:inline-flex;align-items:center;gap:10px;margin-top:clamp(8px,1.2vw,16px);padding:clamp(7px,1vw,11px) clamp(16px,2.2vw,24px);border:1px solid #9a6a2a;border-radius:3px;font-family:'Cinzel',serif;font-size:clamp(.48rem,.78vw,.64rem);letter-spacing:2px;color:#f5d97f;background:rgba(58,15,10,.88);transition:all .3s;}
+.bst-spot-banner:hover .bst-spot-cta{border-color:var(--gold);background:rgba(90,20,15,.95);box-shadow:0 0 25px rgba(216,192,138,.2);}
+@media(max-width:700px){
+.bst-spot-banner{aspect-ratio:1935/812;}
+.bst-spot-bg{position:absolute;inset:0;width:100%;height:100%;}
+.bst-spot-panel{gap:clamp(1px,.6vw,3px);padding:0 2%;justify-content:center;}
+.bst-spot-badge{display:none;}
+.bst-spot-title{font-size:clamp(.42rem,2.6vw,.62rem);letter-spacing:.3px;margin-bottom:0;line-height:1.1;}
+.bst-spot-desc{font-size:clamp(.27rem,1.5vw,.37rem);line-height:1.2;max-width:none;}
+.bst-spot-stats{gap:clamp(1px,.6vw,3px);margin-top:1px;}
+.bst-spot-stat{gap:3px;font-size:clamp(.25rem,1.3vw,.31rem);line-height:1.1;}
+.bst-spot-stat-icon{width:1.15em;height:1.15em;}
+.bst-spot-cta{margin-top:clamp(1px,.6vw,3px);padding:clamp(1px,.7vw,3px) clamp(5px,1.5vw,8px);font-size:clamp(.23rem,1.2vw,.3rem);letter-spacing:.3px;}
+}
+
+/* ── HIDDEN CREATURES BANNER ── */
+.bst-hidden-section{padding-top:0;padding-bottom:clamp(12px,1.8vw,24px);}
+.bst-hidden-banner{position:relative;display:block;width:100vw;left:50%;transform:translateX(-50%);text-decoration:none;}
+.bst-hidden-banner img{width:100%;height:auto;display:block;}
+.bst-hidden-panel{position:absolute;top:0;left:32%;right:38%;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(12px,1.4vw,20px);padding:0 clamp(4px,.8vw,10px);text-align:center;}
+.bst-hidden-title{font-family:'Cinzel',serif;font-weight:700;font-size:clamp(1.7rem,3.4vw,2.7rem);letter-spacing:2px;color:var(--gold-hi);margin:0;text-shadow:0 2px 10px rgba(0,0,0,.8);}
+.bst-hidden-desc{font-family:'Cormorant Garamond',serif;font-size:clamp(1.1rem,1.65vw,1.5rem);line-height:1.5;color:rgba(245,241,232,.88);max-width:36ch;text-shadow:0 1px 6px rgba(0,0,0,.7);}
+.bst-hidden-cta{display:inline-flex;align-items:center;gap:10px;margin-top:clamp(4px,.6vw,10px);padding:clamp(13px,1.7vw,18px) clamp(24px,3.1vw,36px);border:1px solid #9a6a2a;border-radius:3px;font-family:'Cinzel',serif;font-size:clamp(.85rem,1.3vw,1.1rem);letter-spacing:2px;color:#f5d97f;background:rgba(58,15,10,.88);transition:all .3s;white-space:nowrap;}
+.bst-hidden-banner:hover .bst-hidden-cta{border-color:var(--gold);background:rgba(90,20,15,.95);box-shadow:0 0 25px rgba(216,192,138,.2);}
+@media(max-width:700px){.bst-hidden-panel{left:34%;right:38%;top:7%;bottom:7%;gap:4px;}.bst-hidden-title{font-size:.62rem;letter-spacing:.5px;text-shadow:none;}.bst-hidden-desc{display:none;}.bst-hidden-cta{font-size:.32rem;letter-spacing:.4px;padding:4px 8px;gap:3px;margin-top:2px;border-width:.5px;}}
+@media(min-width:701px) and (max-width:1100px){.bst-hidden-title{font-size:1.1rem;}.bst-hidden-desc{font-size:.6rem;line-height:1.3;}.bst-hidden-cta{font-size:.42rem;padding:6px 12px;}}
+
+@media(max-width:700px){
+.bst-cat-panel{padding:clamp(20px,3vw,40px) 0 10px;}
+.bst-eth-section{padding-bottom:4px;}
+.bst-eth-banner{aspect-ratio:2/1;}
+.bst-eth-banner-bg{object-fit:cover;}
+.bst-eth-content{padding:5% 7% 3%;justify-content:center;}
+.bst-eth-title{font-size:clamp(.65rem,3.2vw,1rem);letter-spacing:.8px;margin-bottom:.3em;color:var(--gold-hi);text-shadow:0 2px 8px rgba(0,0,0,.8);}
+.bst-eth-sub{display:none;}
+.bst-eth-carousel{gap:5px;flex:none;}
+.bst-eth-card{width:clamp(48px,16vw,80px);}
+.bst-eth-card-name{display:none;}
+.bst-eth-btn{width:clamp(16px,4.5vw,20px);height:clamp(16px,4.5vw,20px);font-size:clamp(.55rem,1.8vw,.7rem);}
+.bst-eth-dots{margin-top:6px;}
+.bst-eth-dot{width:4px;height:4px;background:rgba(58,31,10,.3);}
+.bst-eth-dot.active{background:#7a1f1f;}
+.bst-eth-cta{margin-top:10px;padding:6px 12px;font-size:clamp(.42rem,2vw,.52rem);}
+}
 
 /* ── Moonvale global polish: compact footer, safe anchors ── */
 :where(section,[id]){scroll-margin-top:calc(84px + env(safe-area-inset-top));}
@@ -334,7 +429,20 @@ footer::before{content:'';position:absolute;inset:0;pointer-events:none;backgrou
 
 <!-- HERO -->
 <section class="bst-hero" aria-labelledby="bst-title">
-  <div class="bst-hero__image"><img src="bestiary-hero.webp" alt="A great red dragon beneath a blood moon, overlooking a fire-lit castle" draggable="false"></div>
+  <div class="bst-hero__image">
+    <img src="bestiary-hero.webp" alt="A great red dragon beneath a blood moon, overlooking a fire-lit castle" draggable="false">
+    <span class="bst-hero__eyeglow" aria-hidden="true"></span>
+    <span class="bst-hero__lightning" aria-hidden="true"></span>
+    <span class="bst-hero__mist" aria-hidden="true"></span>
+    <span class="bst-ember" style="left:6%;top:78%;animation-delay:0s" aria-hidden="true"></span>
+    <span class="bst-ember" style="left:11%;top:68%;animation-delay:.8s" aria-hidden="true"></span>
+    <span class="bst-ember" style="left:16%;top:82%;animation-delay:1.6s" aria-hidden="true"></span>
+    <span class="bst-ember" style="left:21%;top:60%;animation-delay:2.4s" aria-hidden="true"></span>
+    <span class="bst-ember" style="left:9%;top:55%;animation-delay:3.2s" aria-hidden="true"></span>
+    <span class="bst-ember" style="left:26%;top:74%;animation-delay:4s" aria-hidden="true"></span>
+    <span class="bst-ember" style="left:14%;top:48%;animation-delay:1.2s" aria-hidden="true"></span>
+    <span class="bst-ember" style="left:30%;top:66%;animation-delay:2.8s" aria-hidden="true"></span>
+  </div>
   <span class="bst-sparkle" aria-hidden="true"></span>
   <span class="bst-sparkle" aria-hidden="true"></span>
   <span class="bst-sparkle" aria-hidden="true"></span>
@@ -356,35 +464,101 @@ footer::before{content:'';position:absolute;inset:0;pointer-events:none;backgrou
     </div>
     <div class="bst-cat-grid">
       <div class="bst-cat-card">
-        <div class="bst-cat-frame"><img src="bestiary-cat-dragons-v3.webp" alt="Dragons" loading="lazy"></div>
+        <div class="bst-cat-frame"><img src="bestiary-cat-dragons-v6.webp" alt="Dragons" loading="lazy"></div>
         <span class="bst-cat-name" data-i18n="bestiary.cat.dragons">DRAGONS</span>
       </div>
       <div class="bst-cat-card">
-        <div class="bst-cat-frame"><img src="bestiary-cat-wolves.webp" alt="Beasts" loading="lazy"></div>
+        <div class="bst-cat-frame"><img src="bestiary-cat-wolves-v2.webp" alt="Beasts" loading="lazy"></div>
         <span class="bst-cat-name" data-i18n="bestiary.cat.wolves">BEASTS</span>
       </div>
       <div class="bst-cat-card">
-        <div class="bst-cat-frame"><img src="bestiary-cat-griffins.webp" alt="Aerial Creatures" loading="lazy"></div>
+        <div class="bst-cat-frame"><img src="bestiary-cat-griffins-v2.webp" alt="Aerial Creatures" loading="lazy"></div>
         <span class="bst-cat-name" data-i18n="bestiary.cat.griffins">AERIAL CREATURES</span>
       </div>
       <div class="bst-cat-card">
-        <div class="bst-cat-frame"><img src="bestiary-cat-serpents.webp" alt="Aquatic Creatures" loading="lazy"></div>
+        <div class="bst-cat-frame"><img src="bestiary-cat-serpents-v2.webp" alt="Aquatic Creatures" loading="lazy"></div>
         <span class="bst-cat-name" data-i18n="bestiary.cat.serpents">AQUATIC CREATURES</span>
       </div>
       <div class="bst-cat-card">
-        <div class="bst-cat-frame"><img src="bestiary-cat-spirits.webp" alt="Spiritual Beings" loading="lazy"></div>
+        <div class="bst-cat-frame"><img src="bestiary-cat-spirits-v2.webp" alt="Spiritual Beings" loading="lazy"></div>
         <span class="bst-cat-name" data-i18n="bestiary.cat.spirits">SPIRITUAL BEINGS</span>
       </div>
       <div class="bst-cat-card">
-        <div class="bst-cat-frame"><img src="bestiary-cat-fae.webp" alt="Fae Creatures" loading="lazy"></div>
+        <div class="bst-cat-frame"><img src="bestiary-cat-fae-v2.webp" alt="Fae Creatures" loading="lazy"></div>
         <span class="bst-cat-name" data-i18n="bestiary.cat.fae">FAE CREATURES</span>
       </div>
       <div class="bst-cat-card">
-        <div class="bst-cat-frame"><img src="bestiary-cat-phoenix.webp" alt="Mythic Beings" loading="lazy"></div>
+        <div class="bst-cat-frame"><img src="bestiary-cat-phoenix-v2.webp" alt="Mythic Beings" loading="lazy"></div>
         <span class="bst-cat-name" data-i18n="bestiary.cat.phoenix">MYTHIC BEINGS</span>
       </div>
     </div>
   </div>
+</section>
+
+<!-- ETHERNIA CREATURES BANNER -->
+<section class="section fade-in bst-eth-section">
+  <div class="bst-eth-wrap">
+    <div class="bst-eth-banner">
+      <img class="bst-eth-banner-bg" src="bestiary-ethernia-frame-v3.webp" alt="" loading="lazy">
+      <div class="bst-eth-content">
+        <h2 class="bst-eth-title" data-i18n="bestiary.eth.title">THE CREATURES OF MOONVALE</h2>
+        <p class="bst-eth-sub" data-i18n="bestiary.eth.sub">Meet some of the notable beings of our world.</p>
+        <div class="bst-eth-carousel">
+          <button class="bst-eth-btn" id="bstEthPrev" aria-label="Previous">‹</button>
+          <div class="bst-eth-viewport">
+            <div class="bst-eth-track" id="bstEthTrack">
+              <div class="bst-eth-card"><div class="bst-eth-card-img"><img src="bestiary-eth-dragon.webp" alt="Vaelthar, the Red Dragon" loading="lazy"></div><span class="bst-eth-card-name" data-i18n="bestiary.eth.c1">Vaelthar</span></div>
+              <div class="bst-eth-card"><div class="bst-eth-card-img"><img src="bestiary-eth-griffin.webp" alt="Aeryndor, the Golden Griffin" loading="lazy"></div><span class="bst-eth-card-name" data-i18n="bestiary.eth.c2">Aeryndor</span></div>
+              <div class="bst-eth-card"><div class="bst-eth-card-img"><img src="bestiary-eth-phoenix.webp" alt="Azhyra, the Phoenix" loading="lazy"></div><span class="bst-eth-card-name" data-i18n="bestiary.eth.c3">Azhyra</span></div>
+              <div class="bst-eth-card"><div class="bst-eth-card-img"><img src="bestiary-eth-pegasus.webp" alt="Caelion, the Pegasus" loading="lazy"></div><span class="bst-eth-card-name" data-i18n="bestiary.eth.c4">Caelion</span></div>
+              <div class="bst-eth-card"><div class="bst-eth-card-img"><img src="bestiary-eth-ent.webp" alt="Tharom, the Ent" loading="lazy"></div><span class="bst-eth-card-name" data-i18n="bestiary.eth.c5">Tharom</span></div>
+              <div class="bst-eth-card"><div class="bst-eth-card-img"><img src="bestiary-eth-chimera.webp" alt="Vharzok, the Chimera" loading="lazy"></div><span class="bst-eth-card-name" data-i18n="bestiary.eth.c6">Vharzok</span></div>
+              <div class="bst-eth-card"><div class="bst-eth-card-img"><img src="bestiary-eth-hydra.webp" alt="Xyrmora, the Hydra" loading="lazy"></div><span class="bst-eth-card-name" data-i18n="bestiary.eth.c7">Xyrmora</span></div>
+              <div class="bst-eth-card"><div class="bst-eth-card-img"><img src="bestiary-eth-sphinx.webp" alt="Seraphel, the Sphinx" loading="lazy"></div><span class="bst-eth-card-name" data-i18n="bestiary.eth.c8">Seraphel</span></div>
+            </div>
+          </div>
+          <button class="bst-eth-btn" id="bstEthNext" aria-label="Next">›</button>
+        </div>
+        <div class="bst-eth-dots" id="bstEthDots"></div>
+        <a href="#bst-categories" class="bst-eth-cta" data-i18n="bestiary.eth.cta">View the Full Bestiary</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BESTIARY SPOTLIGHT -->
+<section class="section fade-in bst-spot-section">
+ <div class="bst-spot-wrap">
+  <div class="bst-spot-banner">
+    <img class="bst-spot-bg" src="bestiary-spotlight-dragon.webp" alt="" loading="lazy">
+    <div class="bst-spot-panel">
+      <span class="bst-spot-badge">
+        <img class="bst-spot-badge-bg" src="bestiary-badge-ribbon.webp" alt="">
+        <span class="bst-spot-badge-text" data-i18n="bestiary.spot.badge">Bestiary Spotlight</span>
+      </span>
+      <h3 class="bst-spot-title" data-i18n="bestiary.spot.title">Vaelthar</h3>
+      <p class="bst-spot-desc" data-i18n="bestiary.spot.desc">Majestic and ancestral, dragons are living forces of creation and balance, guardians of knowledge and natural order.</p>
+      <div class="bst-spot-stats">
+        <div class="bst-spot-stat"><img class="bst-spot-stat-icon" src="bestiary-icon-habitat.webp?v=2" alt=""><span class="bst-spot-stat-label" data-i18n="bestiary.spot.habitatLabel">Habitat:</span> <span data-i18n="bestiary.spot.habitat">Mountains</span></div>
+        <div class="bst-spot-stat"><img class="bst-spot-stat-icon" src="bestiary-icon-temperament.webp" alt=""><span class="bst-spot-stat-label" data-i18n="bestiary.spot.temperamentLabel">Temperament:</span> <span data-i18n="bestiary.spot.temperament">Intelligent and Territorial</span></div>
+        <div class="bst-spot-stat"><img class="bst-spot-stat-icon" src="bestiary-icon-origin.webp" alt=""><span class="bst-spot-stat-label" data-i18n="bestiary.spot.originLabel">Origin:</span> <span data-i18n="bestiary.spot.origin">Ancestral Realms</span></div>
+      </div>
+      <span class="bst-spot-cta" data-i18n="bestiary.spot.cta">Read the Record</span>
+    </div>
+  </div>
+ </div>
+</section>
+
+<!-- HIDDEN CREATURES BANNER -->
+<section class="section fade-in bst-hidden-section">
+  <a href="hidden-worlds.html" class="bst-hidden-banner">
+    <img src="bestiary-hidden-banner.webp?v=4" alt="" loading="lazy">
+    <div class="bst-hidden-panel">
+      <h3 class="bst-hidden-title" data-i18n="bestiary.hidden.title">Hidden Creatures</h3>
+      <p class="bst-hidden-desc" data-i18n="bestiary.hidden.desc">Access the complete bestiary, with exclusive creatures, detailed lore, illustrations and field records.</p>
+      <span class="bst-hidden-cta" data-i18n="bestiary.hidden.cta">Explore Premium Content</span>
+    </div>
+  </a>
 </section>
 
 <!-- FOOTER -->
@@ -547,6 +721,46 @@ function closeMenu(){document.getElementById('mobileMenu').classList.remove('ope
 
 // ── SCROLL CUE (fades out once the page is scrolled) ──
 const syncScrollIndicator=()=>document.querySelector('.bst-scroll')?.classList.toggle('is-hidden',window.scrollY>16);window.addEventListener('scroll',syncScrollIndicator,{passive:true});syncScrollIndicator();
+
+// ── ETHERNIA CREATURES CAROUSEL ──
+(function(){
+  const track=document.getElementById('bstEthTrack');
+  const dots=document.getElementById('bstEthDots');
+  const prev=document.getElementById('bstEthPrev');
+  const next=document.getElementById('bstEthNext');
+  if(!track)return;
+  const cards=track.querySelectorAll('.bst-eth-card');
+  const total=cards.length;
+  let cur=0;
+  function vis(){return window.innerWidth<=700?2:window.innerWidth<=1100?3:4;}
+  function pages(){return Math.max(1,Math.ceil(total/vis()));}
+  function buildDots(){
+    dots.innerHTML='';
+    for(let i=0;i<pages();i++){
+      const d=document.createElement('button');
+      d.className='bst-eth-dot'+(i===cur?' active':'');
+      d.setAttribute('aria-label','Slide '+(i+1));
+      d.onclick=()=>{cur=i;update();};
+      dots.appendChild(d);
+    }
+  }
+  function update(){
+    const v=vis(),pg=pages()-1;if(cur>pg)cur=pg;
+    const gap=parseFloat(getComputedStyle(track).gap)||12;
+    const cw=cards[0].getBoundingClientRect().width;
+    track.style.transform=`translateX(-${cur*v*(cw+gap)}px)`;
+    dots.querySelectorAll('.bst-eth-dot').forEach((d,i)=>d.classList.toggle('active',i===cur));
+    prev.disabled=cur===0;next.disabled=cur>=pg;
+  }
+  prev.onclick=()=>{if(cur>0){cur--;update();}};
+  next.onclick=()=>{if(cur<pages()-1){cur++;update();}};
+  let sx=0;
+  track.addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true});
+  track.addEventListener('touchend',e=>{const dx=sx-e.changedTouches[0].clientX;if(Math.abs(dx)>50){if(dx>0&&cur<pages()-1){cur++;update();}else if(dx<0&&cur>0){cur--;update();}}});
+  window.addEventListener('resize',()=>{buildDots();update();});
+  buildDots();update();
+})();
 </script>
 </body>
 </html>
+
