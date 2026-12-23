@@ -187,17 +187,20 @@ footer::before{content:'';position:absolute;inset:0;pointer-events:none;backgrou
   .bup-top-text{position:static;padding:18px 14px 2px;}
 }
 
-/* APP LAYOUT */
-.bup-app{display:grid;grid-template-columns:1fr 340px;gap:26px;align-items:start;position:relative;z-index:1;}
+/* CATALOGUE — the user's full frame artwork, shown complete; content sits
+   inside its painted windows (measured as % of the image) on desktop so
+   nothing crops or stretches the art. On mobile there isn't room to overlay
+   that content on the (now much shorter) image, so it stacks below it in
+   plain flow instead, with its own flat-colour backgrounds. */
+.bup-catalogue{position:relative;width:100%;margin-top:clamp(16px,2.5vw,26px);}
+.bup-catalogue-img{width:100%;height:auto;display:block;}
+.bup-app{position:absolute;inset:0;display:grid;grid-template-columns:1fr;}
 
-/* MAROON PANEL (sidebar + grid share one painted field, like the reference) */
-.bup-maroon{position:relative;display:grid;grid-template-columns:220px 1fr;gap:26px;background:linear-gradient(160deg,#3a0808 0%,#200202 100%);border-radius:10px;box-shadow:0 0 0 1px rgba(216,192,138,.5),inset 0 0 0 1px rgba(0,0,0,.4),0 18px 40px rgba(0,0,0,.4);padding:26px 28px 26px 76px;overflow:hidden;}
-.bup-maroon::before{content:'';position:absolute;inset:6px;border:1px solid rgba(216,192,138,.22);border-radius:6px;pointer-events:none;}
-.bup-ribbon-deco{position:absolute;left:0;top:0;height:100%;width:62px;background-image:url('bestiary-unlocked-ribbon.webp');background-repeat:no-repeat;background-position:top center;background-size:100% auto;pointer-events:none;}
-.bup-ribbon-deco::after{content:'';position:absolute;left:0;right:0;bottom:0;top:340px;background:linear-gradient(180deg,rgba(32,2,2,0) 0%,#200202 85%);}
+/* MAROON WINDOW (sidebar + grid share it, like the reference) */
+.bup-maroon{position:absolute;left:10%;top:13%;width:55%;height:73%;display:grid;grid-template-columns:30% 1fr;gap:3%;padding:0 1.3%;}
 
 /* SIDEBAR */
-.bup-sidebar{display:flex;flex-direction:column;gap:18px;position:relative;z-index:1;}
+.bup-sidebar{display:flex;flex-direction:column;gap:14px;position:relative;z-index:1;min-width:0;}
 .bup-search{position:relative;}
 .bup-search input{width:100%;background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:30px;padding:10px 16px 10px 36px;color:var(--text);font-family:'Cormorant Garamond',serif;font-size:.92rem;}
 .bup-search input::placeholder{color:var(--dim);}
@@ -211,15 +214,13 @@ footer::before{content:'';position:absolute;inset:0;pointer-events:none;backgrou
 .bup-filter .cnt{font-size:.72rem;opacity:.55;margin-left:auto;}
 .bup-filter-ico{width:15px;height:15px;flex-shrink:0;opacity:.85;color:var(--gold);}
 .bup-filter.active .bup-filter-ico{opacity:1;}
-.bup-sidebar-deco{width:100%;max-width:150px;height:auto;margin-top:auto;opacity:.9;align-self:center;}
-@media(max-width:900px){.bup-sidebar-deco{display:none;}}
 
 /* GRID */
 .bup-grid-wrap{min-width:0;}
-.bup-grid-heading{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:18px;flex-wrap:wrap;gap:8px;}
+.bup-grid-heading{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px;flex-wrap:wrap;gap:8px;}
 .bup-grid-heading h2{font-family:'Cinzel',serif;font-size:1.1rem;letter-spacing:2px;color:var(--gold-hi);}
 .bup-grid-count{font-size:.8rem;color:var(--dim);}
-.bup-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+.bup-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
 .bup-card{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:3/4;cursor:pointer;border:1px solid var(--border);background:#0a0e1f;transition:transform .3s,border-color .3s,box-shadow .3s;}
 .bup-card:hover{transform:translateY(-4px);border-color:rgba(216,192,138,.5);box-shadow:0 14px 30px rgba(0,0,0,.4);}
 .bup-card.selected{border-color:var(--gold-hi);box-shadow:0 0 0 2px rgba(245,217,127,.3),0 14px 30px rgba(0,0,0,.5);}
@@ -229,42 +230,36 @@ footer::before{content:'';position:absolute;inset:0;pointer-events:none;backgrou
 .bup-card-name{font-family:'Cinzel',serif;font-size:.74rem;letter-spacing:1px;color:var(--gold-hi);display:block;}
 .bup-card-type{font-size:.68rem;color:var(--dim);opacity:.8;}
 .bup-empty{grid-column:1/-1;text-align:center;padding:60px 20px;color:var(--dim);font-style:italic;border:1px dashed var(--border);border-radius:14px;}
-.bup-pagination{display:flex;justify-content:center;gap:8px;margin-top:26px;}
-.bup-page-btn{width:34px;height:34px;border-radius:50%;border:1px solid var(--border);background:none;color:var(--dim);font-family:'Cinzel',serif;font-size:.8rem;cursor:pointer;transition:border-color .2s,color .2s,background .2s;}
+.bup-pagination{display:flex;justify-content:center;gap:6px;margin-top:10px;}
+.bup-page-btn{width:26px;height:26px;border-radius:50%;border:1px solid var(--border);background:none;color:var(--dim);font-family:'Cinzel',serif;font-size:.72rem;cursor:pointer;transition:border-color .2s,color .2s,background .2s;}
 .bup-page-btn:hover{border-color:var(--gold);color:var(--gold-hi);}
 .bup-page-btn.active{background:var(--gold-hi);color:#050816;border-color:var(--gold-hi);}
 
-/* DETAIL "BOOK PAGE" */
-.bup-detail{position:sticky;top:100px;background:linear-gradient(160deg,#fcf1d6 0%,#f3e5bd 100%);color:#2a1d10;border-radius:10px;padding:26px 24px 60px;box-shadow:0 0 0 1px #8a5a1e,inset 0 0 0 1px rgba(216,192,138,.5),0 20px 50px rgba(0,0,0,.5);position:relative;overflow:hidden;}
-.bup-detail::before{content:'';position:absolute;inset:6px;border:1px solid rgba(138,90,30,.45);border-radius:6px;pointer-events:none;}
-.bup-detail-corner-tr{position:absolute;top:0;right:0;width:64px;height:auto;opacity:.9;pointer-events:none;}
-.bup-detail-corner-br{position:absolute;bottom:0;right:0;width:76px;height:auto;opacity:.95;pointer-events:none;}
-.bup-detail-img{width:100%;aspect-ratio:4/3;border-radius:8px;overflow:hidden;margin-bottom:16px;box-shadow:0 8px 20px rgba(0,0,0,.25);}
+/* DETAIL "BOOK PAGE" — the cream window of the frame artwork */
+.bup-detail{position:absolute;left:67%;top:13.5%;width:30%;height:70%;overflow:auto;color:#2a1d10;padding:0 1.5%;}
+.bup-detail-corner-tr{display:none;pointer-events:none;}
+.bup-detail-img{width:100%;aspect-ratio:4/3;border-radius:8px;overflow:hidden;margin-bottom:10px;box-shadow:0 8px 20px rgba(0,0,0,.25);}
 .bup-detail-img img{width:100%;height:100%;object-fit:cover;display:block;}
-.bup-detail-kicker{font-family:'Cinzel',serif;font-size:.6rem;letter-spacing:2.5px;color:#9a6a2e;opacity:.85;margin-bottom:4px;}
-.bup-detail-name{font-family:'Cinzel',serif;font-size:1.4rem;color:#2a1d10;margin-bottom:12px;}
-.bup-detail-divider{width:100%;height:1px;background:linear-gradient(90deg,transparent,rgba(42,29,16,.3),transparent);margin-bottom:14px;}
-.bup-detail-stat{display:flex;align-items:center;gap:10px;margin-bottom:10px;font-size:.86rem;}
-.bup-detail-stat img{width:18px;height:18px;flex-shrink:0;opacity:.85;}
-.bup-detail-stat b{font-family:'Cinzel',serif;font-weight:500;font-size:.72rem;letter-spacing:.5px;color:#6b4a22;margin-right:4px;}
-.bup-detail-desc{font-size:.92rem;line-height:1.55;color:#3a2a16;font-style:italic;margin-top:14px;}
+.bup-detail-kicker{font-family:'Cinzel',serif;font-size:.58rem;letter-spacing:2.5px;color:#9a6a2e;opacity:.85;margin-bottom:3px;}
+.bup-detail-name{font-family:'Cinzel',serif;font-size:1.15rem;color:#2a1d10;margin-bottom:8px;}
+.bup-detail-divider{width:100%;height:1px;background:linear-gradient(90deg,transparent,rgba(42,29,16,.3),transparent);margin-bottom:10px;}
+.bup-detail-stat{display:flex;align-items:center;gap:8px;margin-bottom:7px;font-size:.78rem;}
+.bup-detail-stat img{width:16px;height:16px;flex-shrink:0;opacity:.85;}
+.bup-detail-stat b{font-family:'Cinzel',serif;font-weight:500;font-size:.68rem;letter-spacing:.5px;color:#6b4a22;margin-right:4px;}
+.bup-detail-desc{font-size:.84rem;line-height:1.45;color:#3a2a16;font-style:italic;margin-top:8px;}
 
-@media(max-width:1180px){
-  .bup-app{grid-template-columns:1fr;}
-  .bup-detail{position:static;}
-  .bup-maroon{grid-template-columns:190px 1fr;}
-  .bup-grid{grid-template-columns:repeat(2,1fr);}
-}
 @media(max-width:900px){
-  .bup-maroon{grid-template-columns:1fr;gap:16px;padding:22px 18px 22px 54px;}
+  .bup-app{position:static;display:block;}
+  .bup-maroon{position:static;left:auto;top:auto;width:auto;height:auto;display:grid;grid-template-columns:1fr;gap:16px;background:linear-gradient(160deg,#3a0808 0%,#200202 100%);border-radius:10px;box-shadow:0 0 0 1px rgba(216,192,138,.5);padding:20px 16px;}
   .bup-sidebar{flex-direction:column;min-width:0;}
   .bup-filters{flex-direction:row;flex-wrap:nowrap;overflow-x:auto;gap:8px;padding-bottom:6px;-webkit-overflow-scrolling:touch;min-width:0;}
   .bup-filter{white-space:nowrap;flex-shrink:0;border:1px solid rgba(216,192,138,.3);}
   .bup-filters-label{display:none;}
-  .bup-grid{grid-template-columns:repeat(2,1fr);}
-  .bup-ribbon-deco{width:44px;}
+  .bup-grid{grid-template-columns:repeat(3,1fr);}
+  .bup-detail{position:relative;left:auto;top:auto;width:auto;height:auto;overflow:hidden;background:linear-gradient(160deg,#fcf1d6 0%,#f3e5bd 100%);border-radius:10px;box-shadow:0 0 0 1px #8a5a1e;padding:20px 16px;margin-top:16px;}
+  .bup-detail-corner-tr{display:block;position:absolute;top:0;right:0;width:56px;height:auto;opacity:.9;}
 }
-@media(max-width:480px){.bup-grid{grid-template-columns:repeat(2,1fr);gap:10px;}}
+@media(max-width:480px){.bup-grid{grid-template-columns:repeat(3,1fr);gap:8px;}}
 </style>
 </head>
 <body>
@@ -326,31 +321,32 @@ footer::before{content:'';position:absolute;inset:0;pointer-events:none;backgrou
       </div>
     </div>
 
-    <div class="bup-app">
-      <div class="bup-maroon">
-        <span class="bup-ribbon-deco" aria-hidden="true"></span>
-        <aside class="bup-sidebar">
-          <div class="bup-search">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
-            <input type="text" id="bupSearch" placeholder="Search creatures...">
-          </div>
-          <div class="bup-filters" id="bupFilters">
-            <div class="bup-filters-label" id="bupFiltersLabel">CATEGORIES</div>
-          </div>
-          <img class="bup-sidebar-deco" src="bestiary-unlocked-corner-bl.webp" alt="" aria-hidden="true">
-        </aside>
+    <div class="bup-catalogue">
+      <img class="bup-catalogue-img" src="bestiary-unlocked-frame.webp" alt="An ornate parchment and ribbon frame, decorated with dragon-leaf motifs, a lantern, books and an armillary sphere" draggable="false">
+      <div class="bup-app">
+        <div class="bup-maroon">
+          <aside class="bup-sidebar">
+            <div class="bup-search">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+              <input type="text" id="bupSearch" placeholder="Search creatures...">
+            </div>
+            <div class="bup-filters" id="bupFilters">
+              <div class="bup-filters-label" id="bupFiltersLabel">CATEGORIES</div>
+            </div>
+          </aside>
 
-        <div class="bup-grid-wrap">
-          <div class="bup-grid-heading">
-            <h2 id="bupGridTitle">All Creatures</h2>
-            <span class="bup-grid-count" id="bupGridCount"></span>
+          <div class="bup-grid-wrap">
+            <div class="bup-grid-heading">
+              <h2 id="bupGridTitle">All Creatures</h2>
+              <span class="bup-grid-count" id="bupGridCount"></span>
+            </div>
+            <div class="bup-grid" id="bupGrid"></div>
+            <div class="bup-pagination" id="bupPagination"></div>
           </div>
-          <div class="bup-grid" id="bupGrid"></div>
-          <div class="bup-pagination" id="bupPagination"></div>
         </div>
-      </div>
 
-      <div class="bup-detail" id="bupDetail"></div>
+        <div class="bup-detail" id="bupDetail"></div>
+      </div>
     </div>
   </div>
 </section>
@@ -559,7 +555,7 @@ function closeMenu(){document.getElementById('mobileMenu').classList.remove('ope
     fae:SVG_WRAP('<path d="M12 12c0-4 2-7 6-8-1 4-1 7-6 8zm0 0c0 4-2 7-6 8 1-4 1-7 6-8zm0 0c4 0 7 2 8 6-4-1-7-1-8-6zm0 0c-4 0-7-2-8-6 4 1 7 1 8 6z"/>'),
     phoenix:SVG_WRAP('<path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8"/>')
   };
-  const PER_PAGE=6;
+  const PER_PAGE=3;
   let activeCat='all',searchTerm='',page=1,selectedId=CREATURES[0].id;
 
   function lang(){return (window.MoonvaleI18n&&window.MoonvaleI18n.getLanguage&&window.MoonvaleI18n.getLanguage())||localStorage.getItem('moonvale.language')||'en';}
@@ -649,7 +645,6 @@ function closeMenu(){document.getElementById('mobileMenu').classList.remove('ope
       <div class="bup-detail-stat"><img src="bestiary-icon-temperament.webp" alt=""><b>${u.temperament}:</b> ${c.temperament[l]}</div>
       <div class="bup-detail-stat"><img src="bestiary-icon-origin.webp" alt=""><b>${u.origin}:</b> ${c.origin[l]}</div>
       <p class="bup-detail-desc">${c.desc[l]}</p>
-      <img class="bup-detail-corner-br" src="bestiary-unlocked-corner-br.webp" alt="" aria-hidden="true">
     `;
   }
 
