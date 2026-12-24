@@ -179,11 +179,12 @@ footer::before{content:'';position:absolute;inset:0;pointer-events:none;backgrou
 .bup-top-img{position:relative;width:100%;}
 .bup-top-img::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(to bottom,transparent 74%,rgba(5,8,22,1) 100%);}
 .bup-top-img img{width:100%;height:auto;display:block;}
-.bup-top-text{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 9%;}
-.bup-badge{font-family:'Cinzel',serif;font-size:.6rem;letter-spacing:3px;color:#050816;background:linear-gradient(135deg,var(--gold-hi),var(--gold));padding:6px 18px;border-radius:30px;margin-bottom:14px;display:inline-flex;align-items:center;gap:6px;}
-.bup-top h1{font-family:'Cinzel',serif;font-size:clamp(1.3rem,3.4vw,2.5rem);letter-spacing:4px;color:var(--gold-hi);text-shadow:0 2px 14px rgba(0,0,0,.8),0 0 30px rgba(245,217,127,.3);}
-.bup-top-tagline{font-family:'Cinzel',serif;font-size:clamp(.5rem,1vw,.78rem);letter-spacing:clamp(1px,.3vw,3px);color:var(--gold);opacity:.9;margin-top:8px;text-transform:uppercase;text-shadow:0 2px 10px rgba(0,0,0,.85);}
-.bup-top p{font-size:clamp(.74rem,1.1vw,1rem);color:var(--dim);font-style:italic;margin-top:8px;max-width:480px;text-shadow:0 2px 10px rgba(0,0,0,.85);}
+.bup-top-text{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;}
+.bup-top-text-inner{max-width:760px;width:100%;margin:0 auto;padding:0 5%;display:flex;flex-direction:column;align-items:center;}
+.bup-badge{font-family:'Cinzel',serif;font-size:.72rem;letter-spacing:3px;color:#050816;background:linear-gradient(135deg,var(--gold-hi),var(--gold));padding:7px 20px;border-radius:30px;margin-bottom:16px;display:inline-flex;align-items:center;gap:6px;}
+.bup-top h1{font-family:'Cinzel',serif;font-size:clamp(1.7rem,4.4vw,3.4rem);letter-spacing:4px;color:var(--gold-hi);text-shadow:0 2px 14px rgba(0,0,0,.8),0 0 30px rgba(245,217,127,.3);}
+.bup-top-tagline{font-family:'Cinzel',serif;font-size:clamp(.64rem,1.4vw,1rem);letter-spacing:clamp(1px,.3vw,3px);color:var(--gold);opacity:.9;margin-top:10px;text-transform:uppercase;text-shadow:0 2px 10px rgba(0,0,0,.85);}
+.bup-top p{font-size:clamp(.86rem,1.4vw,1.2rem);color:var(--dim);font-style:italic;margin-top:10px;text-shadow:0 2px 10px rgba(0,0,0,.85);}
 @media(max-width:700px){
   .bup-top-text{position:static;padding:18px 14px 2px;}
 }
@@ -317,10 +318,12 @@ footer::before{content:'';position:absolute;inset:0;pointer-events:none;backgrou
     <div class="bup-top">
       <div class="bup-top-img"><img src="bestiary-unlocked-hero.webp" alt="A red dragon beneath a blood moon beside a lantern-lit castle bridge" draggable="false"></div>
       <div class="bup-top-text">
-        <span class="bup-badge" id="bupBadge">✦ PREMIUM UNLOCKED</span>
-        <h1 id="bupHeroTitle">THE COMPLETE BESTIARY</h1>
-        <p class="bup-top-tagline" id="bupHeroTagline">CREATURES • BEASTS • SPIRITS • LEGENDS</p>
-        <p id="bupHeroSub">Every creature, every record, every secret — now yours to explore.</p>
+        <div class="bup-top-text-inner">
+          <span class="bup-badge" id="bupBadge">✦ PREMIUM UNLOCKED</span>
+          <h1 id="bupHeroTitle">THE COMPLETE BESTIARY</h1>
+          <p class="bup-top-tagline" id="bupHeroTagline">CREATURES • BEASTS • SPIRITS • LEGENDS</p>
+          <p id="bupHeroSub">Every creature, every record, every secret — now yours to explore.</p>
+        </div>
       </div>
     </div>
 
