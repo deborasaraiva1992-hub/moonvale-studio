@@ -175,11 +175,8 @@ footer::before{content:'';position:absolute;inset:0;pointer-events:none;backgrou
    other hero banner on the site — no side margins, no boxed frame. */
 .bup-wrap{position:relative;z-index:1;padding-top:calc(72px + env(safe-area-inset-top));padding-bottom:0;}
 .bup-frame{position:relative;}
-.bup-top{text-align:center;position:relative;z-index:1;overflow:hidden;}
-.bup-top-img{position:relative;width:100%;}
-.bup-top-img::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(to bottom,transparent 74%,#000 100%);}
-.bup-top-img img{width:100%;height:auto;display:block;}
-.bup-top-text{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;}
+.bup-top{text-align:center;position:relative;z-index:1;padding:10px 0 24px;}
+.bup-top-text{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;}
 .bup-top-text-inner{max-width:760px;width:100%;margin:0 auto;padding:0 5%;display:flex;flex-direction:column;align-items:center;}
 .bup-badge{font-family:'Cinzel',serif;font-size:.72rem;letter-spacing:3px;color:#050816;background:linear-gradient(135deg,var(--gold-hi),var(--gold));padding:7px 20px;border-radius:30px;margin-bottom:16px;display:inline-flex;align-items:center;gap:6px;}
 .bup-top h1{font-family:'Cinzel',serif;font-size:clamp(1.7rem,4.4vw,3.4rem);letter-spacing:4px;color:var(--gold-hi);text-shadow:0 2px 14px rgba(0,0,0,.8),0 0 30px rgba(245,217,127,.3);}
@@ -316,7 +313,6 @@ footer::before{content:'';position:absolute;inset:0;pointer-events:none;backgrou
 <section class="bup-wrap">
   <div class="bup-frame">
     <div class="bup-top">
-      <div class="bup-top-img"><img src="bestiary-unlocked-hero.webp" alt="A red dragon beneath a blood moon beside a lantern-lit castle bridge" draggable="false"></div>
       <div class="bup-top-text">
         <div class="bup-top-text-inner">
           <span class="bup-badge" id="bupBadge">✦ PREMIUM UNLOCKED</span>
