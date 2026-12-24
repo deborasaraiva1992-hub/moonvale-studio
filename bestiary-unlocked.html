@@ -177,6 +177,15 @@ footer::before{content:'';position:absolute;inset:0;pointer-events:none;backgrou
 .bup-frame{position:relative;}
 .bup-top{text-align:center;position:relative;z-index:1;overflow:hidden;}
 .bup-top-img{position:relative;width:100%;}
+.bup-top-mist{position:absolute;left:0;right:0;bottom:0;height:10%;pointer-events:none;overflow:hidden;}
+.bup-top-mist span{position:absolute;bottom:-60%;width:40%;height:180%;border-radius:50%;background:radial-gradient(ellipse at center,rgba(220,215,205,.16) 0%,rgba(220,215,205,.06) 50%,transparent 78%);filter:blur(14px);mix-blend-mode:screen;animation:bupMistDrift 18s ease-in-out infinite alternate;}
+.bup-top-mist span:nth-child(1){left:-6%;animation-delay:0s;}
+.bup-top-mist span:nth-child(2){left:20%;height:200%;animation-delay:3s;}
+.bup-top-mist span:nth-child(3){left:44%;animation-delay:1.5s;}
+.bup-top-mist span:nth-child(4){left:66%;height:190%;animation-delay:4.5s;}
+.bup-top-mist span:nth-child(5){left:86%;animation-delay:2.2s;}
+@keyframes bupMistDrift{0%{transform:translateX(0) scaleX(1);}100%{transform:translateX(3%) scaleX(1.08);}}
+@media(prefers-reduced-motion:reduce){.bup-top-mist span{animation:none!important;}}
 .bup-top-img img{width:100%;height:auto;display:block;}
 .bup-top-text{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;}
 .bup-top-text-inner{max-width:760px;width:100%;margin:0 auto;padding:0 5%;display:flex;flex-direction:column;align-items:center;}
@@ -315,7 +324,10 @@ footer::before{content:'';position:absolute;inset:0;pointer-events:none;backgrou
 <section class="bup-wrap">
   <div class="bup-frame">
     <div class="bup-top">
-      <div class="bup-top-img"><img src="bestiary-unlocked-hero.webp" alt="A red dragon beneath a blood moon beside a lantern-lit castle bridge" draggable="false"></div>
+      <div class="bup-top-img">
+        <img src="bestiary-unlocked-hero.webp" alt="A red dragon beneath a blood moon beside a lantern-lit castle bridge" draggable="false">
+        <div class="bup-top-mist" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+      </div>
       <div class="bup-top-text">
         <div class="bup-top-text-inner">
           <span class="bup-badge" id="bupBadge">✦ PREMIUM UNLOCKED</span>
