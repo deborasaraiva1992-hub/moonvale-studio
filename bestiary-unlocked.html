@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Complete Bestiary — Premium | Moonvale Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+:root{
+--home-gutter:clamp(16px,4vw,76px);
+--bg:#050816;--gold:#d8c08a;--gold-hi:#f5d97f;--text:#f5f1e8;
+  --dim:rgba(245,241,232,0.65);--border:rgba(216,192,138,0.22);
+  --bst:#d0523a;--bst-dim:rgba(208,82,58,0.25);
+}
+@media(max-width:1024px){:root{--home-gutter:clamp(16px,3.2vw,34px);}}
+@media(max-width:700px){:root{--home-gutter:14px;}}
+
+body{background:var(--bg);color:var(--text);font-family:'Cormorant Garamond',serif;line-height:1.7;overflow-x:hidden;}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;width:100%;padding:16px 48px;padding-top:calc(16px + env(safe-area-inset-top));background:rgba(5,8,22,.85);backdrop-filter:blur(14px);border-bottom:1px solid rgba(216,192,138,.08);z-index:1000;}
+.nav-inner{max-width:1400px;margin:auto;display:flex;justify-content:space-between;align-items:center;}
+.logo-nav{font-family:'Cinzel',serif;font-size:1.2rem;letter-spacing:5px;color:var(--gold);text-decoration:none;}
+.nav-links{display:flex;gap:26px;align-items:center;list-style:none;}
+.nav-links a{text-decoration:none;color:var(--text);font-family:'Cinzel',serif;font-size:.7rem;letter-spacing:2px;transition:color .25s;}
+.nav-links a:hover{color:var(--gold);}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px;}
+.hamburger span{width:24px;height:1.5px;background:var(--gold);}
+footer{border-top:1px solid rgba(216,192,138,.08);padding:70px 48px 40px;padding-bottom:calc(40px + env(safe-area-inset-bottom));}
+.footer-inner{max-width:1400px;margin:auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr;gap:40px;}
+.footer-logo{font-family:'Cinzel',serif;font-size:1.3rem;letter-spacing:5px;color:var(--gold);margin-bottom:8px;}
+.footer-tagline{font-style:italic;font-size:.88rem;color:var(--dim);margin-bottom:14px;}
+.footer-desc{font-size:.8rem;color:var(--dim);opacity:.65;line-height:1.7;margin-bottom:18px;}
+.footer-social{display:flex;gap:12px;}
+.footer-social a{width:32px;height:32px;border:1px solid rgba(216,192,138,.22);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--gold);transition:border-color .25s,box-shadow .25s,transform .25s,background .25s;text-decoration:none;position:relative;overflow:hidden;}
+.footer-social a::after{content:'';position:absolute;inset:4px;border-radius:50%;background:radial-gradient(circle,rgba(245,217,127,.18),transparent 60%);opacity:0;transform:scale(.6);transition:opacity .25s,transform .25s;}
+.footer-social a:hover{border-color:var(--gold);background:rgba(216,192,138,.06);box-shadow:0 0 14px rgba(216,192,138,.18),0 0 28px rgba(208,82,58,.08);transform:translateY(-2px);}
+.footer-social a:hover::after{opacity:1;transform:scale(1);animation:socialCelestial 1.8s ease-in-out infinite;}
+.footer-social svg{width:13px;height:13px;}
+.footer-col h5{font-family:'Cinzel',serif;font-size:.62rem;letter-spacing:3px;color:var(--gold);margin-bottom:16px;opacity:.75;}
+.footer-col ul{list-style:none;}
+.footer-col ul li{margin-bottom:9px;}
+.footer-col ul li a{text-decoration:none;color:var(--dim);font-size:.8rem;transition:color .25s;opacity:.75;}
+.footer-col ul li a:hover{color:var(--gold);opacity:1;}
+.footer-bottom{max-width:1400px;margin:32px auto 0;padding-top:20px;border-top:1px solid rgba(216,192,138,.05);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;}
+.footer-copy{font-size:.7rem;color:var(--dim);opacity:.4;}
+.footer-lang-row{font-family:'Cinzel',serif;font-size:.62rem;letter-spacing:2px;color:var(--gold);opacity:.55;cursor:pointer;}
+.mobile-menu{display:none;position:fixed;inset:0;z-index:1001;background:rgba(5,8,22,.97);flex-direction:column;align-items:center;justify-content:center;gap:28px;padding-top:env(safe-area-inset-top);}
+.mobile-menu.open{display:flex;}
+.mobile-menu a{font-family:'Cinzel',serif;font-size:1.2rem;letter-spacing:4px;text-decoration:none;color:var(--text);transition:color .25s;}
+.mobile-menu a:hover{color:var(--gold);}
+.mobile-close{position:absolute;top:24px;right:24px;background:none;border:none;color:var(--gold);font-size:1.4rem;cursor:pointer;}
+#musicPlayer{position:fixed;bottom:calc(24px + env(safe-area-inset-bottom));right:24px;z-index:2000;display:flex;align-items:center;gap:10px;background:rgba(5,8,22,.92);border:1px solid rgba(216,192,138,.25);border-radius:50px;padding:10px 18px;backdrop-filter:blur(12px);cursor:pointer;transition:border-color .3s,box-shadow .3s;user-select:none;}
+#musicPlayer:hover{border-color:var(--gold);box-shadow:0 0 20px rgba(216,192,138,.15);}
+#musicIcon{font-size:1rem;color:var(--gold);transition:transform .3s;}
+#musicPlayer:hover #musicIcon{transform:rotate(15deg);}
+#musicLabel{font-family:'Cinzel',serif;font-size:.58rem;letter-spacing:2px;color:var(--dim);}
+#musicVol{width:50px;height:3px;-webkit-appearance:none;appearance:none;background:rgba(216,192,138,.2);border-radius:2px;cursor:pointer;}
+#musicVol::-webkit-slider-thumb{-webkit-appearance:none;width:10px;height:10px;background:var(--gold);border-radius:50%;}
+@media(max-width:1100px){.footer-inner{grid-template-columns:1fr 1fr;gap:28px;}}
+@media(max-width:900px){nav{padding:14px 24px;padding-top:calc(14px + env(safe-area-inset-top));}.nav-links{display:none;}.hamburger{display:flex;}.footer-inner{grid-template-columns:1fr 1fr;gap:24px;}footer{padding:50px 24px 32px;}}
+@media(max-width:600px){nav{padding:12px 18px;padding-top:calc(12px + env(safe-area-inset-top));}.logo-nav{font-size:1rem;}.footer-inner{grid-template-columns:1fr;gap:22px;}footer{padding:44px 16px 28px;padding-bottom:calc(28px + env(safe-area-inset-bottom));}.footer-bottom{flex-direction:column;text-align:center;}#musicPlayer{bottom:calc(14px + env(safe-area-inset-bottom));right:14px;padding:0;border-radius:50%;width:42px;height:42px;justify-content:center;}#musicLabel,#musicVol{display:none;}}
+nav{padding-left:clamp(18px,4vw,64px);padding-right:clamp(18px,4vw,64px);}
+.nav-inner{gap:clamp(18px,3vw,46px);}
+.logo-nav{font-size:clamp(.92rem,1.2vw,1.18rem);letter-spacing:clamp(3px,.45vw,5px);white-space:nowrap;}
+.nav-links{gap:clamp(16px,2.2vw,34px);}
+.nav-links a{font-size:clamp(.62rem,.68vw,.74rem);}
+.language-picker{position:relative;display:inline-flex;align-items:center;justify-content:center;z-index:1200;}
+.nav-mobile-picker{display:none;}
+.footer-language{font-family:'Cinzel',serif;color:var(--gold);}
+.lang-globe{width:36px;height:36px;border:1px solid rgba(216,192,138,.28);border-radius:50%;background:radial-gradient(circle at 35% 30%,rgba(245,217,127,.28),rgba(208,82,58,.12) 42%,rgba(5,8,22,.88) 72%);color:var(--gold);display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 0 18px rgba(216,192,138,.08);transition:transform .25s,border-color .25s,box-shadow .25s;}
+.lang-globe:hover,.language-picker.open .lang-globe{transform:translateY(-1px);border-color:var(--gold);box-shadow:0 0 22px rgba(216,192,138,.2),0 0 34px rgba(208,82,58,.1);}
+.lang-globe svg{width:17px;height:17px;}
+.lang-menu{position:absolute;top:calc(100% + 12px);right:0;min-width:168px;padding:8px;border:1px double rgba(216,192,138,.38);background:linear-gradient(145deg,rgba(8,11,28,.98),rgba(17,13,31,.96));box-shadow:0 18px 42px rgba(0,0,0,.48),0 0 28px rgba(216,192,138,.1);border-radius:10px;opacity:0;transform:translateY(-8px) scale(.98);pointer-events:none;transition:opacity .22s,transform .22s;}
+.language-picker.open .lang-menu{opacity:1;transform:translateY(0) scale(1);pointer-events:auto;}
+.lang-option{width:100%;border:0;background:transparent;color:var(--dim);font-family:'Cinzel',serif;font-size:.66rem;letter-spacing:1.8px;padding:11px 12px;text-align:left;cursor:pointer;border-radius:7px;transition:background .2s,color .2s;}
+.lang-option:hover,.lang-option.active{background:rgba(216,192,138,.1);color:var(--gold-hi);}
+#musicPlayer{bottom:calc(18px + env(safe-area-inset-bottom));right:calc(18px + env(safe-area-inset-right));padding:8px 13px;gap:8px;}
+#musicLabel{font-size:.52rem;}
+#musicVol{width:42px;}
+@media(max-width:900px){.nav-mobile-picker{display:flex;margin-left:auto}.language-picker.nav-mobile{position:fixed;top:calc(12px + env(safe-area-inset-top));right:68px}.nav-inner>.language-picker{margin-left:auto}.nav-links+.language-picker{display:flex}}
+@media(max-width:600px){.hamburger{margin-left:auto}.lang-globe{width:34px;height:34px}#musicPlayer{width:38px;height:38px;bottom:calc(12px + env(safe-area-inset-bottom));right:calc(12px + env(safe-area-inset-right));}}
+#musicPlayer{transform:scale(.92);transform-origin:bottom right;}
+@media(max-width:900px){#musicPlayer{transform:scale(.84)}}
+@media(max-width:600px){#musicPlayer{width:34px;height:34px;right:calc(10px + env(safe-area-inset-right));bottom:calc(10px + env(safe-area-inset-bottom));transform:none}}
+#musicPlayer{width:auto;min-height:36px;transform:none;}
+@media(max-width:600px){#musicPlayer{width:32px;height:32px;min-height:32px;padding:0;right:calc(9px + env(safe-area-inset-right));bottom:calc(9px + env(safe-area-inset-bottom))}}
+@media(max-width:600px){#musicPlayer{width:30px;height:30px;min-height:30px;right:calc(8px + env(safe-area-inset-right));bottom:calc(8px + env(safe-area-inset-bottom))}}
+footer{padding-top:clamp(34px,4vw,54px)!important;padding-bottom:calc(clamp(24px,3vw,34px) + env(safe-area-inset-bottom))!important;}
+.footer-inner{gap:clamp(18px,2.4vw,30px)!important;align-items:start;}
+.footer-logo{margin-bottom:6px!important;}
+.footer-tagline{margin-bottom:8px!important;}
+.footer-desc{margin-bottom:12px!important;}
+.footer-col h5{text-transform:uppercase;letter-spacing:2.6px;margin-bottom:10px!important;}
+.footer-col ul li{margin-bottom:5px!important;}
+.footer-col ul li a{text-transform:none;line-height:1.35;}
+.footer-bottom{margin-top:clamp(18px,2.4vw,26px)!important;padding-top:14px!important;}
+@media(max-width:700px){footer{padding-top:28px!important}.footer-inner{grid-template-columns:1fr 1fr!important;gap:18px 20px!important}.footer-inner>div:first-child{grid-column:1/-1}.footer-bottom{margin-top:16px!important}.footer-copy{font-size:.66rem!important}#musicPlayer{width:30px!important;height:30px!important;min-height:30px!important;padding:0!important;right:calc(8px + env(safe-area-inset-right))!important;bottom:calc(8px + env(safe-area-inset-bottom))!important}#musicLabel,#musicVol{display:none!important}}
+@media(max-width:420px){.footer-inner{grid-template-columns:1fr!important;gap:14px!important}.footer-col h5{margin-bottom:7px!important}.footer-col ul li{margin-bottom:4px!important}}
+footer{padding:clamp(28px,3.4vw,44px) var(--home-gutter) calc(clamp(20px,2.5vw,30px) + env(safe-area-inset-bottom))!important;}
+.footer-inner{max-width:1500px;grid-template-columns:minmax(260px,1.45fr) repeat(3,minmax(120px,.75fr));gap:clamp(18px,2.2vw,28px)!important;}
+.footer-col h5{font-size:.58rem!important;line-height:1.2;color:var(--gold)!important;opacity:.82!important;}
+.footer-col ul li a{font-size:.78rem!important;letter-spacing:.01em!important;color:rgba(245,241,232,.68)!important;}
+.footer-bottom{max-width:1500px!important;}
+@media(max-width:1024px){.footer-inner{grid-template-columns:1.2fr repeat(2,1fr)!important}.footer-inner>div:first-child{grid-row:span 2}}
+@media(max-width:700px){.footer-inner{grid-template-columns:repeat(2,minmax(0,1fr))!important}.footer-inner>div:first-child{grid-column:1/-1;grid-row:auto}.footer-desc{max-width:34rem}.footer-bottom{align-items:flex-start!important;text-align:left!important}}
+@media(max-width:380px){.footer-inner{grid-template-columns:1fr!important}}
+@media(max-width:700px){.footer-social{margin-top:8px}.footer-col ul{columns:1}.footer-bottom{gap:10px}}
+@media(max-width:430px){.footer-inner{gap:12px!important}.footer-col h5{font-size:.55rem!important}.footer-col ul li a{font-size:.74rem!important}}
+footer{padding-top:clamp(22px,2.6vw,34px)!important;padding-bottom:calc(clamp(16px,2vw,24px) + env(safe-area-inset-bottom))!important;}
+.footer-inner{grid-template-columns:minmax(240px,1.25fr) repeat(3,minmax(112px,.7fr));gap:clamp(14px,1.8vw,22px)!important;align-items:start;}
+.footer-logo{margin-bottom:4px!important}
+.footer-tagline{margin-bottom:6px!important}
+.footer-desc{margin-bottom:8px!important;line-height:1.45!important}
+.footer-social{gap:9px!important}
+.footer-col h5{margin-bottom:8px!important}
+.footer-col ul li{margin-bottom:4px!important}
+.footer-bottom{margin-top:clamp(12px,1.6vw,18px)!important;padding-top:10px!important}
+.footer-copy{line-height:1.35!important}
+@media(max-width:700px){.footer-inner{gap:10px 14px!important}.footer-social a{width:30px!important;height:30px!important}.footer-bottom{margin-top:10px!important;padding-top:9px!important}.footer-language{transform:scale(.92);transform-origin:left center}}
+@media(max-width:380px){footer{padding-top:22px!important}.footer-desc{display:none}.footer-social{margin-top:4px!important}.footer-inner{gap:10px!important}}
+footer{padding-top:clamp(18px,2.2vw,30px)!important;padding-bottom:calc(clamp(12px,1.7vw,20px) + env(safe-area-inset-bottom))!important;}
+.footer-inner{gap:clamp(10px,1.45vw,18px)!important;grid-template-columns:minmax(230px,1.18fr) repeat(3,minmax(104px,.66fr));}
+.footer-logo{line-height:1.1!important}
+.footer-tagline{line-height:1.25!important}
+.footer-desc{max-width:360px!important}
+.footer-col h5{margin-bottom:6px!important}
+.footer-col ul li{margin-bottom:3px!important}
+.footer-col ul li a{line-height:1.25!important}
+.footer-bottom{margin-top:10px!important;padding-top:8px!important}
+.footer-copy{font-size:.66rem!important}
+.footer-language .lang-globe{width:32px;height:32px}
+@media(max-width:700px){footer{padding-top:18px!important;padding-bottom:calc(16px + env(safe-area-inset-bottom))!important}.footer-inner{gap:8px 12px!important}.footer-col h5{margin-bottom:5px!important}.footer-col ul li{margin-bottom:2px!important}.footer-bottom{margin-top:8px!important;padding-top:8px!important}.footer-copy{font-size:.62rem!important}}
+@media(max-width:430px){.footer-inner{grid-template-columns:1fr 1fr!important}.footer-inner>div:first-child{grid-column:1/-1}.footer-social{gap:7px!important}.footer-social a{width:28px!important;height:28px!important}.footer-col ul li a{font-size:.72rem!important}.footer-language .lang-globe{width:30px;height:30px}}
+@media(max-width:340px){.footer-inner{grid-template-columns:1fr!important}.footer-bottom{gap:6px!important}}
+footer{padding-top:clamp(10px,1.3vw,18px)!important;padding-bottom:calc(clamp(6px,.9vw,12px) + env(safe-area-inset-bottom))!important;}
+.footer-inner{gap:clamp(5px,.8vw,11px)!important;}
+.footer-logo{margin-bottom:1px!important;}
+.footer-tagline{margin-bottom:2px!important;}
+.footer-desc{margin-bottom:4px!important;}
+.footer-social{margin-top:0!important;}
+.footer-col h5{margin-bottom:2px!important;}
+.footer-col ul li{margin-bottom:0!important;}
+.footer-bottom{margin-top:4px!important;padding-top:4px!important;}
+@media(max-width:700px){footer{padding-top:10px!important;padding-bottom:calc(8px + env(safe-area-inset-bottom))!important}.footer-inner{gap:5px 8px!important}.footer-social{margin-bottom:18px!important}.footer-col h5{margin-bottom:2px!important}.footer-col ul li{margin-bottom:0!important}.footer-bottom{margin-top:4px!important;padding-top:4px!important}}
+@media(max-width:380px){footer{padding-top:8px!important}.footer-inner{gap:4px 8px!important}.footer-desc{margin-bottom:3px!important}.footer-bottom{margin-top:3px!important;padding-top:3px!important}}
+footer{position:relative;overflow:hidden;}
+footer::before{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 18% 28%,rgba(245,217,127,.18) 0 1px,transparent 2px),radial-gradient(circle at 74% 42%,rgba(245,241,232,.12) 0 1px,transparent 2px),radial-gradient(circle at 48% 76%,rgba(216,192,138,.1) 0 1px,transparent 2px);background-size:170px 170px,230px 230px,310px 310px;opacity:.08;animation:ambientDust 24s linear infinite;}
+@media(prefers-reduced-motion:reduce){footer::before{animation:none!important}}
+.footer-inner{grid-template-columns:minmax(220px,1.3fr) repeat(4,1fr)!important;}
+.footer-inner>div:first-child{grid-column:auto!important;}
+@media(max-width:900px){.footer-inner{grid-template-columns:repeat(4,1fr)!important;}.footer-inner>div:first-child{grid-column:1/-1!important;}}
+@media(max-width:700px){.footer-col h5{font-size:.56rem!important;letter-spacing:1.6px!important;}.footer-col ul li a{font-size:.68rem!important;line-height:1.3!important;}}
+@media(max-width:430px){.footer-col h5{font-size:.5rem!important;letter-spacing:1px!important;}.footer-col ul li a{font-size:.62rem!important;}}
+@media(max-width:900px){.nav-links{display:none;}.hamburger{display:flex;}}
+
+#particles-canvas{position:fixed;inset:0;z-index:0;pointer-events:none;}
+.mist-layer{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse at 50% 100%,rgba(208,82,58,.05),transparent 60%);}
+
+/* PAGE TRANSITION */
+.page-transition{position:fixed;inset:0;z-index:3000;background:#050816;display:flex;align-items:center;justify-content:center;opacity:1;transition:opacity 1s ease;}
+.page-transition.hide{opacity:0;pointer-events:none;}
+.page-transition .pt-inner{opacity:0;transition:opacity .8s ease;text-align:center;}
+.page-transition.ready .pt-inner{opacity:1;}
+.pt-crest{width:60px;margin-bottom:14px;opacity:.9;}
+.pt-logo{display:block;font-family:'Cinzel',serif;letter-spacing:8px;color:var(--gold);font-size:1.1rem;}
+.pt-line{display:block;width:40px;height:1px;background:var(--gold);margin:10px auto 0;}
+.pt-bg,.pt-rays,.pt-embers{position:absolute;inset:0;}
+
+/* FULL-BLEED: hero + catalogue artwork stretch edge to edge, like every
+   other hero banner on the site — no side margins, no boxed frame. */
+.bup-wrap{position:relative;z-index:1;padding-top:calc(72px + env(safe-area-inset-top));padding-bottom:70px;}
+.bup-frame{position:relative;}
+.bup-top{text-align:center;position:relative;z-index:1;overflow:hidden;}
+.bup-top-img{position:relative;width:100%;}
+.bup-top-img img{width:100%;height:auto;display:block;}
+.bup-top-text{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 9%;}
+.bup-badge{font-family:'Cinzel',serif;font-size:.6rem;letter-spacing:3px;color:#050816;background:linear-gradient(135deg,var(--gold-hi),var(--gold));padding:6px 18px;border-radius:30px;margin-bottom:14px;display:inline-flex;align-items:center;gap:6px;}
+.bup-top h1{font-family:'Cinzel',serif;font-size:clamp(1.3rem,3.4vw,2.5rem);letter-spacing:4px;color:var(--gold-hi);text-shadow:0 2px 14px rgba(0,0,0,.8),0 0 30px rgba(245,217,127,.3);}
+.bup-top p{font-size:clamp(.74rem,1.1vw,1rem);color:var(--dim);font-style:italic;margin-top:8px;max-width:480px;text-shadow:0 2px 10px rgba(0,0,0,.85);}
+@media(max-width:700px){
+  .bup-top-text{position:static;padding:18px 14px 2px;}
+}
+
+/* CATALOGUE — the user's full frame artwork, shown complete; content sits
+   inside its painted windows (measured as % of the image) on desktop so
+   nothing crops or stretches the art. On mobile there isn't room to overlay
+   that content on the (now much shorter) image, so it stacks below it in
+   plain flow instead, with its own flat-colour backgrounds. */
+.bup-catalogue{position:relative;width:100%;margin-top:-1px;}
+.bup-catalogue-img{width:100%;height:auto;display:block;}
+.bup-app{position:absolute;inset:0;display:grid;grid-template-columns:1fr;}
+
+/* MAROON WINDOW (sidebar + grid share it, like the reference) */
+.bup-maroon{position:absolute;left:10%;top:13%;width:55%;height:73%;display:grid;grid-template-columns:30% 1fr;gap:3%;padding:0 1.3%;}
+
+/* SIDEBAR */
+.bup-sidebar{display:flex;flex-direction:column;gap:14px;position:relative;z-index:1;min-width:0;}
+.bup-search{position:relative;}
+.bup-search input{width:100%;background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:30px;padding:10px 16px 10px 36px;color:var(--text);font-family:'Cormorant Garamond',serif;font-size:.92rem;}
+.bup-search input::placeholder{color:var(--dim);}
+.bup-search input:focus{outline:none;border-color:var(--gold);}
+.bup-search svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);width:14px;height:14px;color:var(--dim);pointer-events:none;}
+.bup-filters{display:flex;flex-direction:column;gap:2px;}
+.bup-filters-label{font-family:'Cinzel',serif;font-size:.6rem;letter-spacing:2.5px;color:var(--gold);opacity:.7;margin-bottom:6px;}
+.bup-filter{text-align:left;background:none;border:none;color:var(--dim);font-family:'Cormorant Garamond',serif;font-size:.92rem;padding:8px 10px;border-radius:8px;cursor:pointer;transition:background .2s,color .2s;display:flex;align-items:center;gap:9px;}
+.bup-filter:hover{background:rgba(216,192,138,.1);color:var(--text);}
+.bup-filter.active{background:rgba(216,192,138,.16);color:var(--gold-hi);font-weight:500;}
+.bup-filter .cnt{font-size:.72rem;opacity:.55;margin-left:auto;}
+.bup-filter-ico{width:15px;height:15px;flex-shrink:0;opacity:.85;color:var(--gold);}
+.bup-filter.active .bup-filter-ico{opacity:1;}
+
+/* GRID */
+.bup-grid-wrap{min-width:0;height:100%;display:flex;flex-direction:column;}
+.bup-grid{flex:1;align-content:center;}
+.bup-grid-heading{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px;flex-wrap:wrap;gap:8px;}
+.bup-grid-heading h2{font-family:'Cinzel',serif;font-size:1.1rem;letter-spacing:2px;color:var(--gold-hi);}
+.bup-grid-count{font-size:.8rem;color:var(--dim);}
+.bup-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
+.bup-card{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:3/4;cursor:pointer;border:1px solid var(--border);background:#0a0e1f;transition:transform .3s,border-color .3s,box-shadow .3s;}
+.bup-card:hover{transform:translateY(-4px);border-color:rgba(216,192,138,.5);box-shadow:0 14px 30px rgba(0,0,0,.4);}
+.bup-card.selected{border-color:var(--gold-hi);box-shadow:0 0 0 2px rgba(245,217,127,.3),0 14px 30px rgba(0,0,0,.5);}
+.bup-card img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s;}
+.bup-card:hover img{transform:scale(1.07);}
+.bup-card-label{position:absolute;left:0;right:0;bottom:0;padding:10px 10px 9px;background:linear-gradient(180deg,transparent,rgba(5,8,22,.92));}
+.bup-card-name{font-family:'Cinzel',serif;font-size:.74rem;letter-spacing:1px;color:var(--gold-hi);display:block;}
+.bup-card-type{font-size:.68rem;color:var(--dim);opacity:.8;}
+.bup-empty{grid-column:1/-1;text-align:center;padding:60px 20px;color:var(--dim);font-style:italic;border:1px dashed var(--border);border-radius:14px;}
+.bup-pagination{display:flex;justify-content:center;gap:6px;margin-top:auto;padding-top:10px;}
+.bup-page-btn{width:26px;height:26px;border-radius:50%;border:1px solid var(--border);background:none;color:var(--dim);font-family:'Cinzel',serif;font-size:.72rem;cursor:pointer;transition:border-color .2s,color .2s,background .2s;}
+.bup-page-btn:hover{border-color:var(--gold);color:var(--gold-hi);}
+.bup-page-btn.active{background:var(--gold-hi);color:#050816;border-color:var(--gold-hi);}
+
+/* DETAIL "BOOK PAGE" — the cream window of the frame artwork */
+.bup-detail{position:absolute;left:67%;top:13.5%;width:30%;height:70%;overflow:auto;color:#2a1d10;padding:0 1.5%;}
+.bup-detail-corner-tr{display:none;pointer-events:none;}
+.bup-detail-img{width:100%;aspect-ratio:4/3;border-radius:8px;overflow:hidden;margin-bottom:10px;box-shadow:0 8px 20px rgba(0,0,0,.25);}
+.bup-detail-img img{width:100%;height:100%;object-fit:cover;display:block;}
+.bup-detail-kicker{font-family:'Cinzel',serif;font-size:.58rem;letter-spacing:2.5px;color:#9a6a2e;opacity:.85;margin-bottom:3px;}
+.bup-detail-name{font-family:'Cinzel',serif;font-size:1.15rem;color:#2a1d10;margin-bottom:8px;}
+.bup-detail-divider{width:100%;height:1px;background:linear-gradient(90deg,transparent,rgba(42,29,16,.3),transparent);margin-bottom:10px;}
+.bup-detail-stat{display:flex;align-items:center;gap:8px;margin-bottom:7px;font-size:.78rem;}
+.bup-detail-stat img{width:16px;height:16px;flex-shrink:0;opacity:.85;}
+.bup-detail-stat b{font-family:'Cinzel',serif;font-weight:500;font-size:.68rem;letter-spacing:.5px;color:#6b4a22;margin-right:4px;}
+.bup-detail-desc{font-size:.84rem;line-height:1.45;color:#3a2a16;font-style:italic;margin-top:8px;}
+
+@media(max-width:900px){
+  .bup-app{position:static;display:block;}
+  .bup-maroon{position:static;left:auto;top:auto;width:auto;height:auto;display:grid;grid-template-columns:1fr;gap:16px;background:linear-gradient(160deg,#3a0808 0%,#200202 100%);border-radius:10px;box-shadow:0 0 0 1px rgba(216,192,138,.5);padding:20px 16px;}
+  .bup-sidebar{flex-direction:column;min-width:0;}
+  .bup-filters{flex-direction:row;flex-wrap:nowrap;overflow-x:auto;gap:8px;padding-bottom:6px;-webkit-overflow-scrolling:touch;min-width:0;}
+  .bup-filter{white-space:nowrap;flex-shrink:0;border:1px solid rgba(216,192,138,.3);}
+  .bup-filters-label{display:none;}
+  .bup-grid{grid-template-columns:repeat(3,1fr);}
+  .bup-detail{position:relative;left:auto;top:auto;width:auto;height:auto;overflow:hidden;background:linear-gradient(160deg,#fcf1d6 0%,#f3e5bd 100%);border-radius:10px;box-shadow:0 0 0 1px #8a5a1e;padding:20px 16px;margin-top:16px;}
+  .bup-detail-corner-tr{display:block;position:absolute;top:0;right:0;width:56px;height:auto;opacity:.9;}
+}
+@media(max-width:480px){.bup-grid{grid-template-columns:repeat(3,1fr);gap:8px;}}
+</style>
+</head>
+<body>
+
+<div class="page-transition" id="pageTransition">
+  <div class="pt-bg"></div><div class="pt-rays"></div><div class="pt-embers"></div>
+  <div class="pt-inner">
+    <img class="pt-crest" src="moonvale-intro-crest.webp" alt="" loading="lazy">
+    <span class="pt-logo">MOONVALE</span>
+    <span class="pt-line"></span>
+  </div>
+</div>
+
+<canvas id="particles-canvas"></canvas>
+<div class="mist-layer"></div>
+
+<div id="musicPlayer" onclick="toggleMusic()">
+  <span id="musicIcon">♪</span>
+  <span id="musicLabel">MUSIC OFF</span>
+  <input type="range" id="musicVol" min="0" max="1" step="0.05" value="0.14" oninput="setVol(this.value)" onclick="event.stopPropagation()">
+</div>
+<audio id="bgAudio" loop preload="none"></audio>
+
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="logo-nav">MOONVALE</a>
+    <ul class="nav-links">
+      <li><a href="index.html" data-i18n="nav.home">HOME</a></li>
+      <li><a href="ethernia.html" data-i18n="nav.ethernia">ETHERNIA</a></li>
+      <li><a href="fantasy.html" data-i18n="nav.fantasy">FANTASY</a></li>
+      <li><a href="lore-library.html" data-i18n="nav.lore">LORE LIBRARY</a></li>
+      <li><a href="artefacts.html" data-i18n="nav.artefacts">ARTEFACTS</a></li>
+      <li><a href="about.html" data-i18n="nav.about">ABOUT</a></li>
+      <li><div class="language-picker" id="navLanguagePicker"></div></li>
+    </ul>
+    <div class="language-picker nav-mobile-picker nav-mobile" id="mobileLanguagePicker"></div>
+    <div class="hamburger" onclick="openMenu()"><span></span><span></span><span></span></div>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" onclick="closeMenu()">✕</button>
+  <a href="index.html" onclick="closeMenu()" data-i18n="nav.home">HOME</a>
+  <a href="ethernia.html" onclick="closeMenu()" data-i18n="nav.ethernia">ETHERNIA</a>
+  <a href="fantasy.html" onclick="closeMenu()" data-i18n="nav.fantasy">FANTASY</a>
+  <a href="lore-library.html" onclick="closeMenu()" data-i18n="nav.lore">LORE LIBRARY</a>
+  <a href="artefacts.html" onclick="closeMenu()" data-i18n="nav.artefacts">ARTEFACTS</a>
+  <a href="about.html" onclick="closeMenu()" data-i18n="nav.about">ABOUT</a>
+</div>
+
+<section class="bup-wrap">
+  <div class="bup-frame">
+    <div class="bup-top">
+      <div class="bup-top-img"><img src="bestiary-unlocked-hero.webp" alt="A red dragon beneath a blood moon beside a lantern-lit castle bridge" draggable="false"></div>
+      <div class="bup-top-text">
+        <span class="bup-badge" id="bupBadge">✦ PREMIUM UNLOCKED</span>
+        <h1 id="bupHeroTitle">THE COMPLETE BESTIARY</h1>
+        <p id="bupHeroSub">Every creature, every record, every secret — now yours to explore.</p>
+      </div>
+    </div>
+
+    <div class="bup-catalogue">
+      <img class="bup-catalogue-img" src="bestiary-unlocked-frame.webp" alt="An ornate parchment and ribbon frame, decorated with dragon-leaf motifs, a lantern, books and an armillary sphere" draggable="false">
+      <div class="bup-app">
+        <div class="bup-maroon">
+          <aside class="bup-sidebar">
+            <div class="bup-search">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+              <input type="text" id="bupSearch" placeholder="Search creatures...">
+            </div>
+            <div class="bup-filters" id="bupFilters">
+              <div class="bup-filters-label" id="bupFiltersLabel">CATEGORIES</div>
+            </div>
+          </aside>
+
+          <div class="bup-grid-wrap">
+            <div class="bup-grid-heading">
+              <h2 id="bupGridTitle">All Creatures</h2>
+              <span class="bup-grid-count" id="bupGridCount"></span>
+            </div>
+            <div class="bup-grid" id="bupGrid"></div>
+            <div class="bup-pagination" id="bupPagination"></div>
+          </div>
+        </div>
+
+        <div class="bup-detail" id="bupDetail"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div>
+      <p class="footer-logo">MOONVALE</p>
+      <p class="footer-tagline" data-i18n="footer.tagline">Between Stars And Stories</p>
+      <p class="footer-desc" data-i18n="footer.desc">We are the bridge between worlds and imagination.</p>
+      <div class="footer-social">
+        <a href="https://www.tiktok.com/@ethernia.f?_r=1&_t=ZS-91n9eVyc8BO" aria-label="TikTok" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.18 8.18 0 004.78 1.52V6.76a4.85 4.85 0 01-1.01-.07z"/></svg></a>
+        <a href="https://youtube.com/@fantasyy_ia?si=fjB4xlLIYXL-ztGJ" aria-label="YouTube" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
+        <a href="https://www.pinterest.com/moonvalestudio/" aria-label="Pinterest" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.373 0 0 5.373 0 12c0 5.084 3.163 9.426 7.627 11.174-.105-.949-.2-2.405.042-3.441.218-.937 1.407-5.965 1.407-5.965s-.359-.719-.359-1.782c0-1.668.967-2.914 2.171-2.914 1.023 0 1.518.769 1.518 1.69 0 1.029-.655 2.568-.994 3.995-.283 1.194.599 2.169 1.777 2.169 2.133 0 3.772-2.249 3.772-5.495 0-2.873-2.064-4.882-5.012-4.882-3.414 0-5.418 2.561-5.418 5.207 0 1.031.397 2.138.893 2.738a.36.36 0 01.083.345l-.333 1.36c-.053.22-.174.267-.402.161-1.499-.698-2.436-2.889-2.436-4.649 0-3.785 2.75-7.262 7.929-7.262 4.163 0 7.398 2.967 7.398 6.931 0 4.136-2.607 7.464-6.227 7.464-1.216 0-2.359-.632-2.75-1.378l-.748 2.853c-.271 1.043-1.002 2.35-1.492 3.146C9.57 23.812 10.763 24 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0z"/></svg></a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h5 data-i18n="footer.navigation">NAVIGATION</h5>
+      <ul>
+        <li><a href="index.html" data-i18n="footer.link.home">Home</a></li>
+        <li><a href="ethernia.html" data-i18n="footer.link.ethernia">Ethernia</a></li>
+        <li><a href="fantasy.html" data-i18n="footer.link.fantasy">Fantasy</a></li>
+        <li><a href="lore-library.html" data-i18n="footer.link.lore">Lore Library</a></li>
+        <li><a href="artefacts.html" data-i18n="footer.link.artefacts">Artefacts</a></li>
+        <li><a href="about.html" data-i18n="footer.link.about">About</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5 data-i18n="footer.worlds">WORLDS</h5>
+      <ul>
+        <li><a href="ethernia.html" data-i18n="footer.link.ethernia">Ethernia</a></li>
+        <li><a href="fantasy.html" data-i18n="footer.link.fantasy">Fantasy</a></li>
+        <li><a href="atlas.html" data-i18n="footer.link.atlas">Atlas</a></li><li><a href="hidden-worlds.html" data-i18n="footer.link.hidden">Hidden Worlds</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5 data-i18n="footer.archive">ARCHIVE</h5>
+      <ul>
+        <li><a href="regions.html" data-i18n="footer.link.regions">Regions</a></li>
+        <li><a href="characters.html" data-i18n="footer.link.characters">Characters</a></li>
+        <li><a href="relics.html" data-i18n="footer.link.relics">Relics</a></li>
+        <li><a href="chronicles.html" data-i18n="footer.link.chronicles">Chronicles</a></li><li><a href="bestiary.html" data-i18n="footer.link.bestiary">Bestiary</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5 data-i18n="footer.connect">CONTACT</h5>
+      <ul>
+        <li><a href="https://www.tiktok.com/@ethernia.f?_r=1&_t=ZS-91n9eVyc8BO" target="_blank" rel="noopener noreferrer" data-i18n="social.tiktok.eth">TikTok Ethernia</a></li>
+        <li><a href="https://www.tiktok.com/@fantasy.ia?_r=1&_t=ZS-91n9Zuc4DxA" target="_blank" rel="noopener noreferrer" data-i18n="social.tiktok.fan">TikTok Fantasy</a></li>
+        <li><a href="https://youtube.com/@fantasyy_ia?si=fjB4xlLIYXL-ztGJ" target="_blank" rel="noopener noreferrer" data-i18n="social.youtube">YouTube</a></li>
+        <li><a href="https://www.pinterest.com/moonvalestudio/" target="_blank" rel="noopener noreferrer" data-i18n="social.pinterest">Pinterest</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copy" data-i18n="footer.copy">© 2026 Moonvale Studio. Todos os direitos reservados.</p>
+  </div>
+</footer>
+
+<script src="moonvale-i18n.js"></script>
+<script src="moonvale-music.js"></script>
+<script>
+// PAGE TRANSITION (same pattern as the rest of the site)
+(function(){
+  const pt=document.getElementById('pageTransition');
+  const crest=pt.querySelector('.pt-crest');
+  let skipIntro=false;
+  try{skipIntro=sessionStorage.getItem('moonvale.ptSkipIntro')==='1';}catch(e){}
+  try{
+    const navEntries=performance.getEntriesByType('navigation');
+    const navType=navEntries.length?navEntries[0].type:(performance.navigation&&performance.navigation.type===2?'back_forward':'');
+    if(navType==='back_forward')skipIntro=true;
+  }catch(e){}
+  if(skipIntro){try{sessionStorage.removeItem('moonvale.ptSkipIntro');}catch(e){}pt.classList.add('ready');}
+  else{function markReady(){pt.classList.add('ready');}if(crest.complete)markReady();else{crest.addEventListener('load',markReady);crest.addEventListener('error',markReady);}}
+  const currentPage=location.pathname.split('/').pop()||'index.html';
+  document.querySelectorAll('a[href]').forEach(a=>{
+    const href=a.getAttribute('href');
+    if(!href||href.startsWith('#')||href.startsWith('http'))return;
+    const targetPage=href.split('#')[0].split('?')[0];
+    if(targetPage===currentPage){a.addEventListener('click',e=>{e.preventDefault();window.scrollTo({top:0,behavior:'smooth'});});return;}
+    a.addEventListener('click',e=>{
+      e.preventDefault();
+      pt.classList.remove('hide');if(window.MoonvaleMusic)window.MoonvaleMusic.beforeNav();
+      try{sessionStorage.setItem('moonvale.ptSkipIntro','1');}catch(err){}
+      setTimeout(()=>{window.location.href=href;},1400);
+    });
+  });
+  if(skipIntro){pt.classList.add('hide');}else{setTimeout(()=>{pt.classList.add('hide');},2800);}
+  window.addEventListener('pageshow',e=>{if(e.persisted){pt.classList.add('ready');pt.classList.add('hide');}});
+})();
+
+// EMBER PARTICLES
+(function(){
+  const c=document.getElementById('particles-canvas');
+  const ctx=c.getContext('2d');
+  let W,H;
+  function resize(){W=c.width=window.innerWidth;H=c.height=window.innerHeight;}
+  resize();window.addEventListener('resize',resize,{passive:true});
+  const R=(a,b)=>a+Math.random()*(b-a);
+  class Star{
+    constructor(){this.reset(true);}
+    reset(init){this.x=R(0,W);this.y=init?R(0,H):H+5;this.size=R(.3,1.6);this.alpha=R(.04,.4);this.da=R(.002,.007)*(Math.random()>.5?1:-1);this.vx=R(-.05,.05);this.vy=R(-.07,.01);this.ember=Math.random()>.4;}
+    update(){this.x+=this.vx;this.y+=this.vy;this.alpha+=this.da;if(this.alpha<.02||this.alpha>.45)this.da*=-1;if(this.y<-5||this.x<-5||this.x>W+5)this.reset(false);}
+    draw(){ctx.beginPath();ctx.arc(this.x,this.y,this.size,0,Math.PI*2);ctx.fillStyle=this.ember?`rgba(208,82,58,${this.alpha})`:`rgba(216,192,138,${this.alpha*.5})`;ctx.fill();}
+  }
+  const n=window.innerWidth<600?30:60;
+  const stars=[];for(let i=0;i<n;i++)stars.push(new Star());
+  function animate(){ctx.clearRect(0,0,W,H);stars.forEach(s=>{s.update();s.draw();});requestAnimationFrame(animate);}
+  animate();
+})();
+
+function openMenu(){document.getElementById('mobileMenu').classList.add('open');}
+function closeMenu(){document.getElementById('mobileMenu').classList.remove('open');}
+
+// ───────────────────────────────────────────
+// THE COMPLETE BESTIARY — interactive catalogue
+// ───────────────────────────────────────────
+(function(){
+  const UI={
+    en:{heroBadge:'✦ PREMIUM UNLOCKED',heroTitle:'THE COMPLETE BESTIARY',heroSub:'Every creature, every record, every secret — now yours to explore.',
+      search:'Search creatures...',categories:'CATEGORIES',all:'All Creatures',allHeading:'All Creatures',
+      cats:{dragons:'Dragons',wolves:'Beasts',griffins:'Aerial Creatures',serpents:'Aquatic Creatures',spirits:'Spiritual Beings',fae:'Fae Creatures',phoenix:'Mythic Beings'},
+      habitat:'Habitat',temperament:'Temperament',origin:'Origin',empty:'More creatures are still awakening in this category…',
+      countOne:'creature',countMany:'creatures'},
+    pt:{heroBadge:'✦ PREMIUM DESBLOQUEADO',heroTitle:'O BESTIÁRIO COMPLETO',heroSub:'Cada criatura, cada registro, cada segredo — agora seus para explorar.',
+      search:'Buscar criaturas...',categories:'CATEGORIAS',all:'Todas as Criaturas',allHeading:'Todas as Criaturas',
+      cats:{dragons:'Dragões',wolves:'Feras',griffins:'Criaturas Aéreas',serpents:'Criaturas Aquáticas',spirits:'Seres Espirituais',fae:'Criaturas Féericas',phoenix:'Seres Míticos'},
+      habitat:'Habitat',temperament:'Temperamento',origin:'Origem',empty:'Mais criaturas ainda estão despertando nessa categoria…',
+      countOne:'criatura',countMany:'criaturas'},
+    es:{heroBadge:'✦ PREMIUM DESBLOQUEADO',heroTitle:'EL BESTIARIO COMPLETO',heroSub:'Cada criatura, cada registro, cada secreto — ahora tuyos para explorar.',
+      search:'Buscar criaturas...',categories:'CATEGORÍAS',all:'Todas las Criaturas',allHeading:'Todas las Criaturas',
+      cats:{dragons:'Dragones',wolves:'Bestias',griffins:'Criaturas Aéreas',serpents:'Criaturas Acuáticas',spirits:'Seres Espirituales',fae:'Criaturas Féericas',phoenix:'Seres Míticos'},
+      habitat:'Hábitat',temperament:'Temperamento',origin:'Origen',empty:'Más criaturas siguen despertando en esta categoría…',
+      countOne:'criatura',countMany:'criaturas'}
+  };
+
+  const CREATURES=[
+    {id:'vaelthar',img:'bestiary-eth-dragon.webp',cat:'dragons',
+      name:{en:'Vaelthar',pt:'Vaelthar',es:'Vaelthar'},type:{en:'Dragon',pt:'Dragão',es:'Dragón'},
+      habitat:{en:'Mountains',pt:'Montanhas',es:'Montañas'},temperament:{en:'Intelligent and Territorial',pt:'Inteligente e Territorial',es:'Inteligente y Territorial'},
+      origin:{en:'Ancestral Realms',pt:'Reinos Ancestrais',es:'Reinos Ancestrales'},
+      desc:{en:'Majestic and ancestral, dragons are living forces of creation and balance, guardians of knowledge and natural order.',
+        pt:'Majestoso e ancestral, os dragões são forças vivas de criação e equilíbrio, guardiões do conhecimento e da ordem natural.',
+        es:'Majestuoso y ancestral, los dragones son fuerzas vivas de creación y equilibrio, guardianes del conocimiento y el orden natural.'}},
+    {id:'aeryndor',img:'bestiary-eth-griffin.webp',cat:'griffins',
+      name:{en:'Aeryndor',pt:'Aeryndor',es:'Aeryndor'},type:{en:'Aerial Guardian',pt:'Guardião Aéreo',es:'Guardián Aéreo'},
+      habitat:{en:'High Cliffs & Sky Temples',pt:'Penhascos Altos e Templos Celestes',es:'Acantilados Altos y Templos Celestes'},
+      temperament:{en:'Noble and Vigilant',pt:'Nobre e Vigilante',es:'Noble y Vigilante'},origin:{en:'Sacred Peaks',pt:'Picos Sagrados',es:'Picos Sagrados'},
+      desc:{en:'Golden-feathered and sharp-eyed, griffins watch over the highest peaks, said to carry fallen warriors to rest among the clouds.',
+        pt:'De penas douradas e olhar afiado, os grifos vigiam os picos mais altos — dizem que carregam guerreiros caídos para descansar entre as nuvens.',
+        es:'De plumas doradas y mirada aguda, los grifos vigilan los picos más altos — se dice que llevan a los guerreros caídos a descansar entre las nubes.'}},
+    {id:'azhyra',img:'bestiary-eth-phoenix.webp',cat:'phoenix',
+      name:{en:'Azhyra',pt:'Azhyra',es:'Azhyra'},type:{en:'Mythic Being',pt:'Ser Mítico',es:'Ser Mítico'},
+      habitat:{en:'Volcanic Sanctuaries',pt:'Santuários Vulcânicos',es:'Santuarios Volcánicos'},
+      temperament:{en:'Serene and Reborn',pt:'Serena e Renascida',es:'Serena y Renacida'},origin:{en:'The First Flame',pt:'A Primeira Chama',es:'La Primera Llama'},
+      desc:{en:'Reborn from her own ashes with every dawn, the phoenix embodies renewal, hope, and the eternal cycle of fire and rebirth.',
+        pt:'Renascendo das próprias cinzas a cada amanhecer, a fênix encarna a renovação, a esperança e o ciclo eterno de fogo e renascimento.',
+        es:'Renaciendo de sus propias cenizas con cada amanecer, el fénix encarna la renovación, la esperanza y el ciclo eterno de fuego y renacimiento.'}},
+    {id:'caelion',img:'bestiary-eth-pegasus.webp',cat:'griffins',
+      name:{en:'Caelion',pt:'Caelion',es:'Caelion'},type:{en:'Aerial Creature',pt:'Criatura Aérea',es:'Criatura Aérea'},
+      habitat:{en:'Starlit Meadows',pt:'Campos Estrelados',es:'Praderas Estrelladas'},
+      temperament:{en:'Gentle and Free-Spirited',pt:'Gentil e Livre',es:'Gentil y Libre'},origin:{en:'Celestial Plains',pt:'Planícies Celestes',es:'Llanuras Celestiales'},
+      desc:{en:'Swift as starlight, pegasi roam the night skies freely, said to carry dreams between the waking world and the realm beyond.',
+        pt:'Veloz como a luz das estrelas, os pégasos vagam livremente pelos céus noturnos — dizem que carregam sonhos entre o mundo desperto e o além.',
+        es:'Veloz como la luz de las estrellas, los pegasos vagan libremente por los cielos nocturnos — se dice que llevan sueños entre el mundo despierto y el más allá.'}},
+    {id:'tharom',img:'bestiary-eth-ent.webp',cat:'spirits',
+      name:{en:'Tharom',pt:'Tharom',es:'Tharom'},type:{en:'Spiritual Being',pt:'Ser Espiritual',es:'Ser Espiritual'},
+      habitat:{en:'Ancient Forests',pt:'Florestas Ancestrais',es:'Bosques Ancestrales'},
+      temperament:{en:'Patient and Wise',pt:'Paciente e Sábio',es:'Paciente y Sabio'},origin:{en:'The First Grove',pt:'O Primeiro Bosque',es:'La Primera Arboleda'},
+      desc:{en:"Rooted in memory older than kingdoms, ents stand as silent keepers of the forest's oldest secrets and oaths.",
+        pt:'Enraizado em memórias mais antigas que reinos, os ents são guardiões silenciosos dos segredos e juramentos mais antigos da floresta.',
+        es:'Arraigado en una memoria más antigua que los reinos, los ents son guardianes silenciosos de los secretos y juramentos más antiguos del bosque.'}},
+    {id:'vharzok',img:'bestiary-eth-chimera.webp',cat:'wolves',
+      name:{en:'Vharzok',pt:'Vharzok',es:'Vharzok'},type:{en:'Beast',pt:'Fera',es:'Bestia'},
+      habitat:{en:'Shadowed Ravines',pt:'Ravinas Sombrias',es:'Barrancos Sombríos'},
+      temperament:{en:'Fierce and Unpredictable',pt:'Feroz e Imprevisível',es:'Feroz e Impredecible'},origin:{en:'The Fractured Wilds',pt:'As Terras Fraturadas',es:'Las Tierras Fracturadas'},
+      desc:{en:'A fusion of beast and flame, the chimera prowls the fractured wilds, feared for its unpredictable fury and three-fold hunger.',
+        pt:'Fusão de fera e chama, a quimera ronda as terras fraturadas, temida por sua fúria imprevisível e fome tríplice.',
+        es:'Fusión de bestia y llama, la quimera ronda las tierras fracturadas, temida por su furia impredecible y su hambre triple.'}},
+    {id:'xyrmora',img:'bestiary-eth-hydra.webp',cat:'serpents',
+      name:{en:'Xyrmora',pt:'Xyrmora',es:'Xyrmora'},type:{en:'Aquatic Creature',pt:'Criatura Aquática',es:'Criatura Acuática'},
+      habitat:{en:'Sunken Marshlands',pt:'Pântanos Submersos',es:'Pantanos Sumergidos'},
+      temperament:{en:'Relentless and Territorial',pt:'Implacável e Territorial',es:'Implacable y Territorial'},origin:{en:'The Drowned Depths',pt:'As Profundezas Afogadas',es:'Las Profundidades Ahogadas'},
+      desc:{en:'Rising from sunken marshes with many heads and longer memory, the hydra punishes those who underestimate the depths.',
+        pt:'Erguendo-se dos pântanos submersos com várias cabeças e memória ainda maior, a hidra pune quem subestima as profundezas.',
+        es:'Surgiendo de pantanos sumergidos con muchas cabezas y memoria aún mayor, la hidra castiga a quienes subestiman las profundidades.'}},
+    {id:'seraphel',img:'bestiary-eth-sphinx.webp',cat:'phoenix',
+      name:{en:'Seraphel',pt:'Seraphel',es:'Seraphel'},type:{en:'Mythic Being',pt:'Ser Mítico',es:'Ser Mítico'},
+      habitat:{en:'Desert Ruins',pt:'Ruínas do Deserto',es:'Ruinas del Desierto'},
+      temperament:{en:'Enigmatic and Judging',pt:'Enigmática e Julgadora',es:'Enigmática y Juzgadora'},origin:{en:'Forgotten Sands',pt:'Areias Esquecidas',es:'Arenas Olvidadas'},
+      desc:{en:'Half lion, half woman, wholly enigma — the sphinx guards forgotten ruins with riddles that have outlived empires.',
+        pt:'Metade leoa, metade mulher, inteiramente enigma — a esfinge guarda ruínas esquecidas com charadas que sobreviveram a impérios.',
+        es:'Mitad leona, mitad mujer, enteramente enigma — la esfinge guarda ruinas olvidadas con acertijos que han sobrevivido a imperios.'}}
+  ];
+
+  const CAT_ORDER=['dragons','wolves','griffins','serpents','spirits','fae','phoenix'];
+  const SVG_WRAP=(d)=>`<svg class="bup-filter-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+  const CAT_ICONS={
+    all:SVG_WRAP('<circle cx="12" cy="15" r="3.4"/><circle cx="6.5" cy="8.5" r="1.9"/><circle cx="17.5" cy="8.5" r="1.9"/><circle cx="9.5" cy="5" r="1.7"/><circle cx="14.5" cy="5" r="1.7"/>'),
+    dragons:SVG_WRAP('<path d="M12 3c2 2.5 2 5 0 7.5-2-2.5-2-5 0-7.5z"/><path d="M12 10.5c3 .5 5.5 2.7 6 6.5-3-1-5-1-6 1-1-2-3-2-6-1 .5-3.8 3-6 6-6.5z"/>'),
+    wolves:SVG_WRAP('<path d="M20 14.5A8 8 0 1 1 9.5 4a6.3 6.3 0 0 0 10.5 10.5z"/>'),
+    griffins:SVG_WRAP('<path d="M3 15c3-5.5 7-8 9-8-1 3-1 5 0 7-2 0-3 1-3 3-1-1-3-1-4 0 0-1-1-1.5-2-2z"/><path d="M21 15c-3-5.5-7-8-9-8 1 3 1 5 0 7 2 0 3 1 3 3 1-1 3-1 4 0 0-1 1-1.5 2-2z"/>'),
+    serpents:SVG_WRAP('<path d="M2 12c2-3 4-3 6 0s4 3 6 0 4-3 6 0"/><path d="M2 17c2-3 4-3 6 0s4 3 6 0 4-3 6 0"/>'),
+    spirits:SVG_WRAP('<path d="M12 2c3 3 5 6.5 5 10a5 5 0 0 1-10 0c0-3.5 2-7 5-10z"/>'),
+    fae:SVG_WRAP('<path d="M12 12c0-4 2-7 6-8-1 4-1 7-6 8zm0 0c0 4-2 7-6 8 1-4 1-7 6-8zm0 0c4 0 7 2 8 6-4-1-7-1-8-6zm0 0c-4 0-7-2-8-6 4 1 7 1 8 6z"/>'),
+    phoenix:SVG_WRAP('<path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8"/>')
+  };
+  const PER_PAGE=3;
+  let activeCat='all',searchTerm='',page=1,selectedId=CREATURES[0].id;
+
+  function lang(){return (window.MoonvaleI18n&&window.MoonvaleI18n.getLanguage&&window.MoonvaleI18n.getLanguage())||localStorage.getItem('moonvale.language')||'en';}
+  function ui(){return UI[lang()]||UI.en;}
+
+  function filtered(){
+    const u=ui();const term=searchTerm.trim().toLowerCase();
+    return CREATURES.filter(c=>{
+      if(activeCat!=='all'&&c.cat!==activeCat)return false;
+      if(term&&!c.name[lang()].toLowerCase().includes(term)&&!c.type[lang()].toLowerCase().includes(term))return false;
+      return true;
+    });
+  }
+
+  function renderFilters(){
+    const u=ui();
+    const wrap=document.getElementById('bupFilters');
+    const label=document.createElement('div');label.className='bup-filters-label';label.textContent=u.categories;
+    wrap.innerHTML='';wrap.appendChild(label);
+    const allBtn=document.createElement('button');
+    allBtn.className='bup-filter'+(activeCat==='all'?' active':'');
+    allBtn.innerHTML=`${CAT_ICONS.all}<span>${u.all}</span><span class="cnt">${CREATURES.length}</span>`;
+    allBtn.onclick=()=>{activeCat='all';page=1;render();};
+    wrap.appendChild(allBtn);
+    CAT_ORDER.forEach(cat=>{
+      const count=CREATURES.filter(c=>c.cat===cat).length;
+      const btn=document.createElement('button');
+      btn.className='bup-filter'+(activeCat===cat?' active':'');
+      btn.innerHTML=`${CAT_ICONS[cat]}<span>${u.cats[cat]}</span><span class="cnt">${count}</span>`;
+      btn.onclick=()=>{activeCat=cat;page=1;render();};
+      wrap.appendChild(btn);
+    });
+  }
+
+  function renderGrid(){
+    const u=ui();
+    const list=filtered();
+    const totalPages=Math.max(1,Math.ceil(list.length/PER_PAGE));
+    if(page>totalPages)page=totalPages;
+    const start=(page-1)*PER_PAGE;
+    const pageItems=list.slice(start,start+PER_PAGE);
+
+    document.getElementById('bupGridTitle').textContent=activeCat==='all'?u.allHeading:u.cats[activeCat];
+    document.getElementById('bupGridCount').textContent=list.length+' '+(list.length===1?u.countOne:u.countMany);
+
+    const grid=document.getElementById('bupGrid');
+    grid.innerHTML='';
+    if(!pageItems.length){
+      const empty=document.createElement('div');
+      empty.className='bup-empty';
+      empty.textContent=u.empty;
+      grid.appendChild(empty);
+    }else{
+      pageItems.forEach(c=>{
+        const card=document.createElement('div');
+        card.className='bup-card'+(c.id===selectedId?' selected':'');
+        card.innerHTML=`<img src="${c.img}" alt="${c.name[lang()]}" loading="lazy"><div class="bup-card-label"><span class="bup-card-name">${c.name[lang()]}</span><br><span class="bup-card-type">${c.type[lang()]}</span></div>`;
+        card.onclick=()=>{selectedId=c.id;render();};
+        grid.appendChild(card);
+      });
+    }
+
+    const pag=document.getElementById('bupPagination');
+    pag.innerHTML='';
+    if(totalPages>1){
+      for(let i=1;i<=totalPages;i++){
+        const b=document.createElement('button');
+        b.className='bup-page-btn'+(i===page?' active':'');
+        b.textContent=i;
+        b.onclick=()=>{page=i;render();};
+        pag.appendChild(b);
+      }
+    }
+  }
+
+  function renderDetail(){
+    const u=ui();
+    const c=CREATURES.find(x=>x.id===selectedId)||CREATURES[0];
+    const l=lang();
+    document.getElementById('bupDetail').innerHTML=`
+      <img class="bup-detail-corner-tr" src="bestiary-unlocked-corner-tr.webp" alt="" aria-hidden="true">
+      <div class="bup-detail-img"><img src="${c.img}" alt="${c.name[l]}"></div>
+      <p class="bup-detail-kicker">${c.type[l]}</p>
+      <h3 class="bup-detail-name">${c.name[l]}</h3>
+      <div class="bup-detail-divider"></div>
+      <div class="bup-detail-stat"><img src="bestiary-icon-habitat.webp?v=2" alt=""><b>${u.habitat}:</b> ${c.habitat[l]}</div>
+      <div class="bup-detail-stat"><img src="bestiary-icon-temperament.webp" alt=""><b>${u.temperament}:</b> ${c.temperament[l]}</div>
+      <div class="bup-detail-stat"><img src="bestiary-icon-origin.webp" alt=""><b>${u.origin}:</b> ${c.origin[l]}</div>
+      <p class="bup-detail-desc">${c.desc[l]}</p>
+    `;
+  }
+
+  function renderHero(){
+    const u=ui();
+    document.getElementById('bupBadge').textContent=u.heroBadge;
+    document.getElementById('bupHeroTitle').textContent=u.heroTitle;
+    document.getElementById('bupHeroSub').textContent=u.heroSub;
+    document.getElementById('bupSearch').placeholder=u.search;
+  }
+
+  function render(){renderHero();renderFilters();renderGrid();renderDetail();}
+
+  document.getElementById('bupSearch').addEventListener('input',e=>{searchTerm=e.target.value;page=1;render();});
+  window.addEventListener('moonvale:languagechange',render);
+
+  render();
+})();
+</script>
+</body>
+</html>
