@@ -176,7 +176,7 @@ footer::before{content:'';position:absolute;inset:0;pointer-events:none;backgrou
 .bup-frame{position:relative;border-radius:18px;background:linear-gradient(160deg,rgba(14,10,22,.92) 0%,rgba(8,10,24,.96) 100%);border:1px solid rgba(216,192,138,.3);box-shadow:0 30px 70px rgba(0,0,0,.5),inset 0 0 0 1px rgba(216,192,138,.08);padding:clamp(22px,3vw,44px);overflow:hidden;}
 .bup-frame::before{content:'';position:absolute;inset:7px;border:1px solid rgba(216,192,138,.16);border-radius:12px;pointer-events:none;}
 .bup-frame::after{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 15% 10%,rgba(208,82,58,.1),transparent 45%),radial-gradient(ellipse at 90% 90%,rgba(216,192,138,.08),transparent 45%);}
-.bup-top{text-align:center;margin:calc(-1*clamp(22px,3vw,44px)) calc(-1*clamp(22px,3vw,44px)) clamp(20px,3vw,34px);position:relative;z-index:1;border-radius:17px 17px 0 0;overflow:hidden;}
+.bup-top{text-align:center;margin:calc(-1*clamp(22px,3vw,44px)) calc(-1*clamp(22px,3vw,44px)) 0;position:relative;z-index:1;border-radius:17px 17px 0 0;overflow:hidden;}
 .bup-top-img{position:relative;width:100%;}
 .bup-top-img img{width:100%;height:auto;display:block;}
 .bup-top-text{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 9%;}
@@ -192,7 +192,7 @@ footer::before{content:'';position:absolute;inset:0;pointer-events:none;backgrou
    nothing crops or stretches the art. On mobile there isn't room to overlay
    that content on the (now much shorter) image, so it stacks below it in
    plain flow instead, with its own flat-colour backgrounds. */
-.bup-catalogue{position:relative;width:100%;margin-top:clamp(16px,2.5vw,26px);}
+.bup-catalogue{position:relative;width:100%;margin-top:-1px;}
 .bup-catalogue-img{width:100%;height:auto;display:block;}
 .bup-app{position:absolute;inset:0;display:grid;grid-template-columns:1fr;}
 
