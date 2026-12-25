@@ -250,10 +250,15 @@ footer::before{content:'';position:absolute;inset:0;pointer-events:none;backgrou
 .bup-card-name{font-family:'Cinzel',serif;font-size:.74rem;letter-spacing:1px;color:var(--gold-hi);display:block;}
 .bup-card-type{font-size:.68rem;color:var(--dim);opacity:.8;}
 .bup-empty{grid-column:1/-1;text-align:center;padding:60px 20px;color:var(--dim);font-style:italic;border:1px dashed var(--border);border-radius:14px;}
-.bup-pagination{display:flex;justify-content:center;gap:6px;margin-top:auto;padding-top:10px;}
+.bup-pagination{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:auto;padding-top:10px;}
 .bup-page-btn{width:26px;height:26px;border-radius:50%;border:1px solid var(--border);background:none;color:var(--dim);font-family:'Cinzel',serif;font-size:.72rem;cursor:pointer;transition:border-color .2s,color .2s,background .2s;}
 .bup-page-btn:hover{border-color:var(--gold);color:var(--gold-hi);}
 .bup-page-btn.active{background:var(--gold-hi);color:#050816;border-color:var(--gold-hi);}
+.bup-page-ellipsis{color:var(--dim);font-family:'Cinzel',serif;font-size:.8rem;padding:0 2px;user-select:none;}
+.bup-page-arrow{width:26px;height:26px;display:flex;align-items:center;justify-content:center;border-radius:50%;border:1px solid var(--border);background:none;color:var(--gold);cursor:pointer;transition:border-color .2s,color .2s,background .2s,opacity .2s;}
+.bup-page-arrow svg{width:13px;height:13px;}
+.bup-page-arrow:hover{border-color:var(--gold);color:var(--gold-hi);background:rgba(216,192,138,.1);}
+.bup-page-arrow[disabled]{opacity:.3;cursor:default;pointer-events:none;}
 
 /* DETAIL "BOOK PAGE" — the cream window of the frame artwork */
 .bup-detail{position:absolute;left:67%;top:11.72%;width:30%;height:71.44%;overflow:auto;color:#2a1d10;padding:0 1.5%;}
@@ -682,13 +687,45 @@ function closeMenu(){document.getElementById('mobileMenu').classList.remove('ope
     const pag=document.getElementById('bupPagination');
     pag.innerHTML='';
     if(totalPages>1){
-      for(let i=1;i<=totalPages;i++){
-        const b=document.createElement('button');
-        b.className='bup-page-btn'+(i===page?' active':'');
-        b.textContent=i;
-        b.onclick=()=>{page=i;render();};
-        pag.appendChild(b);
+      const prev=document.createElement('button');
+      prev.className='bup-page-arrow';
+      prev.setAttribute('aria-label','Previous page');
+      prev.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>';
+      if(page===1)prev.disabled=true;
+      prev.onclick=()=>{page--;render();};
+      pag.appendChild(prev);
+
+      const maxShown=4;
+      let pages=[];
+      if(totalPages<=maxShown+1){
+        for(let i=1;i<=totalPages;i++)pages.push(i);
+      }else{
+        for(let i=1;i<=maxShown;i++)pages.push(i);
+        pages.push('…');
+        pages.push(totalPages);
       }
+      pages.forEach(p=>{
+        if(p==='…'){
+          const span=document.createElement('span');
+          span.className='bup-page-ellipsis';
+          span.textContent='…';
+          pag.appendChild(span);
+        }else{
+          const b=document.createElement('button');
+          b.className='bup-page-btn'+(p===page?' active':'');
+          b.textContent=p;
+          b.onclick=()=>{page=p;render();};
+          pag.appendChild(b);
+        }
+      });
+
+      const next=document.createElement('button');
+      next.className='bup-page-arrow';
+      next.setAttribute('aria-label','Next page');
+      next.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>';
+      if(page===totalPages)next.disabled=true;
+      next.onclick=()=>{page++;render();};
+      pag.appendChild(next);
     }
   }
 
