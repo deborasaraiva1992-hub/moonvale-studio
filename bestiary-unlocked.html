@@ -209,7 +209,7 @@ footer::before{content:'';position:absolute;inset:0;pointer-events:none;backgrou
 .bup-search svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);width:14px;height:14px;color:var(--dim);pointer-events:none;}
 .bup-filters-desktop{position:absolute;left:11%;top:0;width:17%;height:100%;z-index:5;}
 .bup-filters-label{font-family:'Cinzel',serif;font-size:.6rem;letter-spacing:2.5px;color:var(--gold);opacity:.7;margin-bottom:6px;}
-.bup-filter{position:absolute;left:0;right:0;transform:translateY(-50%);text-align:left;background:none;border:none;color:var(--dim);font-family:'Cinzel',serif;font-size:clamp(.5rem,1vw,.82rem);padding:4px 2px;cursor:pointer;transition:color .2s;display:flex;align-items:center;gap:9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 5px rgba(0,0,0,.9);}
+.bup-filter{position:absolute;left:0;max-width:100%;transform:translateY(-50%);text-align:left;background:none;border:none;border-radius:6px;color:var(--dim);font-family:'Cinzel',serif;font-size:clamp(.5rem,1vw,.82rem);padding:4px 6px;cursor:pointer;transition:color .2s;display:inline-flex;width:max-content;align-items:center;gap:9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 5px rgba(0,0,0,.9);}
 .bup-filter:hover{background:rgba(216,192,138,.1);color:var(--text);}
 .bup-filter.active{background:rgba(216,192,138,.16);color:var(--gold-hi);font-weight:500;}
 .bup-filter .cnt{font-size:.72rem;opacity:.55;margin-left:auto;}
