@@ -202,6 +202,9 @@ footer::before{content:'';position:absolute;inset:0;pointer-events:none;backgrou
 
 /* SIDEBAR */
 .bup-sidebar{display:flex;flex-direction:column;gap:14px;position:relative;z-index:1;min-width:0;}
+.bup-sidebar-heading{font-family:'Cinzel',serif;text-align:center;line-height:1.5;padding-bottom:12px;margin-bottom:12px;border-bottom:1px solid rgba(216,192,138,.3);}
+.bup-sidebar-heading span:first-child{display:block;font-size:.6rem;letter-spacing:2px;color:var(--dim);opacity:.85;}
+.bup-sidebar-heading span:last-child{display:block;font-size:1rem;letter-spacing:1px;color:var(--gold-hi);}
 .bup-search{position:relative;}
 .bup-search input{width:100%;background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:30px;padding:10px 16px 10px 36px;color:var(--text);font-family:'Cormorant Garamond',serif;font-size:.92rem;}
 .bup-search input::placeholder{color:var(--dim);}
@@ -332,6 +335,7 @@ footer::before{content:'';position:absolute;inset:0;pointer-events:none;backgrou
       <div class="bup-app">
         <div class="bup-maroon">
           <aside class="bup-sidebar">
+            <p class="bup-sidebar-heading"><span id="bupSidebarKicker">EXPLORE</span><br><span id="bupSidebarTitle">THE BESTIARY</span></p>
             <div class="bup-search">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
               <input type="text" id="bupSearch" placeholder="Search creatures...">
@@ -472,17 +476,17 @@ function closeMenu(){document.getElementById('mobileMenu').classList.remove('ope
 // ───────────────────────────────────────────
 (function(){
   const UI={
-    en:{heroBadge:'✦ PREMIUM UNLOCKED',heroTitle:'THE BESTIARY',heroTagline:'Creatures • Beasts • Spirits • Legends',heroSub:'A compendium of the extraordinary beings that inhabit Moonvale and its neighboring realms.',
+    en:{heroBadge:'✦ PREMIUM UNLOCKED',heroTitle:'THE BESTIARY',heroTagline:'Creatures • Beasts • Spirits • Legends',heroSub:'A compendium of the extraordinary beings that inhabit Moonvale and its neighboring realms.',sidebarKicker:'EXPLORE',sidebarTitle:'THE BESTIARY',
       search:'Search creatures...',categories:'CATEGORIES',all:'All Creatures',allHeading:'All Creatures',
       cats:{dragons:'Dragons',wolves:'Beasts',griffins:'Aerial',serpents:'Aquatic',spirits:'Spiritual Beings',phoenix:'Mythic Beings',fae:'Fae Creatures'},
       habitat:'Habitat',temperament:'Temperament',origin:'Origin',empty:'More creatures are still awakening in this category…',
       countOne:'creature',countMany:'creatures'},
-    pt:{heroBadge:'✦ PREMIUM DESBLOQUEADO',heroTitle:'O BESTIÁRIO',heroTagline:'Criaturas • Feras • Espíritos • Lendas',heroSub:'Um compêndio dos seres extraordinários que habitam Moonvale e seus reinos vizinhos.',
+    pt:{heroBadge:'✦ PREMIUM DESBLOQUEADO',heroTitle:'O BESTIÁRIO',heroTagline:'Criaturas • Feras • Espíritos • Lendas',heroSub:'Um compêndio dos seres extraordinários que habitam Moonvale e seus reinos vizinhos.',sidebarKicker:'EXPLORAR',sidebarTitle:'O BESTIÁRIO',
       search:'Buscar criaturas...',categories:'CATEGORIAS',all:'Todas as Criaturas',allHeading:'Todas as Criaturas',
       cats:{dragons:'Dragões',wolves:'Feras',griffins:'Aéreas',serpents:'Aquáticas',spirits:'Seres Espirituais',phoenix:'Seres Míticos',fae:'Criaturas Féericas'},
       habitat:'Habitat',temperament:'Temperamento',origin:'Origem',empty:'Mais criaturas ainda estão despertando nessa categoria…',
       countOne:'criatura',countMany:'criaturas'},
-    es:{heroBadge:'✦ PREMIUM DESBLOQUEADO',heroTitle:'EL BESTIARIO',heroTagline:'Criaturas • Bestias • Espíritus • Leyendas',heroSub:'Un compendio de los seres extraordinarios que habitan Moonvale y sus reinos vecinos.',
+    es:{heroBadge:'✦ PREMIUM DESBLOQUEADO',heroTitle:'EL BESTIARIO',heroTagline:'Criaturas • Bestias • Espíritus • Leyendas',heroSub:'Un compendio de los seres extraordinarios que habitan Moonvale y sus reinos vecinos.',sidebarKicker:'EXPLORAR',sidebarTitle:'EL BESTIARIO',
       search:'Buscar criaturas...',categories:'CATEGORÍAS',all:'Todas las Criaturas',allHeading:'Todas las Criaturas',
       cats:{dragons:'Dragones',wolves:'Bestias',griffins:'Aéreas',serpents:'Acuáticas',spirits:'Seres Espirituales',phoenix:'Seres Míticos',fae:'Criaturas Féericas'},
       habitat:'Hábitat',temperament:'Temperamento',origin:'Origen',empty:'Más criaturas siguen despertando en esta categoría…',
@@ -669,6 +673,8 @@ function closeMenu(){document.getElementById('mobileMenu').classList.remove('ope
     document.getElementById('bupHeroTagline').textContent=u.heroTagline;
     document.getElementById('bupHeroSub').textContent=u.heroSub;
     document.getElementById('bupSearch').placeholder=u.search;
+    document.getElementById('bupSidebarKicker').textContent=u.sidebarKicker;
+    document.getElementById('bupSidebarTitle').textContent=u.sidebarTitle;
   }
 
   function render(){renderHero();renderFilters();renderGrid();renderDetail();}
