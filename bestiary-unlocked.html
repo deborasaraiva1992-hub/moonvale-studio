@@ -201,12 +201,7 @@ footer::before{content:'';position:absolute;inset:0;pointer-events:none;backgrou
 .bup-maroon{position:absolute;left:10%;top:11.21%;width:55%;height:74.5%;display:grid;grid-template-columns:30% 1fr;gap:3%;padding:0 1.3%;}
 
 /* SIDEBAR */
-.bup-sidebar{display:flex;flex-direction:column;gap:14px;position:relative;z-index:1;min-width:0;padding-top:clamp(14px,3.5vw,42px);}
-.bup-sidebar-heading{font-family:'Cinzel',serif;text-align:center;line-height:1.5;padding-bottom:12px;margin-bottom:12px;border-bottom:1px solid rgba(216,192,138,.3);}
-.bup-sidebar-heading-desktop{position:absolute;left:11%;top:12%;width:17%;z-index:5;margin:0;text-align:left;}
-.bup-sidebar-heading-mobile{display:none;}
-.bup-sidebar-heading span:first-child{display:block;font-size:clamp(.6rem,1.1vw,.75rem);letter-spacing:2.5px;color:var(--dim);opacity:.85;}
-.bup-sidebar-heading span:last-child{display:block;font-size:clamp(1.1rem,2.3vw,1.5rem);letter-spacing:1px;color:var(--gold-hi);margin-top:2px;}
+.bup-sidebar{display:flex;flex-direction:column;gap:14px;position:relative;z-index:1;min-width:0;}
 .bup-search{position:relative;}
 .bup-search input{width:100%;background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:30px;padding:10px 16px 10px 36px;color:var(--text);font-family:'Cormorant Garamond',serif;font-size:.92rem;}
 .bup-search input::placeholder{color:var(--dim);}
@@ -260,8 +255,6 @@ footer::before{content:'';position:absolute;inset:0;pointer-events:none;backgrou
 @media(max-width:900px){
   .bup-app{position:static;display:block;}
   .bup-filters-desktop{display:none;}
-  .bup-sidebar-heading-desktop{display:none;}
-  .bup-sidebar-heading-mobile{display:block;}
   .bup-maroon{position:static;left:auto;top:auto;width:auto;height:auto;display:grid;grid-template-columns:1fr;gap:16px;background:linear-gradient(160deg,#3a0808 0%,#200202 100%);border-radius:10px;box-shadow:0 0 0 1px rgba(216,192,138,.5);padding:20px 16px;}
   .bup-sidebar{flex-direction:column;min-width:0;}
   .bup-filters{position:static;display:flex;flex-direction:row;flex-wrap:nowrap;overflow-x:auto;gap:8px;padding-bottom:6px;-webkit-overflow-scrolling:touch;min-width:0;}
@@ -341,7 +334,6 @@ footer::before{content:'';position:absolute;inset:0;pointer-events:none;backgrou
       <div class="bup-app">
         <div class="bup-maroon">
           <aside class="bup-sidebar">
-            <p class="bup-sidebar-heading bup-sidebar-heading-mobile"><span id="bupSidebarKickerMobile">EXPLORE</span><br><span id="bupSidebarTitleMobile">THE BESTIARY</span></p>
             <div class="bup-filters" id="bupFiltersMobile"></div>
           </aside>
 
@@ -361,7 +353,6 @@ footer::before{content:'';position:absolute;inset:0;pointer-events:none;backgrou
           </div>
         </div>
 
-        <p class="bup-sidebar-heading bup-sidebar-heading-desktop"><span id="bupSidebarKicker">EXPLORE</span><br><span id="bupSidebarTitle">THE BESTIARY</span></p>
         <div class="bup-filters-desktop" id="bupFilters"></div>
         <div class="bup-detail" id="bupDetail"></div>
       </div>
@@ -485,17 +476,17 @@ function closeMenu(){document.getElementById('mobileMenu').classList.remove('ope
 // ───────────────────────────────────────────
 (function(){
   const UI={
-    en:{heroBadge:'✦ PREMIUM UNLOCKED',heroTitle:'THE BESTIARY',heroTagline:'Creatures • Beasts • Spirits • Legends',heroSub:'A compendium of the extraordinary beings that inhabit Moonvale and its neighboring realms.',sidebarKicker:'EXPLORE',sidebarTitle:'THE BESTIARY',
+    en:{heroBadge:'✦ PREMIUM UNLOCKED',heroTitle:'THE BESTIARY',heroTagline:'Creatures • Beasts • Spirits • Legends',heroSub:'A compendium of the extraordinary beings that inhabit Moonvale and its neighboring realms.',
       search:'Search creatures...',categories:'CATEGORIES',all:'All Creatures',allHeading:'All Creatures',
       cats:{dragons:'Dragons',wolves:'Beasts',griffins:'Aerial',serpents:'Aquatic',spirits:'Spiritual Beings',phoenix:'Mythic Beings',fae:'Fae Creatures'},
       habitat:'Habitat',temperament:'Temperament',origin:'Origin',empty:'More creatures are still awakening in this category…',
       countOne:'creature',countMany:'creatures'},
-    pt:{heroBadge:'✦ PREMIUM DESBLOQUEADO',heroTitle:'O BESTIÁRIO',heroTagline:'Criaturas • Feras • Espíritos • Lendas',heroSub:'Um compêndio dos seres extraordinários que habitam Moonvale e seus reinos vizinhos.',sidebarKicker:'EXPLORAR',sidebarTitle:'O BESTIÁRIO',
+    pt:{heroBadge:'✦ PREMIUM DESBLOQUEADO',heroTitle:'O BESTIÁRIO',heroTagline:'Criaturas • Feras • Espíritos • Lendas',heroSub:'Um compêndio dos seres extraordinários que habitam Moonvale e seus reinos vizinhos.',
       search:'Buscar criaturas...',categories:'CATEGORIAS',all:'Todas as Criaturas',allHeading:'Todas as Criaturas',
       cats:{dragons:'Dragões',wolves:'Feras',griffins:'Aéreas',serpents:'Aquáticas',spirits:'Seres Espirituais',phoenix:'Seres Míticos',fae:'Criaturas Féericas'},
       habitat:'Habitat',temperament:'Temperamento',origin:'Origem',empty:'Mais criaturas ainda estão despertando nessa categoria…',
       countOne:'criatura',countMany:'criaturas'},
-    es:{heroBadge:'✦ PREMIUM DESBLOQUEADO',heroTitle:'EL BESTIARIO',heroTagline:'Criaturas • Bestias • Espíritus • Leyendas',heroSub:'Un compendio de los seres extraordinarios que habitan Moonvale y sus reinos vecinos.',sidebarKicker:'EXPLORAR',sidebarTitle:'EL BESTIARIO',
+    es:{heroBadge:'✦ PREMIUM DESBLOQUEADO',heroTitle:'EL BESTIARIO',heroTagline:'Criaturas • Bestias • Espíritus • Leyendas',heroSub:'Un compendio de los seres extraordinarios que habitan Moonvale y sus reinos vecinos.',
       search:'Buscar criaturas...',categories:'CATEGORÍAS',all:'Todas las Criaturas',allHeading:'Todas las Criaturas',
       cats:{dragons:'Dragones',wolves:'Bestias',griffins:'Aéreas',serpents:'Acuáticas',spirits:'Seres Espirituales',phoenix:'Seres Míticos',fae:'Criaturas Féericas'},
       habitat:'Hábitat',temperament:'Temperamento',origin:'Origen',empty:'Más criaturas siguen despertando en esta categoría…',
@@ -682,10 +673,6 @@ function closeMenu(){document.getElementById('mobileMenu').classList.remove('ope
     document.getElementById('bupHeroTagline').textContent=u.heroTagline;
     document.getElementById('bupHeroSub').textContent=u.heroSub;
     document.getElementById('bupSearch').placeholder=u.search;
-    document.getElementById('bupSidebarKicker').textContent=u.sidebarKicker;
-    document.getElementById('bupSidebarTitle').textContent=u.sidebarTitle;
-    document.getElementById('bupSidebarKickerMobile').textContent=u.sidebarKicker;
-    document.getElementById('bupSidebarTitleMobile').textContent=u.sidebarTitle;
   }
 
   function render(){renderHero();renderFilters();renderGrid();renderDetail();}
