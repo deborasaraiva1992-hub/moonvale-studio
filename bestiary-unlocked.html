@@ -204,6 +204,8 @@ footer::before{content:'';position:absolute;inset:0;pointer-events:none;backgrou
 .bup-sidebar{display:flex;flex-direction:column;gap:14px;position:relative;z-index:1;min-width:0;}
 .bup-search{position:relative;}
 .bup-search input{width:100%;background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:30px;padding:10px 16px 10px 36px;color:var(--text);font-family:'Cormorant Garamond',serif;font-size:.92rem;}
+.bup-grid-heading .bup-search input{padding:13px 16px 13px 40px;font-size:1rem;}
+.bup-grid-heading .bup-search svg{width:16px;height:16px;}
 .bup-search input::placeholder{color:var(--dim);}
 .bup-search input:focus{outline:none;border-color:var(--gold);}
 .bup-search svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);width:14px;height:14px;color:var(--dim);pointer-events:none;}
@@ -219,13 +221,13 @@ footer::before{content:'';position:absolute;inset:0;pointer-events:none;backgrou
 /* GRID */
 .bup-grid-wrap{min-width:0;height:100%;display:flex;flex-direction:column;}
 .bup-grid{flex:1;align-content:center;}
-.bup-grid-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:8px;}
+.bup-grid-heading{display:flex;flex-direction:column;gap:10px;margin-bottom:14px;}
 .bup-grid-heading-text{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;}
-.bup-grid-heading .bup-search{width:200px;max-width:100%;}
-.bup-search-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+.bup-grid-heading .bup-search{flex:1;width:auto;max-width:100%;}
+.bup-search-row{display:flex;align-items:stretch;gap:12px;flex-wrap:wrap;width:100%;}
 .bup-filterbox{position:relative;}
-.bup-filterbox-btn{display:flex;align-items:center;gap:7px;background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:30px;padding:10px 16px;color:var(--text);font-family:'Cormorant Garamond',serif;font-size:.92rem;cursor:pointer;white-space:nowrap;}
-.bup-filterbox-btn svg{width:14px;height:14px;color:var(--dim);flex-shrink:0;}
+.bup-filterbox-btn{display:flex;align-items:center;gap:9px;height:100%;background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:30px;padding:13px 22px;color:var(--text);font-family:'Cormorant Garamond',serif;font-size:1rem;cursor:pointer;white-space:nowrap;}
+.bup-filterbox-btn svg{width:16px;height:16px;color:var(--dim);flex-shrink:0;}
 .bup-filterbox-caret{transition:transform .2s;}
 .bup-filterbox.open .bup-filterbox-caret{transform:rotate(180deg);}
 .bup-filterbox-menu{display:none;position:absolute;right:0;top:calc(100% + 8px);width:200px;background:#1a0a0a;border:1px solid var(--border);border-radius:10px;padding:14px;box-shadow:0 10px 30px rgba(0,0,0,.5);z-index:20;}
@@ -520,14 +522,14 @@ function closeMenu(){document.getElementById('mobileMenu').classList.remove('ope
       habitat:'Habitat',temperament:'Temperamento',origin:'Origem',empty:'Mais criaturas ainda estão despertando nessa categoria…',
       countOne:'criatura',countMany:'criaturas',
       filters:'Filtros',world:'Mundo',allWorlds:'Todos os Mundos',sortAZ:'Ordenar A–Z',
-      worlds:{ethernia:'Ethernia',fantasy:'Fantasy',astral:'Mar Astral'}},
+      worlds:{ethernia:'Ethernia',fantasy:'Fantasy',astral:'Astral Sea'}},
     es:{heroBadge:'✦ PREMIUM DESBLOQUEADO',heroTitle:'EL BESTIARIO',heroTagline:'Criaturas • Bestias • Espíritus • Leyendas',heroSub:'Un compendio de los seres extraordinarios que habitan Moonvale y sus reinos vecinos.',
       search:'Buscar criaturas...',categories:'CATEGORÍAS',all:'Todas las Criaturas',allHeading:'Todas las Criaturas',
       cats:{dragons:'Dragones',wolves:'Bestias',griffins:'Aéreas',serpents:'Acuáticas',spirits:'Seres Espirituales',phoenix:'Seres Míticos',fae:'Criaturas Féericas'},
       habitat:'Hábitat',temperament:'Temperamento',origin:'Origen',empty:'Más criaturas siguen despertando en esta categoría…',
       countOne:'criatura',countMany:'criaturas',
       filters:'Filtros',world:'Mundo',allWorlds:'Todos los Mundos',sortAZ:'Ordenar A–Z',
-      worlds:{ethernia:'Ethernia',fantasy:'Fantasy',astral:'Mar Astral'}}
+      worlds:{ethernia:'Ethernia',fantasy:'Fantasy',astral:'Astral Sea'}}
   };
 
   const CREATURES=[
