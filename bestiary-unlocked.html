@@ -262,15 +262,17 @@ footer::before{content:'';position:absolute;inset:0;pointer-events:none;backgrou
 /* DETAIL "BOOK PAGE" — the cream window of the frame artwork */
 .bup-detail{position:absolute;left:67%;top:11.72%;width:30%;height:71.44%;overflow:auto;color:#2a1d10;padding:0 1.5%;}
 .bup-detail-corner-tr{display:none;pointer-events:none;}
-.bup-detail-img{width:100%;aspect-ratio:4/3;border-radius:8px;overflow:hidden;margin-bottom:10px;box-shadow:0 8px 20px rgba(0,0,0,.25);}
-.bup-detail-img img{width:100%;height:100%;object-fit:cover;display:block;}
-.bup-detail-kicker{font-family:'Cinzel',serif;font-size:.58rem;letter-spacing:2.5px;color:#9a6a2e;opacity:.85;margin-bottom:3px;}
-.bup-detail-name{font-family:'Cinzel',serif;font-size:1.15rem;color:#2a1d10;margin-bottom:8px;}
+.bup-detail-img{width:68%;margin:0 auto 12px;aspect-ratio:1/1;border-radius:8px;overflow:hidden;box-shadow:0 8px 20px rgba(0,0,0,.25);background:rgba(0,0,0,.08);}
+.bup-detail-img img{width:100%;height:100%;object-fit:contain;display:block;}
+.bup-detail-kicker{font-family:'Cinzel',serif;font-size:.58rem;letter-spacing:2.5px;color:#9a6a2e;opacity:.85;margin-bottom:3px;text-align:center;}
+.bup-detail-name{font-family:'Cinzel',serif;font-size:1.15rem;color:#2a1d10;margin-bottom:10px;text-align:center;}
 .bup-detail-divider{width:100%;height:1px;background:linear-gradient(90deg,transparent,rgba(42,29,16,.3),transparent);margin-bottom:10px;}
 .bup-detail-stat{display:flex;align-items:center;gap:8px;margin-bottom:7px;font-size:.78rem;}
 .bup-detail-stat img{width:16px;height:16px;flex-shrink:0;opacity:.85;}
 .bup-detail-stat b{font-family:'Cinzel',serif;font-weight:500;font-size:.68rem;letter-spacing:.5px;color:#6b4a22;margin-right:4px;}
 .bup-detail-desc{font-size:.84rem;line-height:1.45;color:#3a2a16;font-style:italic;margin-top:8px;}
+.bup-detail-cta{display:inline-block;margin-top:14px;padding:9px 20px;border-radius:30px;border:1px solid #8a5a1e;background:rgba(138,90,30,.08);color:#5c3b12;font-family:'Cinzel',serif;font-size:.68rem;letter-spacing:1.5px;text-decoration:none;transition:background .2s,color .2s;}
+.bup-detail-cta:hover{background:#8a5a1e;color:#fcf1d6;}
 
 @media(max-width:900px){
   .bup-app{position:static;display:block;}
@@ -519,21 +521,21 @@ function closeMenu(){document.getElementById('mobileMenu').classList.remove('ope
       cats:{dragons:'Dragons',wolves:'Beasts',griffins:'Aerial',serpents:'Aquatic',spirits:'Spiritual Beings',phoenix:'Mythic Beings',fae:'Fae Creatures'},
       habitat:'Habitat',temperament:'Temperament',origin:'Origin',empty:'More creatures are still awakening in this category…',
       countOne:'creature',countMany:'creatures',
-      filters:'Filters',world:'World',allWorlds:'All Worlds',sortAZ:'Sort A–Z',
+      filters:'Filters',world:'World',allWorlds:'All Worlds',sortAZ:'Sort A–Z',viewPage:'View Full Page',
       worlds:{ethernia:'Ethernia',fantasy:'Fantasy',astral:'Astral Sea'}},
     pt:{heroBadge:'✦ PREMIUM DESBLOQUEADO',heroTitle:'O BESTIÁRIO',heroTagline:'Criaturas • Feras • Espíritos • Lendas',heroSub:'Um compêndio dos seres extraordinários que habitam Moonvale e seus reinos vizinhos.',
       search:'Buscar criaturas...',categories:'CATEGORIAS',all:'Todas as Criaturas',allHeading:'Todas as Criaturas',
       cats:{dragons:'Dragões',wolves:'Feras',griffins:'Aéreas',serpents:'Aquáticas',spirits:'Seres Espirituais',phoenix:'Seres Míticos',fae:'Criaturas Féericas'},
       habitat:'Habitat',temperament:'Temperamento',origin:'Origem',empty:'Mais criaturas ainda estão despertando nessa categoria…',
       countOne:'criatura',countMany:'criaturas',
-      filters:'Filtros',world:'Mundo',allWorlds:'Todos os Mundos',sortAZ:'Ordenar A–Z',
+      filters:'Filtros',world:'Mundo',allWorlds:'Todos os Mundos',sortAZ:'Ordenar A–Z',viewPage:'Ver Página Completa',
       worlds:{ethernia:'Ethernia',fantasy:'Fantasy',astral:'Astral Sea'}},
     es:{heroBadge:'✦ PREMIUM DESBLOQUEADO',heroTitle:'EL BESTIARIO',heroTagline:'Criaturas • Bestias • Espíritus • Leyendas',heroSub:'Un compendio de los seres extraordinarios que habitan Moonvale y sus reinos vecinos.',
       search:'Buscar criaturas...',categories:'CATEGORÍAS',all:'Todas las Criaturas',allHeading:'Todas las Criaturas',
       cats:{dragons:'Dragones',wolves:'Bestias',griffins:'Aéreas',serpents:'Acuáticas',spirits:'Seres Espirituales',phoenix:'Seres Míticos',fae:'Criaturas Féericas'},
       habitat:'Hábitat',temperament:'Temperamento',origin:'Origen',empty:'Más criaturas siguen despertando en esta categoría…',
       countOne:'criatura',countMany:'criaturas',
-      filters:'Filtros',world:'Mundo',allWorlds:'Todos los Mundos',sortAZ:'Ordenar A–Z',
+      filters:'Filtros',world:'Mundo',allWorlds:'Todos los Mundos',sortAZ:'Ordenar A–Z',viewPage:'Ver Página Completa',
       worlds:{ethernia:'Ethernia',fantasy:'Fantasy',astral:'Astral Sea'}}
   };
 
@@ -769,14 +771,15 @@ function closeMenu(){document.getElementById('mobileMenu').classList.remove('ope
     const l=lang();
     document.getElementById('bupDetail').innerHTML=`
       <img class="bup-detail-corner-tr" src="bestiary-unlocked-corner-tr.webp" alt="" aria-hidden="true">
-      <div class="bup-detail-img"><img src="${c.img}" alt="${c.name[l]}"></div>
       <p class="bup-detail-kicker">${c.type[l]}</p>
       <h3 class="bup-detail-name">${c.name[l]}</h3>
+      <div class="bup-detail-img"><img src="${c.img}" alt="${c.name[l]}"></div>
       <div class="bup-detail-divider"></div>
       <div class="bup-detail-stat"><img src="bestiary-icon-habitat.webp?v=2" alt=""><b>${u.habitat}:</b> ${c.habitat[l]}</div>
       <div class="bup-detail-stat"><img src="bestiary-icon-temperament.webp" alt=""><b>${u.temperament}:</b> ${c.temperament[l]}</div>
       <div class="bup-detail-stat"><img src="bestiary-icon-origin.webp" alt=""><b>${u.origin}:</b> ${c.origin[l]}</div>
       <p class="bup-detail-desc">${c.desc[l]}</p>
+      <a class="bup-detail-cta" href="${c.id}.html">${u.viewPage}</a>
     `;
   }
 
