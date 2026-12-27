@@ -271,7 +271,7 @@ footer::before{content:'';position:absolute;inset:0;pointer-events:none;backgrou
 .bup-detail-stat img{width:24px;height:24px;flex-shrink:0;opacity:.85;margin-top:2px;}
 .bup-detail-stat span{flex:1;min-width:0;overflow-wrap:break-word;}
 .bup-detail-stat b{font-family:'Cinzel',serif;font-weight:500;font-size:.98rem;letter-spacing:.5px;color:#6b4a22;margin-right:4px;}
-.bup-detail-desc{font-size:1.1rem;line-height:1.65;color:#3a2a16;font-style:italic;margin-top:18px;text-align:center;}
+.bup-detail-desc{font-size:1.1rem;line-height:1.65;color:#3a2a16;font-style:italic;margin-bottom:20px;text-align:justify;}
 .bup-detail-cta{display:block;width:max-content;margin:24px auto 0;padding:12px 28px;border-radius:30px;border:1px solid #8a5a1e;background:rgba(138,90,30,.08);color:#5c3b12;font-family:'Cinzel',serif;font-size:.98rem;letter-spacing:1.5px;text-decoration:none;transition:background .2s,color .2s;}
 .bup-detail-cta:hover{background:#8a5a1e;color:#fcf1d6;}
 
@@ -777,10 +777,10 @@ function closeMenu(){document.getElementById('mobileMenu').classList.remove('ope
       <h3 class="bup-detail-name">${c.name[l]}</h3>
       <div class="bup-detail-img"><img src="${c.img}" alt="${c.name[l]}"></div>
       <div class="bup-detail-divider"></div>
+      <p class="bup-detail-desc">${c.desc[l]}</p>
       <div class="bup-detail-stat"><img src="bestiary-icon-habitat.webp?v=2" alt=""><span><b>${u.habitat}:</b> ${c.habitat[l]}</span></div>
       <div class="bup-detail-stat"><img src="bestiary-icon-temperament.webp" alt=""><span><b>${u.temperament}:</b> ${c.temperament[l]}</span></div>
       <div class="bup-detail-stat"><img src="bestiary-icon-origin.webp" alt=""><span><b>${u.origin}:</b> ${c.origin[l]}</span></div>
-      <p class="bup-detail-desc">${c.desc[l]}</p>
       <a class="bup-detail-cta" href="${c.id}.html">${u.viewPage}</a>
     `;
   }
