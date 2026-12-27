@@ -245,9 +245,10 @@ footer::before{content:'';position:absolute;inset:0;pointer-events:none;backgrou
 .bup-card:hover{transform:translateY(-4px);border-color:rgba(216,192,138,.5);box-shadow:0 14px 30px rgba(0,0,0,.4);}
 .bup-card.selected{border-color:var(--gold-hi);box-shadow:0 0 0 2px rgba(245,217,127,.3),0 14px 30px rgba(0,0,0,.5);}
 .bup-card img{width:100%;height:100%;object-fit:cover;display:block;}
-.bup-card-label{position:absolute;left:0;right:0;bottom:0;padding:10px 10px 9px;background:linear-gradient(180deg,transparent,rgba(5,8,22,.92));}
-.bup-card-name{font-family:'Cinzel',serif;font-size:.74rem;letter-spacing:1px;color:var(--gold-hi);display:block;}
-.bup-card-type{font-size:.68rem;color:var(--dim);opacity:.8;}
+.bup-card-label{position:absolute;left:6px;right:6px;bottom:6px;padding:6px 8px;border-radius:6px;background:rgba(5,8,22,.78);opacity:0;transition:opacity .2s;}
+.bup-card:hover .bup-card-label,.bup-card.selected .bup-card-label{opacity:1;}
+.bup-card-name{font-family:'Cinzel',serif;font-size:.74rem;letter-spacing:1px;color:var(--gold-hi);display:block;line-height:1.3;}
+.bup-card-type{font-size:.68rem;color:var(--dim);opacity:.8;display:block;line-height:1.3;}
 .bup-empty{grid-column:1/-1;text-align:center;padding:60px 20px;color:var(--dim);font-style:italic;border:1px dashed var(--border);border-radius:14px;}
 .bup-pagination{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:auto;padding-top:10px;}
 .bup-page-btn{width:34px;height:34px;border-radius:50%;border:1px solid var(--border);background:none;color:var(--dim);font-family:'Cinzel',serif;font-size:.92rem;cursor:pointer;transition:border-color .2s,color .2s,background .2s;}
@@ -716,7 +717,7 @@ function closeMenu(){document.getElementById('mobileMenu').classList.remove('ope
       pageItems.forEach(c=>{
         const card=document.createElement('div');
         card.className='bup-card'+(c.id===selectedId?' selected':'');
-        card.innerHTML=`<img src="${c.img}" alt="${c.name[lang()]}" loading="lazy"><div class="bup-card-label"><span class="bup-card-name">${c.name[lang()]}</span><br><span class="bup-card-type">${c.type[lang()]}</span></div>`;
+        card.innerHTML=`<img src="${c.img}" alt="${c.name[lang()]}" loading="lazy"><div class="bup-card-label"><span class="bup-card-name">${c.name[lang()]}</span><span class="bup-card-type">${c.type[lang()]}</span></div>`;
         card.onclick=()=>{selectedId=c.id;render();};
         grid.appendChild(card);
       });
