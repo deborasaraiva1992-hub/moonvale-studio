@@ -188,7 +188,9 @@ footer::before{content:'';position:absolute;inset:0;pointer-events:none;backgrou
   .bup-top-text{padding:18px 14px 2px;align-items:flex-end;}
   .bup-top-img{aspect-ratio:1199/1312;}
   .bup-top-img img{height:100%;object-fit:cover;}
-  .bup-top-img::after{content:'';position:absolute;inset:0;background:linear-gradient(transparent 40%,rgba(5,8,22,.75));}
+  .bup-top-img::after{content:'';position:absolute;inset:0;background:
+    radial-gradient(ellipse 100% 55% at 50% 72%,rgba(5,8,22,.6),transparent 70%),
+    linear-gradient(transparent 25%,rgba(5,8,22,.55) 55%,rgba(5,8,22,.96) 100%);}
 }
 
 /* CATALOGUE — the user's full frame artwork, shown complete; content sits
@@ -266,8 +268,11 @@ footer::before{content:'';position:absolute;inset:0;pointer-events:none;backgrou
 /* DETAIL "BOOK PAGE" — the cream window of the frame artwork */
 .bup-detail{position:absolute;left:67%;top:11.72%;width:30%;height:71.44%;overflow:auto;color:#2a1d10;padding:0 1.5%;}
 .bup-detail-corner-tr{display:none;pointer-events:none;}
-.bup-detail-img{width:54%;margin:0 auto 20px;aspect-ratio:1/1;border-radius:8px;overflow:hidden;box-shadow:0 8px 20px rgba(0,0,0,.25);background:rgba(0,0,0,.08);}
-.bup-detail-img img{width:100%;height:100%;object-fit:contain;display:block;}
+.bup-detail-img{width:54%;margin:0 auto 20px;aspect-ratio:1/1;border-radius:6px;overflow:hidden;background:rgba(0,0,0,.08);position:relative;padding:5px;border:1px solid #c99a4a;box-shadow:0 0 0 1px #5c3b12,0 0 0 6px #fcf1d6,0 0 0 7px #8a5a1e,0 10px 28px rgba(0,0,0,.35);}
+.bup-detail-img::before,.bup-detail-img::after{content:'';position:absolute;width:13px;height:13px;border:2px solid #f5d97f;z-index:2;}
+.bup-detail-img::before{top:2px;left:2px;border-right:none;border-bottom:none;}
+.bup-detail-img::after{top:2px;right:2px;border-left:none;border-bottom:none;}
+.bup-detail-img img{width:100%;height:100%;object-fit:contain;display:block;border-radius:3px;}
 .bup-detail-kicker{font-family:'Cinzel',serif;font-size:.68rem;letter-spacing:2.5px;color:#9a6a2e;opacity:.85;margin-bottom:4px;text-align:center;}
 .bup-detail-name{font-family:'Cinzel',serif;font-size:1.25rem;color:#2a1d10;margin-bottom:10px;text-align:center;}
 .bup-detail-divider{width:100%;height:1px;background:linear-gradient(90deg,transparent,rgba(42,29,16,.3),transparent);margin-bottom:16px;}
