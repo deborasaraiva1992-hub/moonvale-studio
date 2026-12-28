@@ -18,7 +18,7 @@ html{scroll-behavior:smooth;}
 --home-gutter:clamp(16px,4vw,76px);
 --bg:#050816;--gold:#d8c08a;--gold-hi:#f5d97f;--text:#f5f1e8;
   --dim:rgba(245,241,232,0.65);--border:rgba(216,192,138,0.22);
-  --fan:#9b8ec4;
+  --fan:#9b8ec4;--ast:#5fb3d9;
 }
 @media(max-width:1024px){:root{--home-gutter:clamp(16px,3.2vw,34px);}}
 @media(max-width:700px){:root{--home-gutter:14px;}}
@@ -196,6 +196,48 @@ footer::before{opacity:.08;animation-duration:24s;}
 @keyframes titleShimmer{0%{background-position:0% center;}100%{background-position:160% center;}}
 .cat-hero-sub{font-size:clamp(1rem,2vw,1.25rem);color:var(--dim);font-style:italic;font-weight:300;max-width:600px;margin:0 auto;}
 
+/* ARCHES HERO — "ALL DOMAINS" cover with the three clickable realm portals */
+.arches-hero{
+  max-width:1400px;margin:0 auto 10px;padding:0 48px;
+}
+.arches-frame{
+  position:relative;width:100%;aspect-ratio:1486/1059;border-radius:14px;overflow:hidden;
+  background:#050816;
+}
+.arches-frame>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
+.arch-portal{
+  position:absolute;top:32%;bottom:15%;width:21.8%;
+  border-radius:0 0 46% 46%/0 0 22% 22%;overflow:hidden;
+  text-decoration:none;display:block;cursor:pointer;
+}
+.arch-portal:nth-child(2){left:9.6%;}
+.arch-portal:nth-child(3){left:39.1%;}
+.arch-portal:nth-child(4){left:68.7%;}
+.arch-portal img{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  filter:saturate(.85) brightness(.78);transition:transform .6s ease,filter .4s ease;
+}
+.arch-portal:hover img{transform:scale(1.07);filter:saturate(1) brightness(.92);}
+.arch-portal-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(5,8,22,.92) 0%,rgba(5,8,22,.15) 55%,transparent 75%);}
+.arch-portal-label{
+  position:absolute;left:50%;bottom:7%;transform:translateX(-50%);width:84%;
+  text-align:center;padding:10px 6px 12px;border-radius:6px;
+  background:linear-gradient(180deg,rgba(20,14,4,.55),rgba(20,14,4,.85));
+  border:1px solid rgba(216,192,138,.45);
+}
+.arch-portal-name{font-family:'Cinzel',serif;font-size:clamp(.78rem,1.6vw,1.05rem);letter-spacing:2px;color:var(--gold-hi);}
+.arch-portal-sub{font-size:clamp(.56rem,1vw,.68rem);font-style:italic;color:var(--dim);margin-top:2px;}
+.arch-portal[data-realm="fantasy"] .arch-portal-label{border-color:rgba(155,142,196,.5);}
+.arch-portal[data-realm="fantasy"] .arch-portal-name{color:var(--fan);}
+.arch-portal[data-realm="astral"] .arch-portal-label{border-color:rgba(95,179,217,.5);}
+.arch-portal[data-realm="astral"] .arch-portal-name{color:var(--ast);}
+@media(max-width:900px){
+  .arches-hero{padding:0 16px;}
+  .arches-frame{aspect-ratio:auto;height:auto;display:flex;flex-direction:column;gap:12px;background:none;border-radius:0;}
+  .arches-frame>img{display:none;}
+  .arch-portal{position:relative;top:auto;bottom:auto;left:auto!important;right:auto!important;width:100%;aspect-ratio:3/2;border-radius:10px;}
+}
+
 /* FILTER */
 .filter-row{
   display:flex;justify-content:center;gap:14px;
@@ -216,6 +258,10 @@ footer::before{opacity:.08;animation-duration:24s;}
   background:rgba(155,142,196,.12);border-color:var(--fan);
   color:var(--fan);box-shadow:0 0 16px rgba(155,142,196,.15);
 }
+.filter-btn[data-filter="astral"].active{
+  background:rgba(95,179,217,.12);border-color:var(--ast);
+  color:var(--ast);box-shadow:0 0 16px rgba(95,179,217,.15);
+}
 
 /* GRID */
 .items-section{max-width:1400px;margin:0 auto;padding:0 48px 100px;}
@@ -231,6 +277,8 @@ footer::before{opacity:.08;animation-duration:24s;}
 }
 .realm-group.fantasy .realm-group-title{color:var(--fan);}
 .realm-group.fantasy .realm-group-line{background:rgba(155,142,196,.15);}
+.realm-group.astral .realm-group-title{color:var(--ast);}
+.realm-group.astral .realm-group-line{background:rgba(95,179,217,.15);}
 
 .items-grid{
   display:grid;grid-template-columns:repeat(5,1fr);gap:20px;
@@ -241,9 +289,11 @@ footer::before{opacity:.08;animation-duration:24s;}
   transition:transform .35s,box-shadow .35s,border-color .35s;
 }
 .realm-group.fantasy .item-card{border-color:rgba(155,142,196,.2);}
+.realm-group.astral .item-card{border-color:rgba(95,179,217,.2);}
 .item-card:hover{transform:translateY(-8px) scale(1.02);}
 .realm-group.ethernia .item-card:hover{border-color:var(--gold);box-shadow:0 12px 36px rgba(0,0,0,.5),0 0 22px rgba(216,192,138,.15);}
 .realm-group.fantasy .item-card:hover{border-color:var(--fan);box-shadow:0 12px 36px rgba(0,0,0,.5),0 0 22px rgba(155,142,196,.15);}
+.realm-group.astral .item-card:hover{border-color:var(--ast);box-shadow:0 12px 36px rgba(0,0,0,.5),0 0 22px rgba(95,179,217,.15);}
 .item-card img{
   position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
   filter:saturate(.8) brightness(.82);
@@ -440,11 +490,43 @@ footer::before{opacity:.08;animation-duration:24s;}
   <p class="cat-hero-sub" data-i18n="page.sub">Kingdoms of light and shadow, each with a history written in stone, water and starlight.</p>
 </div>
 
+<!-- ARCHES HERO -->
+<div class="arches-hero fade-in">
+  <div class="arches-frame">
+    <img src="regions-hero-arches.webp" alt="" aria-hidden="true">
+    <a class="arch-portal" data-realm="ethernia" data-filter-target="ethernia">
+      <img src="regions-hero-ethernia.webp" alt="Ethernia">
+      <div class="arch-portal-overlay"></div>
+      <div class="arch-portal-label">
+        <p class="arch-portal-name" data-i18n="arch.ethernia.name">ETHERNIA</p>
+        <p class="arch-portal-sub" data-i18n="arch.ethernia.sub">The Realm of Light</p>
+      </div>
+    </a>
+    <a class="arch-portal" data-realm="fantasy" data-filter-target="fantasy">
+      <img src="regions-hero-fantasy.webp" alt="Fantasy">
+      <div class="arch-portal-overlay"></div>
+      <div class="arch-portal-label">
+        <p class="arch-portal-name" data-i18n="arch.fantasy.name">FANTASY</p>
+        <p class="arch-portal-sub" data-i18n="arch.fantasy.sub">The Realm of Shadows</p>
+      </div>
+    </a>
+    <a class="arch-portal" data-realm="astral" data-filter-target="astral">
+      <img src="regions-hero-astral.webp" alt="Astral Sea">
+      <div class="arch-portal-overlay"></div>
+      <div class="arch-portal-label">
+        <p class="arch-portal-name" data-i18n="arch.astral.name">ASTRAL SEA</p>
+        <p class="arch-portal-sub" data-i18n="arch.astral.sub">The Unclaimed Waters</p>
+      </div>
+    </a>
+  </div>
+</div>
+
 <!-- FILTER -->
 <div class="filter-row fade-in">
   <button class="filter-btn active" data-filter="all" data-i18n="filter.all">ALL REALMS</button>
   <button class="filter-btn" data-filter="ethernia" data-i18n="nav.ethernia">ETHERNIA</button>
   <button class="filter-btn" data-filter="fantasy" data-i18n="nav.fantasy">FANTASY</button>
+  <button class="filter-btn" data-filter="astral" data-i18n="filter.astral">ASTRAL SEA</button>
 </div>
 
 <!-- ITEMS -->
@@ -458,27 +540,27 @@ footer::before{opacity:.08;animation-duration:24s;}
     </div>
     <div class="items-grid">
       <a href="lumindor.html" class="item-card">
-        <img src="ethernia-regions.webp" alt="Lumindor" loading="lazy" onerror="this.style.opacity=0">
+        <img src="region-lumindor.webp" alt="Lumindor" loading="lazy" onerror="this.style.opacity=0">
         <div class="item-overlay"></div>
         <div class="item-content"><p class="item-name">Lumindor</p><p class="item-tag">The Golden Capital</p></div>
       </a>
       <a href="sylvarith.html" class="item-card">
-        <img src="ethernia-regions.webp" alt="Sylvarith" loading="lazy" onerror="this.style.opacity=0">
+        <img src="region-sylvarith.webp" alt="Sylvarith" loading="lazy" onerror="this.style.opacity=0">
         <div class="item-overlay"></div>
         <div class="item-content"><p class="item-name">Sylvarith</p><p class="item-tag">Forest of Eternal Bloom</p></div>
       </a>
       <a href="elarion-vale.html" class="item-card">
-        <img src="ethernia-regions.webp" alt="Elarion Vale" loading="lazy" onerror="this.style.opacity=0">
+        <img src="region-elarion-vale.webp" alt="Elarion Vale" loading="lazy" onerror="this.style.opacity=0">
         <div class="item-overlay"></div>
         <div class="item-content"><p class="item-name">Elarion Vale</p><p class="item-tag">Eternal Gardens</p></div>
       </a>
       <a href="aurelith-veil.html" class="item-card">
-        <img src="ethernia-regions.webp" alt="Aurelith Veil" loading="lazy" onerror="this.style.opacity=0">
+        <img src="region-aurelith-veil.webp" alt="Aurelith Veil" loading="lazy" onerror="this.style.opacity=0">
         <div class="item-overlay"></div>
         <div class="item-content"><p class="item-name">Aurelith Veil</p><p class="item-tag">The Sworn Light</p></div>
       </a>
       <a href="elynthara.html" class="item-card">
-        <img src="ethernia-regions.webp" alt="Elynthara" loading="lazy" onerror="this.style.opacity=0">
+        <img src="region-elynthara.webp" alt="Elynthara" loading="lazy" onerror="this.style.opacity=0">
         <div class="item-overlay"></div>
         <div class="item-content"><p class="item-name">Elynthara</p><p class="item-tag">Lighthouse Realm</p></div>
       </a>
@@ -493,29 +575,59 @@ footer::before{opacity:.08;animation-duration:24s;}
     </div>
     <div class="items-grid">
       <a href="nocthaven.html" class="item-card">
-        <img src="five-kingdoms.webp" alt="Nocthaven" loading="lazy" onerror="this.style.opacity=0">
+        <img src="region-nocthaven.webp" alt="Nocthaven" loading="lazy" onerror="this.style.opacity=0">
         <div class="item-overlay"></div>
         <div class="item-content"><p class="item-name">Nocthaven</p><p class="item-tag">The Shadow Capital</p></div>
       </a>
       <a href="eldermere.html" class="item-card">
-        <img src="five-kingdoms.webp" alt="Eldermere" loading="lazy" onerror="this.style.opacity=0">
+        <img src="region-eldermere.webp" alt="Eldermere" loading="lazy" onerror="this.style.opacity=0">
         <div class="item-overlay"></div>
         <div class="item-content"><p class="item-name">Eldermere</p><p class="item-tag">The Forgotten Marsh</p></div>
       </a>
       <a href="velmorra.html" class="item-card">
-        <img src="five-kingdoms.webp" alt="Velmorra" loading="lazy" onerror="this.style.opacity=0">
+        <img src="region-velmorra.webp" alt="Velmorra" loading="lazy" onerror="this.style.opacity=0">
         <div class="item-overlay"></div>
         <div class="item-content"><p class="item-name">Velmorra</p><p class="item-tag">City of Veiled Towers</p></div>
       </a>
       <a href="drakenfell.html" class="item-card">
-        <img src="five-kingdoms.webp" alt="Drakenfell" loading="lazy" onerror="this.style.opacity=0">
+        <img src="region-drakenfell.webp" alt="Drakenfell" loading="lazy" onerror="this.style.opacity=0">
         <div class="item-overlay"></div>
         <div class="item-content"><p class="item-name">Drakenfell</p><p class="item-tag">Ashen Mountains</p></div>
       </a>
       <a href="blacktide-harbor.html" class="item-card">
-        <img src="five-kingdoms.webp" alt="Blacktide Harbor" loading="lazy" onerror="this.style.opacity=0">
+        <img src="region-blacktide-harbor.webp" alt="Blacktide Harbor" loading="lazy" onerror="this.style.opacity=0">
         <div class="item-overlay"></div>
         <div class="item-content"><p class="item-name">Blacktide Harbor</p><p class="item-tag">Tidewatch Lighthouse</p></div>
+      </a>
+    </div>
+  </div>
+
+  <div class="realm-group astral fade-in" data-realm="astral">
+    <div class="realm-group-header">
+      <div class="realm-group-line"></div>
+      <p class="realm-group-title" data-i18n="realm.astral">≈ &nbsp; ASTRAL SEA</p>
+      <div class="realm-group-line"></div>
+    </div>
+    <div class="items-grid">
+      <a href="lore-library.html" class="item-card">
+        <img src="region-astral-crossing.webp" alt="The Astral Crossing" loading="lazy" onerror="this.style.opacity=0">
+        <div class="item-overlay"></div>
+        <div class="item-content"><p class="item-name">The Astral Crossing</p><p class="item-tag">Where Two Seas Meet</p></div>
+      </a>
+      <a href="lore-library.html" class="item-card">
+        <img src="region-isle-whispered.webp" alt="Isle of Whispered Oaths" loading="lazy" onerror="this.style.opacity=0">
+        <div class="item-overlay"></div>
+        <div class="item-content"><p class="item-name">Isle of Whispered Oaths</p><p class="item-tag">The Hidden Isle</p></div>
+      </a>
+      <a href="lore-library.html" class="item-card">
+        <img src="region-forsaken-reliquary.webp" alt="The Forsaken Reliquary" loading="lazy" onerror="this.style.opacity=0">
+        <div class="item-overlay"></div>
+        <div class="item-content"><p class="item-name">The Forsaken Reliquary</p><p class="item-tag">A Ruin Without Origin</p></div>
+      </a>
+      <a href="lore-library.html" class="item-card">
+        <img src="region-saltscar.webp" alt="Saltscar" loading="lazy" onerror="this.style.opacity=0">
+        <div class="item-overlay"></div>
+        <div class="item-content"><p class="item-name">Saltscar</p><p class="item-tag">A Lawless Port</p></div>
       </a>
     </div>
   </div>
@@ -644,25 +756,27 @@ document.addEventListener('click',e=>{
 (function(){
   const btns=document.querySelectorAll('.filter-btn');
   const groups=document.querySelectorAll('.realm-group');
+  function setFilter(f){
+    btns.forEach(b=>b.classList.toggle('active',b.dataset.filter===f));
+    groups.forEach(g=>{
+      g.style.display=(f==='all'||g.dataset.realm===f)?'':'none';
+    });
+    if(window.MoonvaleMusic)window.MoonvaleMusic.setZone(f==='all'?'lore':f);
+    document.querySelector('.items-section').scrollIntoView({behavior:'smooth',block:'start'});
+  }
   btns.forEach(btn=>{
-    btn.addEventListener('click',()=>{
-      btns.forEach(b=>b.classList.remove('active'));
-      btn.classList.add('active');
-      const f=btn.dataset.filter;
-      groups.forEach(g=>{
-        if(f==='all'||g.dataset.realm===f){
-          g.style.display='';
-        }else{
-          g.style.display='none';
-        }
-      });
-      if(window.MoonvaleMusic)window.MoonvaleMusic.setZone(f==='all'?'lore':f);
+    btn.addEventListener('click',()=>setFilter(btn.dataset.filter));
+  });
+  document.querySelectorAll('.arch-portal').forEach(a=>{
+    a.addEventListener('click',e=>{
+      e.preventDefault();
+      setFilter(a.dataset.filterTarget);
     });
   });
 
-  // Honor ?realm=ethernia|fantasy so links from Ethernia/Fantasy arrive pre-filtered
+  // Honor ?realm=ethernia|fantasy|astral so links from other pages arrive pre-filtered
   const urlRealm=new URLSearchParams(location.search).get('realm');
-  if(urlRealm==='ethernia'||urlRealm==='fantasy'){
+  if(urlRealm==='ethernia'||urlRealm==='fantasy'||urlRealm==='astral'){
     const match=document.querySelector('.filter-btn[data-filter="'+urlRealm+'"]');
     if(match)match.click();
   }
@@ -674,7 +788,10 @@ const T = {
     'nav.home':'HOME','nav.ethernia':'ETHERNIA','nav.fantasy':'FANTASY','nav.lore':'LORE LIBRARY','nav.artefacts':'ARTEFACTS','nav.about':'ABOUT',
     'page.crumb':'REGIONS','page.eyebrow':'✧   THE LIVING ARCHIVE   ✧','page.title':'REGIONS',
     'page.sub':'Kingdoms of light and shadow, each with a history written in stone, water and starlight.',
-    'filter.all':'ALL REALMS','realm.ethernia':'✦   ETHERNIA','realm.fantasy':'FANTASY   ☾',
+    'filter.all':'ALL REALMS','filter.astral':'ASTRAL SEA','realm.ethernia':'✦   ETHERNIA','realm.fantasy':'FANTASY   ☾','realm.astral':'≈   ASTRAL SEA',
+    'arch.ethernia.name':'ETHERNIA','arch.ethernia.sub':'The Realm of Light',
+    'arch.fantasy.name':'FANTASY','arch.fantasy.sub':'The Realm of Shadows',
+    'arch.astral.name':'ASTRAL SEA','arch.astral.sub':'The Unclaimed Waters',
     'footer.tagline':'Between Stars And Stories','footer.desc':'We are the bridge between worlds and imagination.',
     'footer.navigation':'NAVIGATION','footer.worlds':'WORLDS','footer.archive':'ARCHIVE','footer.connect':'CONNECT','footer.atlas':'Atlas',
     'archive.regions':'Regions','archive.characters':'Characters','archive.relics':'Relics','archive.chronicles':'Chronicles',
@@ -684,7 +801,10 @@ const T = {
     'nav.home':'INÍCIO','nav.ethernia':'ETHERNIA','nav.fantasy':'FANTASY','nav.lore':'BIBLIOTECA DE LORE','nav.artefacts':'ARTEFACTOS','nav.about':'SOBRE',
     'page.crumb':'REGIÕES','page.eyebrow':'✧   O ARQUIVO VIVO   ✧','page.title':'REGIÕES',
     'page.sub':'Reinos de luz e sombra, cada um com uma história escrita em pedra, água e luz estelar.',
-    'filter.all':'TODOS OS REINOS','realm.ethernia':'✦   ETHERNIA','realm.fantasy':'FANTASY   ☾',
+    'filter.all':'TODOS OS REINOS','filter.astral':'MAR ASTRAL','realm.ethernia':'✦   ETHERNIA','realm.fantasy':'FANTASY   ☾','realm.astral':'≈   MAR ASTRAL',
+    'arch.ethernia.name':'ETHERNIA','arch.ethernia.sub':'O Reino da Luz',
+    'arch.fantasy.name':'FANTASY','arch.fantasy.sub':'O Reino das Sombras',
+    'arch.astral.name':'MAR ASTRAL','arch.astral.sub':'As Águas Sem Dono',
     'footer.tagline':'Entre Estrelas e Histórias','footer.desc':'Somos a ponte entre mundos e imaginação.',
     'footer.navigation':'NAVEGAÇÃO','footer.worlds':'MUNDOS','footer.archive':'ARQUIVO','footer.connect':'CONTACTO','footer.atlas':'Atlas',
     'archive.regions':'Regiões','archive.characters':'Personagens','archive.relics':'Relíquias','archive.chronicles':'Crônicas',
@@ -694,7 +814,10 @@ const T = {
     'nav.home':'INICIO','nav.ethernia':'ETHERNIA','nav.fantasy':'FANTASY','nav.lore':'BIBLIOTECA DE LORE','nav.artefacts':'ARTEFACTOS','nav.about':'ACERCA',
     'page.crumb':'REGIONES','page.eyebrow':'✧   EL ARCHIVO VIVO   ✧','page.title':'REGIONES',
     'page.sub':'Reinos de luz y sombra, cada uno con una historia escrita en piedra, agua y luz estelar.',
-    'filter.all':'TODOS LOS REINOS','realm.ethernia':'✦   ETHERNIA','realm.fantasy':'FANTASY   ☾',
+    'filter.all':'TODOS LOS REINOS','filter.astral':'MAR ASTRAL','realm.ethernia':'✦   ETHERNIA','realm.fantasy':'FANTASY   ☾','realm.astral':'≈   MAR ASTRAL',
+    'arch.ethernia.name':'ETHERNIA','arch.ethernia.sub':'El Reino de la Luz',
+    'arch.fantasy.name':'FANTASY','arch.fantasy.sub':'El Reino de las Sombras',
+    'arch.astral.name':'MAR ASTRAL','arch.astral.sub':'Las Aguas Sin Dueño',
     'footer.tagline':'Entre Estrellas e Historias','footer.desc':'Somos el puente entre mundos e imaginación.',
     'footer.navigation':'NAVEGACIÓN','footer.worlds':'MUNDOS','footer.archive':'ARCHIVO','footer.connect':'CONTACTO','footer.atlas':'Atlas',
     'archive.regions':'Regiones','archive.characters':'Personajes','archive.relics':'Reliquias','archive.chronicles':'Crónicas',
