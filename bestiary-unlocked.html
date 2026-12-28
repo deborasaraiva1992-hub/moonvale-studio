@@ -185,14 +185,10 @@ footer::before{content:'';position:absolute;inset:0;pointer-events:none;backgrou
 .bup-top-tagline{font-family:'Cinzel',serif;font-size:clamp(.64rem,1.4vw,1rem);letter-spacing:clamp(1px,.3vw,3px);color:var(--gold);opacity:.9;margin-top:10px;text-transform:uppercase;text-shadow:0 2px 10px rgba(0,0,0,.85);}
 .bup-top p{font-size:clamp(.86rem,1.4vw,1.2rem);color:var(--dim);font-style:italic;margin-top:10px;text-shadow:0 2px 10px rgba(0,0,0,.85);}
 @media(max-width:700px){
-  .bup-top-text{padding:14px 14px 2px;}
-  .bup-badge{font-size:.6rem;padding:5px 14px;margin-bottom:10px;}
-  .bup-top h1{font-size:1.5rem;letter-spacing:2px;}
-  .bup-top-tagline{font-size:.56rem;margin-top:6px;}
-  .bup-top p{font-size:.74rem;margin-top:6px;}
-  .bup-top-img{aspect-ratio:2.6/1;}
-  .bup-top-img img{height:100%;object-fit:cover;object-position:center 30%;}
-  .bup-top-img::after{content:'';position:absolute;inset:0;background:linear-gradient(rgba(5,8,22,.35),rgba(5,8,22,.55));}
+  .bup-top-text{padding:18px 14px 2px;align-items:flex-end;}
+  .bup-top-img{aspect-ratio:1199/1312;}
+  .bup-top-img img{height:100%;object-fit:cover;}
+  .bup-top-img::after{content:'';position:absolute;inset:0;background:linear-gradient(transparent 40%,rgba(5,8,22,.75));}
 }
 
 /* CATALOGUE — the user's full frame artwork, shown complete; content sits
@@ -352,7 +348,10 @@ footer::before{content:'';position:absolute;inset:0;pointer-events:none;backgrou
 <section class="bup-wrap">
   <div class="bup-frame">
     <div class="bup-top">
-      <div class="bup-top-img"><img src="bestiary-unlocked-hero.webp" alt="A red dragon beneath a blood moon beside a lantern-lit castle bridge" draggable="false"></div>
+      <div class="bup-top-img"><picture>
+        <source media="(max-width:700px)" srcset="bestiary-unlocked-hero-mobile.webp">
+        <img src="bestiary-unlocked-hero.webp" alt="A red dragon beneath a blood moon beside a lantern-lit castle bridge" draggable="false">
+      </picture></div>
       <div class="bup-top-text">
         <div class="bup-top-text-inner">
           <span class="bup-badge" id="bupBadge">✦ PREMIUM UNLOCKED</span>
