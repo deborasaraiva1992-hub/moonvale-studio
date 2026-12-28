@@ -238,25 +238,26 @@ footer::before{opacity:.08;animation-duration:24s;}
 .realm-group:last-child{margin-bottom:0;}
 
 .realm-ribbon{
-  position:relative;flex:0 0 220px;color:#1c1406;
-  background:linear-gradient(160deg,#f3d99a,#c99a4a 55%,#a9792f);
-  clip-path:polygon(0 0,100% 0,100% 92%,50% 100%,0 92%);
-  padding:28px 20px 60px;display:flex;flex-direction:column;align-items:flex-start;
-  box-shadow:0 10px 30px rgba(0,0,0,.35);
+  position:relative;flex:0 0 260px;display:flex;gap:14px;align-items:stretch;
 }
-.realm-ribbon-head{display:flex;align-items:center;gap:10px;margin-bottom:4px;}
-.realm-ribbon-icon{font-size:1.1rem;}
-.realm-ribbon-name{font-family:'Cinzel',serif;font-size:1.35rem;letter-spacing:2px;line-height:1.15;}
-.realm-ribbon-sub{font-size:.72rem;font-style:italic;opacity:.85;margin-bottom:14px;}
-.realm-ribbon-desc{font-size:.72rem;line-height:1.5;opacity:.85;margin-bottom:16px;}
+.realm-ribbon-flag{flex:0 0 64px;width:64px;max-width:64px;height:100%;object-fit:contain;object-position:top center;filter:drop-shadow(0 6px 16px rgba(0,0,0,.5));}
+.realm-ribbon-text{
+  flex:1;min-width:0;color:var(--text);padding-top:4px;
+  display:flex;flex-direction:column;align-items:flex-start;
+}
+.realm-ribbon-head{display:flex;align-items:center;gap:8px;margin-bottom:2px;}
+.realm-ribbon-icon{font-size:1rem;color:var(--gold);}
+.realm-ribbon-name{font-family:'Cinzel',serif;font-size:1.2rem;letter-spacing:1.5px;line-height:1.15;color:var(--gold);}
+.realm-ribbon-sub{font-size:.68rem;font-style:italic;opacity:.75;margin-bottom:12px;}
+.realm-ribbon-desc{font-size:.7rem;line-height:1.5;opacity:.8;margin-bottom:14px;}
 .realm-ribbon-count{
-  font-family:'Cinzel',serif;font-size:.6rem;letter-spacing:1.5px;
-  border:1px solid rgba(28,20,6,.5);border-radius:20px;padding:4px 12px;
+  font-family:'Cinzel',serif;font-size:.58rem;letter-spacing:1.5px;color:var(--gold);
+  border:1px solid rgba(216,192,138,.4);border-radius:20px;padding:4px 12px;
 }
-.realm-group.fantasy .realm-ribbon{color:#f0ecfa;background:linear-gradient(160deg,#b6a7de,#6f5f9e 55%,#4a3d74);}
-.realm-group.fantasy .realm-ribbon-count{border-color:rgba(240,236,250,.4);}
-.realm-group.astral .realm-ribbon{color:#eaf6fc;background:linear-gradient(160deg,#8fd0ec,#3f8fb8 55%,#2a607f);}
-.realm-group.astral .realm-ribbon-count{border-color:rgba(234,246,252,.4);}
+.realm-group.fantasy .realm-ribbon-icon,.realm-group.fantasy .realm-ribbon-name,.realm-group.fantasy .realm-ribbon-count{color:var(--fan);}
+.realm-group.fantasy .realm-ribbon-count{border-color:rgba(155,142,196,.4);}
+.realm-group.astral .realm-ribbon-icon,.realm-group.astral .realm-ribbon-name,.realm-group.astral .realm-ribbon-count{color:var(--ast);}
+.realm-group.astral .realm-ribbon-count{border-color:rgba(95,179,217,.4);}
 
 .items-grid{
   flex:1;display:grid;grid-template-columns:repeat(5,1fr);gap:18px;
@@ -301,7 +302,8 @@ footer::before{opacity:.08;animation-duration:24s;}
 .item-tag{font-size:.66rem;color:var(--dim);font-style:italic;opacity:.8;}
 @media(max-width:1100px){
   .realm-group{flex-direction:column;}
-  .realm-ribbon{flex:none;clip-path:none;border-radius:8px;padding:18px 20px;flex-direction:row;align-items:center;gap:14px;flex-wrap:wrap;}
+  .realm-ribbon{flex:none;align-items:center;}
+  .realm-ribbon-flag{flex-basis:44px;height:auto;max-height:90px;}
   .realm-ribbon-desc{display:none;}
 }
 @media(max-width:700px){
@@ -501,10 +503,13 @@ footer::before{opacity:.08;animation-duration:24s;}
 
   <div class="realm-group ethernia fade-in" data-realm="ethernia">
     <div class="realm-ribbon">
-      <div class="realm-ribbon-head"><span class="realm-ribbon-icon">☀</span><p class="realm-ribbon-name" data-i18n="realm.ethernia">ETHERNIA</p></div>
-      <p class="realm-ribbon-sub" data-i18n="realm.ethernia.sub">The Realm of Light</p>
-      <p class="realm-ribbon-desc" data-i18n="realm.ethernia.desc">Lands of illumination, knowledge and harmony, where magic flows in balance with nature.</p>
-      <span class="realm-ribbon-count">05 REGIONS</span>
+      <img class="realm-ribbon-flag" src="regions-banner-ethernia.webp" alt="">
+      <div class="realm-ribbon-text">
+        <div class="realm-ribbon-head"><span class="realm-ribbon-icon">☀</span><p class="realm-ribbon-name" data-i18n="realm.ethernia">ETHERNIA</p></div>
+        <p class="realm-ribbon-sub" data-i18n="realm.ethernia.sub">The Realm of Light</p>
+        <p class="realm-ribbon-desc" data-i18n="realm.ethernia.desc">Lands of illumination, knowledge and harmony, where magic flows in balance with nature.</p>
+        <span class="realm-ribbon-count">05 REGIONS</span>
+      </div>
     </div>
     <div class="items-grid">
       <a href="lumindor.html" class="item-card">
@@ -542,10 +547,13 @@ footer::before{opacity:.08;animation-duration:24s;}
 
   <div class="realm-group fantasy fade-in" data-realm="fantasy">
     <div class="realm-ribbon">
-      <div class="realm-ribbon-head"><span class="realm-ribbon-icon">☾</span><p class="realm-ribbon-name" data-i18n="realm.fantasy">FANTASY</p></div>
-      <p class="realm-ribbon-sub" data-i18n="realm.fantasy.sub">The Realm of Shadows</p>
-      <p class="realm-ribbon-desc" data-i18n="realm.fantasy.desc">A world of ancient powers, forgotten legends and lands where shadow and ambition shape destiny.</p>
-      <span class="realm-ribbon-count">05 REGIONS</span>
+      <img class="realm-ribbon-flag" src="regions-banner-fantasy.webp" alt="">
+      <div class="realm-ribbon-text">
+        <div class="realm-ribbon-head"><span class="realm-ribbon-icon">☾</span><p class="realm-ribbon-name" data-i18n="realm.fantasy">FANTASY</p></div>
+        <p class="realm-ribbon-sub" data-i18n="realm.fantasy.sub">The Realm of Shadows</p>
+        <p class="realm-ribbon-desc" data-i18n="realm.fantasy.desc">A world of ancient powers, forgotten legends and lands where shadow and ambition shape destiny.</p>
+        <span class="realm-ribbon-count">05 REGIONS</span>
+      </div>
     </div>
     <div class="items-grid">
       <a href="nocthaven.html" class="item-card">
@@ -583,10 +591,13 @@ footer::before{opacity:.08;animation-duration:24s;}
 
   <div class="realm-group astral fade-in" data-realm="astral">
     <div class="realm-ribbon">
-      <div class="realm-ribbon-head"><span class="realm-ribbon-icon">≈</span><p class="realm-ribbon-name" data-i18n="realm.astral">ASTRAL SEA</p></div>
-      <p class="realm-ribbon-sub" data-i18n="realm.astral.sub">The Unclaimed Waters</p>
-      <p class="realm-ribbon-desc" data-i18n="realm.astral.desc">A realm beyond borders, where oceans, skies and lost places hold secrets older than the world.</p>
-      <span class="realm-ribbon-count">04 REGIONS</span>
+      <img class="realm-ribbon-flag" src="regions-banner-astral.webp" alt="">
+      <div class="realm-ribbon-text">
+        <div class="realm-ribbon-head"><span class="realm-ribbon-icon">≈</span><p class="realm-ribbon-name" data-i18n="realm.astral">ASTRAL SEA</p></div>
+        <p class="realm-ribbon-sub" data-i18n="realm.astral.sub">The Unclaimed Waters</p>
+        <p class="realm-ribbon-desc" data-i18n="realm.astral.desc">A realm beyond borders, where oceans, skies and lost places hold secrets older than the world.</p>
+        <span class="realm-ribbon-count">04 REGIONS</span>
+      </div>
     </div>
     <div class="items-grid">
       <a href="lore-library.html" class="item-card">
