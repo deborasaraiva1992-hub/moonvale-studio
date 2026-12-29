@@ -236,7 +236,8 @@ footer::before{opacity:.08;animation-duration:24s;}
 
 /* GRID */
 .items-section{margin:0 auto;padding:0 48px 100px;}
-.realm-group{height:420px;margin-bottom:56px;display:flex;gap:28px;align-items:stretch;}
+.realm-group{margin-bottom:56px;}
+.realm-group-row{height:420px;display:flex;gap:28px;align-items:stretch;}
 .realm-group:last-child{margin-bottom:0;}
 
 .realm-ribbon{
@@ -293,8 +294,17 @@ footer::before{opacity:.08;animation-duration:24s;}
 .item-content-inner{display:inline-block;background:rgba(5,8,22,.72);border-radius:6px;padding:6px 14px;max-width:100%;}
 .item-name{font-family:'Cinzel',serif;font-size:.74rem;letter-spacing:1.5px;color:var(--text);margin-bottom:3px;}
 .item-tag{font-size:.66rem;color:var(--dim);font-style:italic;opacity:.95;}
+.item-desc{font-size:.64rem;line-height:1.4;color:var(--dim);max-height:0;opacity:0;overflow:hidden;transition:max-height .35s ease,opacity .3s ease,margin-top .35s ease;}
+.item-card:hover .item-desc{max-height:80px;opacity:.9;margin-top:6px;}
+.realm-group-subhead{display:flex;align-items:center;gap:14px;margin:0 0 20px;}
+.realm-group-subhead-line{flex:1;height:1px;background:rgba(216,192,138,.15);}
+.realm-group-subhead-text{font-family:'Cinzel',serif;font-size:.62rem;letter-spacing:3px;color:var(--gold);white-space:nowrap;opacity:.85;}
+.realm-group.fantasy .realm-group-subhead-text{color:var(--fan);}
+.realm-group.fantasy .realm-group-subhead-line{background:rgba(155,142,196,.15);}
+.realm-group.astral .realm-group-subhead-text{color:var(--ast);}
+.realm-group.astral .realm-group-subhead-line{background:rgba(95,179,217,.15);}
 @media(max-width:1100px){
-  .realm-group{height:auto;flex-direction:column;}
+  .realm-group-row{height:auto;flex-direction:column;}
   .realm-ribbon{flex:none;align-items:center;}
   .realm-ribbon-flag{flex-basis:110px;width:110px;max-width:110px;height:auto;max-height:200px;}
   .realm-ribbon-desc{display:none;}
@@ -496,6 +506,8 @@ footer::before{opacity:.08;animation-duration:24s;}
 <div class="items-section">
 
   <div class="realm-group ethernia fade-in" data-realm="ethernia">
+    <div class="realm-group-subhead"><div class="realm-group-subhead-line"></div><p class="realm-group-subhead-text" data-i18n="subhead.ethernia">REGIONS OF ETHERNIA</p><div class="realm-group-subhead-line"></div></div>
+    <div class="realm-group-row">
     <div class="realm-ribbon">
       <img class="realm-ribbon-flag" src="regions-banner-ethernia.webp" alt="">
       <div class="realm-ribbon-text">
@@ -510,41 +522,44 @@ footer::before{opacity:.08;animation-duration:24s;}
         <div class="item-card-media">
         <img src="region-card-lumindor.webp" alt="Lumindor" loading="lazy" onerror="this.style.opacity=0">
         <div class="item-overlay"></div>
-        <div class="item-content"><div class="item-content-inner"><p class="item-name">Lumindor</p><p class="item-tag">The Golden Capital</p></div></div>
+        <div class="item-content"><div class="item-content-inner"><p class="item-name">Lumindor</p><p class="item-tag">The Golden Capital</p><p class="item-desc">The heart of Ethernia, where knowledge, art and magic illuminate the world.</p></div></div>
         </div>
       </a>
       <a href="sylvarith.html" class="item-card">
         <div class="item-card-media">
         <img src="region-card-sylvarith.webp" alt="Sylvarith" loading="lazy" onerror="this.style.opacity=0">
         <div class="item-overlay"></div>
-        <div class="item-content"><div class="item-content-inner"><p class="item-name">Sylvarith</p><p class="item-tag">The Worldtree of Sylvarith</p></div></div>
+        <div class="item-content"><div class="item-content-inner"><p class="item-name">Sylvarith</p><p class="item-tag">The Worldtree of Sylvarith</p><p class="item-desc">A vast natural sanctuary, home to ancient spirits and guardians of balance.</p></div></div>
         </div>
       </a>
       <a href="elarion-vale.html" class="item-card">
         <div class="item-card-media">
         <img src="region-card-elarion-vale.webp" alt="Elarion Vale" loading="lazy" onerror="this.style.opacity=0">
         <div class="item-overlay"></div>
-        <div class="item-content"><div class="item-content-inner"><p class="item-name">Elarion Vale</p><p class="item-tag">The Eternal Gardens</p></div></div>
+        <div class="item-content"><div class="item-content-inner"><p class="item-name">Elarion Vale</p><p class="item-tag">The Eternal Gardens</p><p class="item-desc">Expansive valleys, serene hills and towns that live in harmony with the land.</p></div></div>
         </div>
       </a>
       <a href="aurelith-veil.html" class="item-card">
         <div class="item-card-media">
         <img src="region-card-aurelith-veil.webp" alt="Aurelith Veil" loading="lazy" onerror="this.style.opacity=0">
         <div class="item-overlay"></div>
-        <div class="item-content"><div class="item-content-inner"><p class="item-name">Aurelith Veil</p><p class="item-tag">Celestial Observatory of the High Peaks</p></div></div>
+        <div class="item-content"><div class="item-content-inner"><p class="item-name">Aurelith Veil</p><p class="item-tag">Celestial Observatory of the High Peaks</p><p class="item-desc">A region of high mountains, eternal snow and an observatory that watches over the stars.</p></div></div>
         </div>
       </a>
       <a href="elynthara.html" class="item-card">
         <div class="item-card-media">
         <img src="region-card-elynthara.webp" alt="Elynthara" loading="lazy" onerror="this.style.opacity=0">
         <div class="item-overlay"></div>
-        <div class="item-content"><div class="item-content-inner"><p class="item-name">Elynthara</p><p class="item-tag">Lighthouse of Elynthara</p></div></div>
+        <div class="item-content"><div class="item-content-inner"><p class="item-name">Elynthara</p><p class="item-tag">Lighthouse of Elynthara</p><p class="item-desc">A coastal city of culture, trade and a deep connection to the mysteries of the Astral Sea.</p></div></div>
         </div>
       </a>
+    </div>
     </div>
   </div>
 
   <div class="realm-group fantasy fade-in" data-realm="fantasy">
+    <div class="realm-group-subhead"><div class="realm-group-subhead-line"></div><p class="realm-group-subhead-text" data-i18n="subhead.fantasy">REGIONS OF FANTASY</p><div class="realm-group-subhead-line"></div></div>
+    <div class="realm-group-row">
     <div class="realm-ribbon">
       <img class="realm-ribbon-flag" src="regions-banner-fantasy.webp" alt="">
       <div class="realm-ribbon-text">
@@ -559,41 +574,44 @@ footer::before{opacity:.08;animation-duration:24s;}
         <div class="item-card-media">
         <img src="region-card-nocthaven.webp" alt="Nocthaven" loading="lazy" onerror="this.style.opacity=0">
         <div class="item-overlay"></div>
-        <div class="item-content"><div class="item-content-inner"><p class="item-name">Nocthaven</p><p class="item-tag">The Shadow Capital</p></div></div>
+        <div class="item-content"><div class="item-content-inner"><p class="item-name">Nocthaven</p><p class="item-tag">The Shadow Capital</p><p class="item-desc">A shadow capital where no moon shines, and silence keeps every secret.</p></div></div>
         </div>
       </a>
       <a href="eldermere.html" class="item-card">
         <div class="item-card-media">
         <img src="region-card-eldermere.webp" alt="Eldermere" loading="lazy" onerror="this.style.opacity=0">
         <div class="item-overlay"></div>
-        <div class="item-content"><div class="item-content-inner"><p class="item-name">Eldermere</p><p class="item-tag">Root Sanctuary</p></div></div>
+        <div class="item-content"><div class="item-content-inner"><p class="item-name">Eldermere</p><p class="item-tag">Root Sanctuary</p><p class="item-desc">An ancient forest sanctuary where the oldest trees in Fantasy still remember.</p></div></div>
         </div>
       </a>
       <a href="lore-library.html" class="item-card">
         <div class="item-card-media">
         <img src="region-card-velmorra.webp" alt="Velmorra" loading="lazy" onerror="this.style.opacity=0">
         <div class="item-overlay"></div>
-        <div class="item-content"><div class="item-content-inner"><p class="item-name">Velmorra</p><p class="item-tag">The Grand Arcane Library</p></div></div>
+        <div class="item-content"><div class="item-content-inner"><p class="item-name">Velmorra</p><p class="item-tag">The Grand Arcane Library</p><p class="item-desc">A grand arcane library holding wisdom older than the kingdoms themselves.</p></div></div>
         </div>
       </a>
       <a href="drakenfell.html" class="item-card">
         <div class="item-card-media">
         <img src="region-card-drakenfell.webp" alt="Drakenfell" loading="lazy" onerror="this.style.opacity=0">
         <div class="item-overlay"></div>
-        <div class="item-content"><div class="item-content-inner"><p class="item-name">Drakenfell</p><p class="item-tag">The Ashen Fortress</p></div></div>
+        <div class="item-content"><div class="item-content-inner"><p class="item-name">Drakenfell</p><p class="item-tag">The Ashen Fortress</p><p class="item-desc">A volcanic fortress forged in ember and smoke, loyal only to the sworn.</p></div></div>
         </div>
       </a>
       <a href="blacktide-harbor.html" class="item-card">
         <div class="item-card-media">
         <img src="region-card-blacktide-harbor.webp" alt="Blacktide Harbor" loading="lazy" onerror="this.style.opacity=0">
         <div class="item-overlay"></div>
-        <div class="item-content"><div class="item-content-inner"><p class="item-name">Blacktide Harbor</p><p class="item-tag">Tidewatch Lighthouse</p></div></div>
+        <div class="item-content"><div class="item-content-inner"><p class="item-name">Blacktide Harbor</p><p class="item-tag">Tidewatch Lighthouse</p><p class="item-desc">A midnight port where black ships dock, and no debt goes uncollected.</p></div></div>
         </div>
       </a>
+    </div>
     </div>
   </div>
 
   <div class="realm-group astral fade-in" data-realm="astral">
+    <div class="realm-group-subhead"><div class="realm-group-subhead-line"></div><p class="realm-group-subhead-text" data-i18n="subhead.astral">REGIONS OF ASTRAL SEA</p><div class="realm-group-subhead-line"></div></div>
+    <div class="realm-group-row">
     <div class="realm-ribbon">
       <img class="realm-ribbon-flag" src="regions-banner-astral.webp" alt="">
       <div class="realm-ribbon-text">
@@ -608,30 +626,31 @@ footer::before{opacity:.08;animation-duration:24s;}
         <div class="item-card-media">
         <img src="region-card-isle-whispered.webp" alt="Isle of Whispered Oaths" loading="lazy" onerror="this.style.opacity=0">
         <div class="item-overlay"></div>
-        <div class="item-content"><div class="item-content-inner"><p class="item-name">Isle of Whispered Oaths</p><p class="item-tag">The Hidden Isle</p></div></div>
+        <div class="item-content"><div class="item-content-inner"><p class="item-name">Isle of Whispered Oaths</p><p class="item-tag">The Hidden Isle</p><p class="item-desc">A hidden island that appears only to those bound by a forgotten oath.</p></div></div>
         </div>
       </a>
       <a href="lore-library.html" class="item-card">
         <div class="item-card-media">
         <img src="region-card-astral-crossing.webp" alt="The Astral Crossing" loading="lazy" onerror="this.style.opacity=0">
         <div class="item-overlay"></div>
-        <div class="item-content"><div class="item-content-inner"><p class="item-name">The Astral Crossing</p><p class="item-tag">Where Two Seas Meet</p></div></div>
+        <div class="item-content"><div class="item-content-inner"><p class="item-name">The Astral Crossing</p><p class="item-tag">Where Two Seas Meet</p><p class="item-desc">Where two seas and two skies meet, pulling every fleet toward its center.</p></div></div>
         </div>
       </a>
       <a href="lore-library.html" class="item-card">
         <div class="item-card-media">
         <img src="region-card-forsaken-reliquary.webp" alt="The Forsaken Reliquary" loading="lazy" onerror="this.style.opacity=0">
         <div class="item-overlay"></div>
-        <div class="item-content"><div class="item-content-inner"><p class="item-name">The Forsaken Reliquary</p><p class="item-tag">A Ruin Without Origin</p></div></div>
+        <div class="item-content"><div class="item-content-inner"><p class="item-name">The Forsaken Reliquary</p><p class="item-tag">A Ruin Without Origin</p><p class="item-desc">A ruin with no origin, guarding a purpose no one remembers.</p></div></div>
         </div>
       </a>
       <a href="lore-library.html" class="item-card">
         <div class="item-card-media">
         <img src="region-card-saltscar.webp" alt="Saltscar" loading="lazy" onerror="this.style.opacity=0">
         <div class="item-overlay"></div>
-        <div class="item-content"><div class="item-content-inner"><p class="item-name">Saltscar</p><p class="item-tag">A Lawless Port</p></div></div>
+        <div class="item-content"><div class="item-content-inner"><p class="item-name">Saltscar</p><p class="item-tag">A Lawless Port</p><p class="item-desc">A lawless port built from salt and shipwrecks, loyal to no crown.</p></div></div>
         </div>
       </a>
+    </div>
     </div>
   </div>
 
@@ -793,6 +812,7 @@ const T = {
     'realm.ethernia':'ETHERNIA','realm.ethernia.sub':'The Realm of Light','realm.ethernia.desc':'Lands of illumination, knowledge and harmony, where magic flows in balance with nature.',
     'realm.fantasy':'FANTASY','realm.fantasy.sub':'The Realm of Shadows','realm.fantasy.desc':'A world of ancient powers, forgotten legends and lands where shadow and ambition shape destiny.',
     'realm.astral':'ASTRAL SEA','realm.astral.sub':'The Unclaimed Waters','realm.astral.desc':'A realm beyond borders, where oceans, skies and lost places hold secrets older than the world.',
+    'subhead.ethernia':'REGIONS OF ETHERNIA','subhead.fantasy':'REGIONS OF FANTASY','subhead.astral':'REGIONS OF ASTRAL SEA',
     'footer.tagline':'Between Stars And Stories','footer.desc':'We are the bridge between worlds and imagination.',
     'footer.navigation':'NAVIGATION','footer.worlds':'WORLDS','footer.archive':'ARCHIVE','footer.connect':'CONNECT','footer.atlas':'Atlas',
     'archive.regions':'Regions','archive.characters':'Characters','archive.relics':'Relics','archive.chronicles':'Chronicles',
@@ -806,6 +826,7 @@ const T = {
     'realm.ethernia':'ETHERNIA','realm.ethernia.sub':'O Reino da Luz','realm.ethernia.desc':'Terras de iluminação, conhecimento e harmonia, onde a magia flui em equilíbrio com a natureza.',
     'realm.fantasy':'FANTASY','realm.fantasy.sub':'O Reino das Sombras','realm.fantasy.desc':'Um mundo de poderes ancestrais, lendas esquecidas e terras onde a sombra e a ambição moldam o destino.',
     'realm.astral':'MAR ASTRAL','realm.astral.sub':'As Águas Sem Dono','realm.astral.desc':'Um reino além das fronteiras, onde oceanos, céus e lugares perdidos guardam segredos mais antigos que o mundo.',
+    'subhead.ethernia':'REGIÕES DE ETHERNIA','subhead.fantasy':'REGIÕES DE FANTASY','subhead.astral':'REGIÕES DO MAR ASTRAL',
     'footer.tagline':'Entre Estrelas e Histórias','footer.desc':'Somos a ponte entre mundos e imaginação.',
     'footer.navigation':'NAVEGAÇÃO','footer.worlds':'MUNDOS','footer.archive':'ARQUIVO','footer.connect':'CONTACTO','footer.atlas':'Atlas',
     'archive.regions':'Regiões','archive.characters':'Personagens','archive.relics':'Relíquias','archive.chronicles':'Crônicas',
@@ -819,6 +840,7 @@ const T = {
     'realm.ethernia':'ETHERNIA','realm.ethernia.sub':'El Reino de la Luz','realm.ethernia.desc':'Tierras de iluminación, conocimiento y armonía, donde la magia fluye en equilibrio con la naturaleza.',
     'realm.fantasy':'FANTASY','realm.fantasy.sub':'El Reino de las Sombras','realm.fantasy.desc':'Un mundo de poderes ancestrales, leyendas olvidadas y tierras donde la sombra y la ambición moldean el destino.',
     'realm.astral':'MAR ASTRAL','realm.astral.sub':'Las Aguas Sin Dueño','realm.astral.desc':'Un reino más allá de las fronteras, donde océanos, cielos y lugares perdidos guardan secretos más antiguos que el mundo.',
+    'subhead.ethernia':'REGIONES DE ETHERNIA','subhead.fantasy':'REGIONES DE FANTASY','subhead.astral':'REGIONES DEL MAR ASTRAL',
     'footer.tagline':'Entre Estrellas e Historias','footer.desc':'Somos el puente entre mundos e imaginación.',
     'footer.navigation':'NAVEGACIÓN','footer.worlds':'MUNDOS','footer.archive':'ARCHIVO','footer.connect':'CONTACTO','footer.atlas':'Atlas',
     'archive.regions':'Regiones','archive.characters':'Personajes','archive.relics':'Reliquias','archive.chronicles':'Crónicas',
