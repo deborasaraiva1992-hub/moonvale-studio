@@ -838,7 +838,10 @@ footer::before{opacity:.08;animation-duration:24s;}
 #moonvaleSplash.hide{opacity:0;pointer-events:none;}
 #moonvaleSplash .splash-rays{position:absolute;width:140vmax;height:140vmax;background:conic-gradient(from 0deg,transparent 0deg,rgba(216,192,138,.05) .6deg,transparent 1.2deg,transparent 29deg,rgba(216,192,138,.05) 29.6deg,transparent 30.2deg,transparent 59deg,rgba(216,192,138,.05) 59.6deg,transparent 60.2deg,transparent 89deg,rgba(216,192,138,.05) 89.6deg,transparent 90.2deg);animation:splashRotate 60s linear infinite;}
 @keyframes splashRotate{0%{transform:rotate(0deg);}100%{transform:rotate(360deg);}}
-#moonvaleSplash .splash-emblem{position:relative;width:min(120px,22vw);height:auto;filter:drop-shadow(0 0 28px rgba(216,192,138,.55)) drop-shadow(0 0 60px rgba(216,192,138,.25));animation:splashPulse 2.6s ease-in-out infinite;}
+#moonvaleSplash .splash-emblem-wrap{position:relative;width:min(120px,22vw);aspect-ratio:1;display:flex;align-items:center;justify-content:center;}
+#moonvaleSplash .splash-spinner{position:absolute;inset:-18px;border-radius:50%;border:1.5px solid transparent;border-top-color:var(--gold-hi);border-right-color:rgba(216,192,138,.3);animation:splashSpin 1.6s linear infinite;}
+@keyframes splashSpin{0%{transform:rotate(0deg);}100%{transform:rotate(360deg);}}
+#moonvaleSplash .splash-emblem{position:relative;width:100%;height:auto;filter:drop-shadow(0 0 28px rgba(216,192,138,.55)) drop-shadow(0 0 60px rgba(216,192,138,.25));animation:splashPulse 2.6s ease-in-out infinite;}
 @keyframes splashPulse{0%,100%{transform:scale(1);}50%{transform:scale(1.05);}}
 #moonvaleSplash .splash-word{position:relative;font-family:'Cinzel',serif;letter-spacing:9px;font-size:clamp(1.1rem,3vw,1.5rem);color:var(--gold-hi);margin-top:26px;}
 #moonvaleSplash .splash-line{position:relative;width:60px;height:1px;background:rgba(216,192,138,.45);margin-top:16px;}
@@ -848,7 +851,10 @@ footer::before{opacity:.08;animation-duration:24s;}
 
 <div id="moonvaleSplash">
   <div class="splash-rays"></div>
-  <img class="splash-emblem" src="icon-512.png" alt="">
+  <div class="splash-emblem-wrap">
+    <div class="splash-spinner"></div>
+    <img class="splash-emblem" src="icon-512.png" alt="">
+  </div>
   <p class="splash-word">MOONVALE</p>
   <div class="splash-line"></div>
 </div>
