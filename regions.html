@@ -178,7 +178,8 @@ footer::before{opacity:.08;animation-duration:24s;}
 .breadcrumb a{color:var(--dim);text-decoration:none;transition:color .25s;}
 .breadcrumb a:hover{color:var(--gold);}
 .breadcrumb span{color:var(--gold);opacity:.8;}
-.breadcrumb-home{font-size:.8rem;}
+.breadcrumb-home{display:inline-flex;}
+.breadcrumb-home img{width:14px;height:auto;opacity:.75;}
 
 /* HERO */
 .cat-hero{
@@ -481,7 +482,7 @@ footer::before{opacity:.08;animation-duration:24s;}
 
 <!-- BREADCRUMB -->
 <div class="breadcrumb">
-  <a href="index.html" class="breadcrumb-home" aria-label="Home">🏠</a>
+  <a href="index.html" class="breadcrumb-home" aria-label="Home"><img src="icon-breadcrumb-home.webp" alt=""></a>
   <a href="lore-library.html" data-i18n="nav.lore">LORE LIBRARY</a> &nbsp;/&nbsp; <span data-i18n="page.crumb">REGIONS</span>
 </div>
 
