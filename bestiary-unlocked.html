@@ -2,6 +2,11 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<meta name="google" content="notranslate">
+<link rel="icon" href="favicon.ico">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#050816">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>The Complete Bestiary — Premium | Moonvale Studio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -24,7 +29,8 @@ body{background:var(--bg);color:var(--text);font-family:'Cormorant Garamond',ser
 /* NAV */
 nav{position:fixed;top:0;left:0;width:100%;padding:16px 48px;padding-top:calc(16px + env(safe-area-inset-top));background:rgba(5,8,22,.85);backdrop-filter:blur(14px);border-bottom:1px solid rgba(216,192,138,.08);z-index:1000;}
 .nav-inner{max-width:1400px;margin:auto;display:flex;justify-content:space-between;align-items:center;}
-.logo-nav{font-family:'Cinzel',serif;font-size:1.2rem;letter-spacing:5px;color:var(--gold);text-decoration:none;}
+.logo-nav{font-family:'Cinzel',serif;font-size:1.2rem;letter-spacing:5px;color:var(--gold);text-decoration:none;display:flex;align-items:center;gap:8px;}
+.logo-nav img{height:1.4em;width:auto;display:block;}
 .nav-links{display:flex;gap:26px;align-items:center;list-style:none;}
 .nav-links a{text-decoration:none;color:var(--text);font-family:'Cinzel',serif;font-size:.7rem;letter-spacing:2px;transition:color .25s;}
 .nav-links a:hover{color:var(--gold);}
@@ -161,19 +167,10 @@ footer::before{content:'';position:absolute;inset:0;pointer-events:none;backgrou
 #particles-canvas{position:fixed;inset:0;z-index:0;pointer-events:none;}
 .mist-layer{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse at 50% 100%,rgba(208,82,58,.05),transparent 60%);}
 
-/* PAGE TRANSITION */
-.page-transition{position:fixed;inset:0;z-index:3000;background:#050816;display:flex;align-items:center;justify-content:center;opacity:1;transition:opacity 1s ease;}
-.page-transition.hide{opacity:0;pointer-events:none;}
-.page-transition .pt-inner{opacity:0;transition:opacity .8s ease;text-align:center;}
-.page-transition.ready .pt-inner{opacity:1;}
-.pt-crest{width:60px;margin-bottom:14px;opacity:.9;}
-.pt-logo{display:block;font-family:'Cinzel',serif;letter-spacing:8px;color:var(--gold);font-size:1.1rem;}
-.pt-line{display:block;width:40px;height:1px;background:var(--gold);margin:10px auto 0;}
-.pt-bg,.pt-rays,.pt-embers{position:absolute;inset:0;}
 
 /* FULL-BLEED: hero + catalogue artwork stretch edge to edge, like every
    other hero banner on the site — no side margins, no boxed frame. */
-.bup-wrap{position:relative;z-index:1;padding-top:calc(72px + env(safe-area-inset-top));padding-bottom:0;}
+.bup-wrap{position:relative;z-index:1;padding-top:calc(69px + env(safe-area-inset-top));padding-bottom:0;}
 .bup-frame{position:relative;}
 .bup-top{text-align:center;position:relative;z-index:1;overflow:hidden;}
 .bup-top-img{position:relative;width:100%;}
@@ -185,7 +182,12 @@ footer::before{content:'';position:absolute;inset:0;pointer-events:none;backgrou
 .bup-top-tagline{font-family:'Cinzel',serif;font-size:clamp(.64rem,1.4vw,1rem);letter-spacing:clamp(1px,.3vw,3px);color:var(--gold);opacity:.9;margin-top:10px;text-transform:uppercase;text-shadow:0 2px 10px rgba(0,0,0,.85);}
 .bup-top p{font-size:clamp(.86rem,1.4vw,1.2rem);color:var(--dim);font-style:italic;margin-top:10px;text-shadow:0 2px 10px rgba(0,0,0,.85);}
 @media(max-width:700px){
-  .bup-top-text{position:static;padding:18px 14px 2px;}
+  .bup-top-text{padding:18px 14px 2px;align-items:flex-end;}
+  .bup-top-img{aspect-ratio:1199/1312;}
+  .bup-top-img img{height:100%;object-fit:cover;}
+  .bup-top-img::after{content:'';position:absolute;inset:0;background:
+    radial-gradient(ellipse 100% 55% at 50% 72%,rgba(5,8,22,.6),transparent 70%),
+    linear-gradient(transparent 25%,rgba(5,8,22,.55) 55%,rgba(5,8,22,.96) 100%);}
 }
 
 /* CATALOGUE — the user's full frame artwork, shown complete; content sits
@@ -263,13 +265,17 @@ footer::before{content:'';position:absolute;inset:0;pointer-events:none;backgrou
 /* DETAIL "BOOK PAGE" — the cream window of the frame artwork */
 .bup-detail{position:absolute;left:67%;top:11.72%;width:30%;height:71.44%;overflow:auto;color:#2a1d10;padding:0 1.5%;}
 .bup-detail-corner-tr{display:none;pointer-events:none;}
-.bup-detail-img{width:54%;margin:0 auto 20px;aspect-ratio:1/1;border-radius:8px;overflow:hidden;box-shadow:0 8px 20px rgba(0,0,0,.25);background:rgba(0,0,0,.08);}
-.bup-detail-img img{width:100%;height:100%;object-fit:contain;display:block;}
+.bup-detail-img{width:54%;margin:0 auto 20px;aspect-ratio:1/1;border-radius:6px;overflow:hidden;background:rgba(0,0,0,.08);position:relative;padding:5px;border:1px solid #c99a4a;box-shadow:0 0 0 1px #5c3b12,0 0 0 6px #fcf1d6,0 0 0 7px #8a5a1e,0 10px 28px rgba(0,0,0,.35);}
+.bup-detail-img::before,.bup-detail-img::after{content:'';position:absolute;width:13px;height:13px;border:2px solid #f5d97f;z-index:2;}
+.bup-detail-img::before{top:2px;left:2px;border-right:none;border-bottom:none;}
+.bup-detail-img::after{top:2px;right:2px;border-left:none;border-bottom:none;}
+.bup-detail-img img{width:100%;height:100%;object-fit:contain;display:block;border-radius:3px;}
 .bup-detail-kicker{font-family:'Cinzel',serif;font-size:.68rem;letter-spacing:2.5px;color:#9a6a2e;opacity:.85;margin-bottom:4px;text-align:center;}
 .bup-detail-name{font-family:'Cinzel',serif;font-size:1.25rem;color:#2a1d10;margin-bottom:10px;text-align:center;}
 .bup-detail-divider{width:100%;height:1px;background:linear-gradient(90deg,transparent,rgba(42,29,16,.3),transparent);margin-bottom:16px;}
 .bup-detail-stat{display:flex;align-items:flex-start;gap:12px;max-width:76%;margin:0 auto 18px;font-size:1.05rem;}
 .bup-detail-stat img{width:24px;height:24px;flex-shrink:0;opacity:.85;margin-top:2px;}
+.bup-detail-stat-icon{width:22px;height:22px;flex-shrink:0;opacity:.85;margin-top:2px;color:#8a5a1e;}
 .bup-detail-stat span{flex:1;min-width:0;overflow-wrap:break-word;}
 .bup-detail-stat b{font-family:'Cinzel',serif;font-weight:500;font-size:.92rem;letter-spacing:.5px;color:#6b4a22;margin-right:4px;}
 .bup-detail-desc{font-size:.94rem;line-height:1.6;color:#3a2a16;font-style:italic;max-width:76%;margin:0 auto 24px;text-align:justify;}
@@ -277,6 +283,8 @@ footer::before{content:'';position:absolute;inset:0;pointer-events:none;backgrou
 .bup-detail-cta:hover{background:#8a5a1e;color:#fcf1d6;}
 
 @media(max-width:900px){
+  .bup-catalogue{margin-top:0;}
+  .bup-catalogue-img{display:none;}
   .bup-app{position:static;display:block;}
   .bup-filters-desktop{display:none;}
   .bup-grid-heading .bup-search{flex:1 1 auto;width:100%;}
@@ -288,21 +296,33 @@ footer::before{content:'';position:absolute;inset:0;pointer-events:none;backgrou
   .bup-grid{grid-template-columns:repeat(3,1fr);}
   .bup-grid-wrap{padding-left:0;}
   .bup-detail{position:relative;left:auto;top:auto;width:auto;height:auto;overflow:hidden;background:linear-gradient(160deg,#fcf1d6 0%,#f3e5bd 100%);border-radius:10px;box-shadow:0 0 0 1px #8a5a1e;padding:20px 16px;margin-top:16px;}
-  .bup-detail-corner-tr{display:block;position:absolute;top:0;right:0;width:56px;height:auto;opacity:.9;}
 }
 @media(max-width:480px){.bup-grid{grid-template-columns:repeat(3,1fr);gap:8px;}}
+
+/* MOONVALE LOADER */
+#mvLoader{position:fixed;inset:0;z-index:9999;background:#050816;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .5s ease;}
+#mvLoader.hide{opacity:0;pointer-events:none;}
+#mvLoader img{width:min(110px,22vw);height:auto;filter:drop-shadow(0 0 24px rgba(216,192,138,.45));}
+#mvLoader span{font-family:'Cinzel',serif;letter-spacing:7px;font-size:1.5rem;color:#f5d97f;margin-top:18px;}
+@media(min-width:701px){#mvLoader img{width:clamp(110px,10vw,200px);}#mvLoader span{font-size:clamp(1.5rem,2.6vw,2.6rem);margin-top:24px;}}
 </style>
 </head>
 <body>
+<div id="mvLoader"><img src="splash-moon.gif" alt=""><span>MOONVALE</span></div>
+<script>
+(function(){
+  var el=document.getElementById('mvLoader');
+  var start=Date.now();
+  window.addEventListener('load',function(){
+    var wait=Math.max(0,450-(Date.now()-start));
+    setTimeout(function(){
+      el.classList.add('hide');
+      setTimeout(function(){el.remove();},500);
+    },wait);
+  });
+})();
+</script>
 
-<div class="page-transition" id="pageTransition">
-  <div class="pt-bg"></div><div class="pt-rays"></div><div class="pt-embers"></div>
-  <div class="pt-inner">
-    <img class="pt-crest" src="moonvale-intro-crest.webp" alt="" loading="lazy">
-    <span class="pt-logo">MOONVALE</span>
-    <span class="pt-line"></span>
-  </div>
-</div>
 
 <canvas id="particles-canvas"></canvas>
 <div class="mist-layer"></div>
@@ -316,7 +336,7 @@ footer::before{content:'';position:absolute;inset:0;pointer-events:none;backgrou
 
 <nav>
   <div class="nav-inner">
-    <a href="index.html" class="logo-nav">MOONVALE</a>
+    <a href="index.html" class="logo-nav"><img src="logo-icon.png" alt="">MOONVALE</a>
     <ul class="nav-links">
       <li><a href="index.html" data-i18n="nav.home">HOME</a></li>
       <li><a href="ethernia.html" data-i18n="nav.ethernia">ETHERNIA</a></li>
@@ -344,7 +364,10 @@ footer::before{content:'';position:absolute;inset:0;pointer-events:none;backgrou
 <section class="bup-wrap">
   <div class="bup-frame">
     <div class="bup-top">
-      <div class="bup-top-img"><img src="bestiary-unlocked-hero.webp" alt="A red dragon beneath a blood moon beside a lantern-lit castle bridge" draggable="false"></div>
+      <div class="bup-top-img"><picture>
+        <source media="(max-width:700px)" srcset="bestiary-unlocked-hero-mobile.webp">
+        <img src="bestiary-unlocked-hero.webp" alt="A red dragon beneath a blood moon beside a lantern-lit castle bridge" draggable="false">
+      </picture></div>
       <div class="bup-top-text">
         <div class="bup-top-text-inner">
           <span class="bup-badge" id="bupBadge">✦ PREMIUM UNLOCKED</span>
@@ -461,35 +484,6 @@ footer::before{content:'';position:absolute;inset:0;pointer-events:none;backgrou
 <script src="moonvale-i18n.js"></script>
 <script src="moonvale-music.js"></script>
 <script>
-// PAGE TRANSITION (same pattern as the rest of the site)
-(function(){
-  const pt=document.getElementById('pageTransition');
-  const crest=pt.querySelector('.pt-crest');
-  let skipIntro=false;
-  try{skipIntro=sessionStorage.getItem('moonvale.ptSkipIntro')==='1';}catch(e){}
-  try{
-    const navEntries=performance.getEntriesByType('navigation');
-    const navType=navEntries.length?navEntries[0].type:(performance.navigation&&performance.navigation.type===2?'back_forward':'');
-    if(navType==='back_forward')skipIntro=true;
-  }catch(e){}
-  if(skipIntro){try{sessionStorage.removeItem('moonvale.ptSkipIntro');}catch(e){}pt.classList.add('ready');}
-  else{function markReady(){pt.classList.add('ready');}if(crest.complete)markReady();else{crest.addEventListener('load',markReady);crest.addEventListener('error',markReady);}}
-  const currentPage=location.pathname.split('/').pop()||'index.html';
-  document.querySelectorAll('a[href]').forEach(a=>{
-    const href=a.getAttribute('href');
-    if(!href||href.startsWith('#')||href.startsWith('http'))return;
-    const targetPage=href.split('#')[0].split('?')[0];
-    if(targetPage===currentPage){a.addEventListener('click',e=>{e.preventDefault();window.scrollTo({top:0,behavior:'smooth'});});return;}
-    a.addEventListener('click',e=>{
-      e.preventDefault();
-      pt.classList.remove('hide');if(window.MoonvaleMusic)window.MoonvaleMusic.beforeNav();
-      try{sessionStorage.setItem('moonvale.ptSkipIntro','1');}catch(err){}
-      setTimeout(()=>{window.location.href=href;},1400);
-    });
-  });
-  if(skipIntro){pt.classList.add('hide');}else{setTimeout(()=>{pt.classList.add('hide');},2800);}
-  window.addEventListener('pageshow',e=>{if(e.persisted){pt.classList.add('ready');pt.classList.add('hide');}});
-})();
 
 // EMBER PARTICLES
 (function(){
@@ -545,84 +539,84 @@ function closeMenu(){document.getElementById('mobileMenu').classList.remove('ope
   const CREATURES=[
     {id:'vaelthar',img:'bestiary-unlocked-vaelthar.webp',cat:'dragons',world:'fantasy',
       name:{en:'Vaelthar',pt:'Vaelthar',es:'Vaelthar'},type:{en:'Dragon',pt:'Dragão',es:'Dragón'},
-      habitat:{en:'Mountains',pt:'Montanhas',es:'Montañas'},temperament:{en:'Intelligent and Territorial',pt:'Inteligente e Territorial',es:'Inteligente y Territorial'},
-      origin:{en:'Ancestral Realms',pt:'Reinos Ancestrais',es:'Reinos Ancestrales'},
+      habitat:{en:'Drakenfell, the Ashen Fortress',pt:'Drakenfell, a Fortaleza de Cinzas',es:'Drakenfell, la Fortaleza de Cenizas'},temperament:{en:'Intelligent and Territorial',pt:'Inteligente e Territorial',es:'Inteligente y Territorial'},
+      origin:{en:'The Ember Halls of Fantasy',pt:'Os Salões de Brasa de Fantasy',es:'Los Salones de Brasa de Fantasy'},
       desc:{en:'Majestic and ancestral, dragons are living forces of creation and balance, guardians of knowledge and natural order.',
         pt:'Majestoso e ancestral, os dragões são forças vivas de criação e equilíbrio, guardiões do conhecimento e da ordem natural.',
         es:'Majestuoso y ancestral, los dragones son fuerzas vivas de creación y equilibrio, guardianes del conocimiento y el orden natural.'}},
     {id:'aeryndor',img:'bestiary-unlocked-aeryndor.webp',cat:'griffins',world:'ethernia',
       name:{en:'Aeryndor',pt:'Aeryndor',es:'Aeryndor'},type:{en:'Aerial Guardian',pt:'Guardião Aéreo',es:'Guardián Aéreo'},
-      habitat:{en:'High Cliffs & Sky Temples',pt:'Penhascos Altos e Templos Celestes',es:'Acantilados Altos y Templos Celestes'},
-      temperament:{en:'Noble and Vigilant',pt:'Nobre e Vigilante',es:'Noble y Vigilante'},origin:{en:'Sacred Peaks',pt:'Picos Sagrados',es:'Picos Sagrados'},
+      habitat:{en:'Aurelith Veil',pt:'Aurelith Veil',es:'Aurelith Veil'},
+      temperament:{en:'Noble and Vigilant',pt:'Nobre e Vigilante',es:'Noble y Vigilante'},origin:{en:'The Celestial Observatory of Ethernia',pt:'O Observatório Celeste de Ethernia',es:'El Observatorio Celeste de Ethernia'},
       desc:{en:'Golden-feathered and sharp-eyed, griffins watch over the highest peaks, said to carry fallen warriors to rest among the clouds.',
         pt:'De penas douradas e olhar afiado, os grifos vigiam os picos mais altos — dizem que carregam guerreiros caídos para descansar entre as nuvens.',
         es:'De plumas doradas y mirada aguda, los grifos vigilan los picos más altos — se dice que llevan a los guerreros caídos a descansar entre las nubes.'}},
     {id:'azhyra',img:'bestiary-unlocked-azhyra.webp',cat:'phoenix',world:'ethernia',
       name:{en:'Azhyra',pt:'Azhyra',es:'Azhyra'},type:{en:'Mythic Being',pt:'Ser Mítico',es:'Ser Mítico'},
-      habitat:{en:'Volcanic Sanctuaries',pt:'Santuários Vulcânicos',es:'Santuarios Volcánicos'},
-      temperament:{en:'Serene and Reborn',pt:'Serena e Renascida',es:'Serena y Renacida'},origin:{en:'The First Flame',pt:'A Primeira Chama',es:'La Primera Llama'},
+      habitat:{en:'Lumindor, the Celestial Capital',pt:'Lumindor, a Capital Celeste',es:'Lumindor, la Capital Celeste'},
+      temperament:{en:'Serene and Reborn',pt:'Serena e Renascida',es:'Serena y Renacida'},origin:{en:"Lumindor's Rivers of Eternal Dawn",pt:'Os Rios do Amanhecer Eterno de Lumindor',es:'Los Ríos del Amanecer Eterno de Lumindor'},
       desc:{en:'Reborn from her own ashes with every dawn, the phoenix embodies renewal, hope, and the eternal cycle of fire and rebirth.',
         pt:'Renascendo das próprias cinzas a cada amanhecer, a fênix encarna a renovação, a esperança e o ciclo eterno de fogo e renascimento.',
         es:'Renaciendo de sus propias cenizas con cada amanecer, el fénix encarna la renovación, la esperanza y el ciclo eterno de fuego y renacimiento.'}},
-    {id:'caelion',img:'bestiary-eth-pegasus.webp',cat:'griffins',world:'fantasy',
+    {id:'caelion',img:'bestiary-unlocked-caelion.webp',cat:'griffins',world:'ethernia',
       name:{en:'Caelion',pt:'Caelion',es:'Caelion'},type:{en:'Aerial Creature',pt:'Criatura Aérea',es:'Criatura Aérea'},
-      habitat:{en:'Starlit Meadows',pt:'Campos Estrelados',es:'Praderas Estrelladas'},
-      temperament:{en:'Gentle and Free-Spirited',pt:'Gentil e Livre',es:'Gentil y Libre'},origin:{en:'Celestial Plains',pt:'Planícies Celestes',es:'Llanuras Celestiales'},
-      desc:{en:'Swift as starlight, pegasi roam the night skies freely, said to carry dreams between the waking world and the realm beyond.',
-        pt:'Veloz como a luz das estrelas, os pégasos vagam livremente pelos céus noturnos — dizem que carregam sonhos entre o mundo desperto e o além.',
-        es:'Veloz como la luz de las estrellas, los pegasos vagan libremente por los cielos nocturnos — se dice que llevan sueños entre el mundo despierto y el más allá.'}},
-    {id:'tharom',img:'bestiary-eth-ent.webp',cat:'spirits',world:'fantasy',
-      name:{en:'Tharom',pt:'Tharom',es:'Tharom'},type:{en:'Spiritual Being',pt:'Ser Espiritual',es:'Ser Espiritual'},
-      habitat:{en:'Ancient Forests',pt:'Florestas Ancestrais',es:'Bosques Ancestrales'},
-      temperament:{en:'Patient and Wise',pt:'Paciente e Sábio',es:'Paciente y Sabio'},origin:{en:'The First Grove',pt:'O Primeiro Bosque',es:'La Primera Arboleda'},
-      desc:{en:"Rooted in memory older than kingdoms, ents stand as silent keepers of the forest's oldest secrets and oaths.",
-        pt:'Enraizado em memórias mais antigas que reinos, os ents são guardiões silenciosos dos segredos e juramentos mais antigos da floresta.',
-        es:'Arraigado en una memoria más antigua que los reinos, los ents son guardianes silenciosos de los secretos y juramentos más antiguos del bosque.'}},
-    {id:'vharzok',img:'bestiary-eth-chimera.webp',cat:'wolves',world:'fantasy',
+      habitat:{en:'Starlit Fields',pt:'Campos Estrelados',es:'Campos Estrellados'},
+      temperament:{en:'Gentle and Free',pt:'Gentil e Livre',es:'Gentil y Libre'},origin:{en:'Celestial Plains',pt:'Planícies Celestes',es:'Llanuras Celestiales'},
+      desc:{en:'The ancients say Caelion appears in the skies when the stars begin to fade. His wings carry celestial light, and his presence is seen as an omen of hope.',
+        pt:'Os antigos dizem que Caelion surge nos céus quando as estrelas começam a desaparecer. Suas asas carregam a luz celeste, e sua presença é considerada um presságio de esperança.',
+        es:'Los antiguos dicen que Caelion aparece en los cielos cuando las estrellas comienzan a desvanecerse. Sus alas llevan la luz celestial, y su presencia se considera un presagio de esperanza.'}},
+    {id:'tharom',img:'bestiary-unlocked-tharom.webp',cat:'spirits',world:'ethernia',
+      name:{en:'Tharom',pt:'Tharom',es:'Tharom'},type:{en:'Guardian of the Primordial Forest',pt:'Guardião da Floresta Primordial',es:'Guardián del Bosque Primordial'},
+      habitat:{en:'Ancestral Wildlands',pt:'Selvas Ancestrais',es:'Selvas Ancestrales'},
+      temperament:{en:'Patient and Protective',pt:'Paciente e Protetor',es:'Paciente y Protector'},origin:{en:"Ethernia's Wild Heart",pt:'Coração Selvagem de Ethernia',es:'Corazón Salvaje de Ethernia'},
+      desc:{en:"An ancestral consciousness born from Ethernia's oldest roots. Tharom walks among trees that existed before the first cities, protecting the wild territories where nature still reigns without civilization's interference.",
+        pt:'Uma consciência ancestral nascida das raízes mais antigas de Ethernia. Tharom caminha entre árvores que existiam antes das primeiras cidades e protege os territórios selvagens onde a natureza ainda governa sem a interferência das civilizações.',
+        es:'Una consciencia ancestral nacida de las raíces más antiguas de Ethernia. Tharom camina entre árboles que existían antes de las primeras ciudades, protegiendo los territorios salvajes donde la naturaleza aún reina sin la interferencia de las civilizaciones.'}},
+    {id:'vharzok',img:'bestiary-unlocked-vharzok.webp',cat:'wolves',world:'fantasy',
       name:{en:'Vharzok',pt:'Vharzok',es:'Vharzok'},type:{en:'Beast',pt:'Fera',es:'Bestia'},
       habitat:{en:'Shadowed Ravines',pt:'Ravinas Sombrias',es:'Barrancos Sombríos'},
-      temperament:{en:'Fierce and Unpredictable',pt:'Feroz e Imprevisível',es:'Feroz e Impredecible'},origin:{en:'The Fractured Wilds',pt:'As Terras Fraturadas',es:'Las Tierras Fracturadas'},
-      desc:{en:'A fusion of beast and flame, the chimera prowls the fractured wilds, feared for its unpredictable fury and three-fold hunger.',
-        pt:'Fusão de fera e chama, a quimera ronda as terras fraturadas, temida por sua fúria imprevisível e fome tríplice.',
-        es:'Fusión de bestia y llama, la quimera ronda las tierras fracturadas, temida por su furia impredecible y su hambre triple.'}},
+      temperament:{en:'Fierce and Unpredictable',pt:'Feroz e Imprevisível',es:'Feroz e Impredecible'},origin:{en:'The Fractured Lands',pt:'Terras Fraturadas',es:'Tierras Fracturadas'},
+      desc:{en:"A creature born from Moonvale's most hostile regions. Vharzok combines brute strength with predatory instinct — it's said that even the ravine's own monsters avoid its territory.",
+        pt:'Uma criatura nascida das regiões mais hostis de Moonvale. Vharzok combina força bruta e instinto predatório. Dizem que até os monstros das ravinas evitam seu território.',
+        es:'Una criatura nacida de las regiones más hostiles de Moonvale. Vharzok combina fuerza bruta e instinto depredador. Se dice que incluso los monstruos de los barrancos evitan su territorio.'}},
     {id:'xyrmora',img:'bestiary-unlocked-aquatic.webp',cat:'serpents',world:'astral',
       name:{en:'Xyrmora',pt:'Xyrmora',es:'Xyrmora'},type:{en:'Aquatic Creature',pt:'Criatura Aquática',es:'Criatura Acuática'},
       habitat:{en:'Sunken Marshlands',pt:'Pântanos Submersos',es:'Pantanos Sumergidos'},
       temperament:{en:'Relentless and Territorial',pt:'Implacável e Territorial',es:'Implacable y Territorial'},origin:{en:'The Drowned Depths',pt:'As Profundezas Afogadas',es:'Las Profundidades Ahogadas'},
-      desc:{en:'Rising from sunken marshes with many heads and longer memory, the hydra punishes those who underestimate the depths.',
-        pt:'Erguendo-se dos pântanos submersos com várias cabeças e memória ainda maior, a hidra pune quem subestima as profundezas.',
-        es:'Surgiendo de pantanos sumergidos con muchas cabezas y memoria aún mayor, la hidra castiga a quienes subestiman las profundidades.'}},
-    {id:'seraphel',img:'bestiary-eth-sphinx.webp',cat:'phoenix',world:'astral',
+      desc:{en:'In forgotten waters, Xyrmora stays hidden beneath roots and sunken ruins. Its many heads watch over the depths, and few travelers manage to cross its domain.',
+        pt:'Nas águas esquecidas, Xyrmora permanece oculta sob raízes e ruínas submersas. Suas múltiplas cabeças vigiam as profundezas, e poucos viajantes conseguem atravessar seu domínio.',
+        es:'En aguas olvidadas, Xyrmora permanece oculta bajo raíces y ruinas sumergidas. Sus múltiples cabezas vigilan las profundidades, y pocos viajeros logran atravesar su dominio.'}},
+    {id:'seraphel',img:'bestiary-unlocked-seraphel.webp',cat:'phoenix',world:'fantasy',
       name:{en:'Seraphel',pt:'Seraphel',es:'Seraphel'},type:{en:'Mythic Being',pt:'Ser Mítico',es:'Ser Mítico'},
       habitat:{en:'Desert Ruins',pt:'Ruínas do Deserto',es:'Ruinas del Desierto'},
       temperament:{en:'Enigmatic and Judging',pt:'Enigmática e Julgadora',es:'Enigmática y Juzgadora'},origin:{en:'Forgotten Sands',pt:'Areias Esquecidas',es:'Arenas Olvidadas'},
-      desc:{en:'Half lion, half woman, wholly enigma — the sphinx guards forgotten ruins with riddles that have outlived empires.',
-        pt:'Metade leoa, metade mulher, inteiramente enigma — a esfinge guarda ruínas esquecidas com charadas que sobreviveram a impérios.',
-        es:'Mitad leona, mitad mujer, enteramente enigma — la esfinge guarda ruinas olvidadas con acertijos que han sobrevivido a imperios.'}},
+      desc:{en:"Among buried temples and forgotten empires, Seraphel guards knowledge that outlived the fall of ancient civilizations. She doesn't just protect treasures — she tests those who seek her secrets.",
+        pt:'Entre templos soterrados e impérios esquecidos, Seraphel guarda conhecimentos que sobreviveram à queda de antigas civilizações. Ela não protege apenas tesouros: testa aqueles que procuram seus segredos.',
+        es:'Entre templos sepultados e imperios olvidados, Seraphel guarda conocimientos que sobrevivieron a la caída de antiguas civilizaciones. Ella no solo protege tesoros: pone a prueba a quienes buscan sus secretos.'}},
     {id:'skarn',img:'bestiary-unlocked-skarn.webp',cat:'wolves',world:'fantasy',
       name:{en:'Skarn',pt:'Skarn',es:'Skarn'},type:{en:'Moon Wolf',pt:'Lobo Lunar',es:'Lobo Lunar'},
-      habitat:{en:'Snowbound Forests',pt:'Florestas Nevadas',es:'Bosques Nevados'},
-      temperament:{en:'Silent and Spectral',pt:'Silencioso e Espectral',es:'Silencioso y Espectral'},origin:{en:'The Frostlands',pt:'As Terras Geladas',es:'Las Tierras Heladas'},
+      habitat:{en:'Nocthaven, the Black Moon Castle',pt:'Nocthaven, o Castelo da Lua Negra',es:'Nocthaven, el Castillo de la Luna Negra'},
+      temperament:{en:'Silent and Spectral',pt:'Silencioso e Espectral',es:'Silencioso y Espectral'},origin:{en:"Nocthaven's Violet Shadow",pt:'A Sombra Violeta de Nocthaven',es:'La Sombra Violeta de Nocthaven'},
       desc:{en:'Seen only under the full moon, Skarn moves through snowbound forests like a living shadow, his howl said to herald change.',
         pt:'Visto apenas sob a lua cheia, Skarn se move pelas florestas nevadas como uma sombra viva — dizem que seu uivo anuncia mudanças.',
         es:'Visto solo bajo la luna llena, Skarn se mueve por los bosques nevados como una sombra viva — se dice que su aullido anuncia cambios.'}},
     {id:'elaris',img:'bestiary-unlocked-elaris.webp',cat:'spirits',world:'ethernia',
       name:{en:'Elaris',pt:'Elaris',es:'Elaris'},type:{en:'Astral Stag',pt:'Cervo Astral',es:'Ciervo Astral'},
-      habitat:{en:'Ancient Groves',pt:'Bosques Ancestrais',es:'Bosques Ancestrales'},
-      temperament:{en:'Serene and Wise',pt:'Serena e Sábia',es:'Serena y Sabia'},origin:{en:'The Starlit Grove',pt:'O Bosque Estrelado',es:'El Bosque Estrellado'},
+      habitat:{en:'Sylvarith, the Worldtree',pt:'Sylvarith, a Árvore do Mundo',es:'Sylvarith, el Árbol del Mundo'},
+      temperament:{en:'Serene and Wise',pt:'Serena e Sábia',es:'Serena y Sabia'},origin:{en:"Sylvarith's Roots",pt:'As Raízes de Sylvarith',es:'Las Raíces de Sylvarith'},
       desc:{en:'Crowned with antlers of living starlight, Elaris walks ancient groves at dusk, a silent keeper of old secrets.',
         pt:'Coroado com galhada de luz estelar viva, Elaris caminha pelos bosques ancestrais ao entardecer, guardião silencioso de segredos antigos.',
         es:'Coronado con astas de luz estelar viva, Elaris camina por los bosques ancestrales al atardecer, guardián silencioso de secretos antiguos.'}},
     {id:'sylvara',img:'bestiary-unlocked-sylvara.webp',cat:'fae',world:'fantasy',
       name:{en:'Sylvara',pt:'Sylvara',es:'Sylvara'},type:{en:'Violet Fairy',pt:'Fada Violeta',es:'Hada Violeta'},
-      habitat:{en:'Moonlit Gardens',pt:'Jardins Enluarados',es:'Jardines Iluminados por la Luna'},
-      temperament:{en:'Ethereal and Playful',pt:'Etérea e Brincalhona',es:'Etérea y Juguetona'},origin:{en:'The Violet Bloom',pt:'A Floração Violeta',es:'La Floración Violeta'},
+      habitat:{en:'Eldermere, the Root Sanctuary',pt:'Eldermere, o Santuário das Raízes',es:'Eldermere, el Santuario de las Raíces'},
+      temperament:{en:'Ethereal and Playful',pt:'Etérea e Brincalhona',es:'Etérea y Juguetona'},origin:{en:'The Oldest Groves of Fantasy',pt:'Os Bosques Mais Antigos de Fantasy',es:'Los Bosques Más Antiguos de Fantasy'},
       desc:{en:'Leaving a trail of violet dust wherever she drifts, Sylvara tends the moonlit gardens between waking and dream.',
         pt:'Deixando um rastro de poeira violeta por onde passa, Sylvara cuida dos jardins enluarados entre a vigília e o sonho.',
         es:'Dejando un rastro de polvo violeta por donde pasa, Sylvara cuida los jardines iluminados por la luna entre la vigilia y el sueño.'}},
     {id:'ancient-leviathan',img:'bestiary-unlocked-leviathan.webp',cat:'serpents',world:'astral',
       name:{en:'Ancient Leviathan',pt:'Ancient Leviathan',es:'Ancient Leviathan'},type:{en:'Ancient Leviathan',pt:'Ancient Leviathan',es:'Ancient Leviathan'},
-      habitat:{en:'The Astral Sea',pt:'O Mar Astral',es:'El Mar Astral'},
+      habitat:{en:'The Astral Crossing',pt:'A Travessia Astral',es:'El Cruce Astral'},
       temperament:{en:'Ancient and Unfathomable',pt:'Ancestral e Insondável',es:'Ancestral e Insondable'},origin:{en:'Before the First Tide',pt:'Antes da Primeira Maré',es:'Antes de la Primera Marea'},
       desc:{en:'Older than every crown in Ethernia, the Leviathan swims eternal through the Astral Sea — and when it rises, the stars themselves seem to dim before it.',
         pt:'Mais antigo que qualquer coroa em Ethernia, o Leviatã nada eterno pelo Mar Astral — e quando emerge, as próprias estrelas parecem escurecer diante dele.',
@@ -772,6 +766,7 @@ function closeMenu(){document.getElementById('mobileMenu').classList.remove('ope
       <div class="bup-detail-img"><img src="${c.img}" alt="${c.name[l]}"></div>
       <div class="bup-detail-divider"></div>
       <p class="bup-detail-desc">${c.desc[l]}</p>
+      <div class="bup-detail-stat"><svg class="bup-detail-stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 4 6 4 9s-1.5 6.3-4 9c-2.5-2.7-4-6-4-9s1.5-6.3 4-9z"/></svg><span><b>${u.world}:</b> ${u.worlds[c.world]}</span></div>
       <div class="bup-detail-stat"><img src="bestiary-icon-habitat.webp?v=2" alt=""><span><b>${u.habitat}:</b> ${c.habitat[l]}</span></div>
       <div class="bup-detail-stat"><img src="bestiary-icon-temperament.webp" alt=""><span><b>${u.temperament}:</b> ${c.temperament[l]}</span></div>
       <div class="bup-detail-stat"><img src="bestiary-icon-origin.webp" alt=""><span><b>${u.origin}:</b> ${c.origin[l]}</span></div>

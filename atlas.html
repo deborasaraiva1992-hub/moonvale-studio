@@ -2,6 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<meta name="google" content="notranslate">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#050816">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Moonvale Atlas — Cartography of Worlds</title>
 <meta name="description" content="Explore the interactive atlas of Moonvale — map the realms of Ethernia and Fantasy.">
@@ -43,7 +47,8 @@ nav{
   border-bottom:1px solid rgba(216,192,138,.08);z-index:1000;
 }
 .nav-inner{max-width:1400px;margin:auto;display:flex;justify-content:space-between;align-items:center;}
-.logo-nav{font-family:'Cinzel',serif;font-size:1.2rem;letter-spacing:5px;color:var(--gold);text-decoration:none;}
+.logo-nav{font-family:'Cinzel',serif;font-size:1.2rem;letter-spacing:5px;color:var(--gold);text-decoration:none;display:flex;align-items:center;gap:8px;}
+.logo-nav img{height:1.4em;width:auto;display:block;}
 .nav-links{display:flex;gap:26px;align-items:center;list-style:none;}
 .nav-links a{text-decoration:none;color:var(--text);font-family:'Cinzel',serif;font-size:.7rem;letter-spacing:2px;transition:color .25s;}
 .nav-links a:hover{color:var(--gold);}
@@ -197,7 +202,7 @@ footer::before{opacity:.08;animation-duration:24s;}
    trimmed to the exact set the approved reference mockup shows (eyebrow,
    pretitle, title, rule, subtitle, CTA) — no body paragraph, no scroll
    cue — so it fits the image's own height without overflowing it. */
-.hero{position:relative;min-height:auto;padding-top:calc(72px + env(safe-area-inset-top));overflow:hidden;isolation:isolate;}
+.hero{position:relative;min-height:auto;padding-top:calc(69px + env(safe-area-inset-top));overflow:hidden;isolation:isolate;}
 .hero__image{position:relative;width:100%;z-index:0;overflow:hidden;}
 .hero__image img{width:100%;height:auto;display:block;object-fit:contain;filter:saturate(1.05) contrast(1.02);}
 .hero__image::before{content:'';position:absolute;inset:0;z-index:1;background:radial-gradient(ellipse 30% 34% at 50% 46%,rgba(5,8,22,.9) 0%,rgba(5,8,22,.65) 45%,rgba(5,8,22,.25) 70%,transparent 90%),linear-gradient(180deg,transparent 82%,rgba(5,8,22,.55) 92%,rgba(5,8,22,1) 100%);}
@@ -313,7 +318,7 @@ footer::before{opacity:.08;animation-duration:24s;}
 /* BEACON */
 .beacon-ring{fill:none;stroke:#d8c08a;stroke-width:1;animation:beaconP 2.5s ease-in-out infinite;}
 @keyframes beaconP{0%,100%{r:18;opacity:.5}50%{r:28;opacity:.08}}
-.beacon-text{font-family:'Cinzel',serif;font-size:10px;fill:rgba(216,192,138,.6);letter-spacing:1.5px;text-anchor:middle;}
+.beacon-text{font-family:'Cinzel',serif;font-size:10px;fill:#f5d97f;letter-spacing:1.5px;text-anchor:middle;paint-order:stroke;stroke:rgba(5,8,22,.9);stroke-width:4px;stroke-linejoin:round;filter:drop-shadow(0 1px 3px rgba(0,0,0,.9));}
 
 /* ZOOM */
 .zoom-controls{position:absolute;bottom:14px;right:14px;z-index:10;display:flex;flex-direction:column;gap:4px;}
@@ -510,63 +515,30 @@ footer::before{opacity:.08;animation-duration:24s;}
 
 
 
-/* page transition with logo */
-.page-transition{position:fixed;inset:0;background:#050816;z-index:9997;opacity:1;pointer-events:auto;transition:opacity .9s ease;display:flex;align-items:center;justify-content:center;overflow:hidden;}
-.page-transition.hide{opacity:0;pointer-events:none;}
-.pt-bg{position:absolute;inset:0;z-index:0;background:url('moonvale-intro-starfield.webp') center/cover no-repeat;animation:ptBgZoom 9s ease-in-out infinite alternate;will-change:transform;}
-@media(max-width:700px){.pt-bg{background-image:url('moonvale-intro-starfield-mobile.webp');}}
-@keyframes ptBgZoom{0%{transform:scale(1);}100%{transform:scale(1.07);}}
-.pt-rays{position:absolute;inset:-20%;z-index:1;pointer-events:none;opacity:0;mix-blend-mode:screen;will-change:transform;transition:opacity 1s ease;background:conic-gradient(from 0deg at 50% 45%,transparent 0deg,rgba(245,217,127,.07) 5deg,transparent 11deg,transparent 52deg,rgba(245,217,127,.06) 57deg,transparent 63deg,transparent 104deg,rgba(245,217,127,.07) 109deg,transparent 115deg,transparent 156deg,rgba(245,217,127,.06) 161deg,transparent 167deg,transparent 208deg,rgba(245,217,127,.07) 213deg,transparent 219deg,transparent 260deg,rgba(245,217,127,.06) 265deg,transparent 271deg,transparent 312deg,rgba(245,217,127,.07) 317deg,transparent 323deg,transparent 360deg);animation:ptRaysSpin 36s linear infinite;}
-.page-transition.ready .pt-rays{opacity:.55;}
-@keyframes ptRaysSpin{to{transform:rotate(360deg);}}
-.pt-embers{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden;opacity:0;transition:opacity 1s ease;}
-.page-transition.ready .pt-embers{opacity:1;}
-.pt-embers span{position:absolute;bottom:-4%;width:3px;height:3px;border-radius:50%;background:var(--gold-hi);box-shadow:0 0 6px 1px rgba(245,217,127,.75);opacity:0;animation:ptEmberRise 6.5s ease-in infinite;}
-.pt-embers span:nth-child(1){left:6%;animation-delay:.1s;animation-duration:6.8s;}
-.pt-embers span:nth-child(2){left:14%;animation-delay:1.4s;animation-duration:5.6s;}
-.pt-embers span:nth-child(3){left:22%;animation-delay:2.6s;animation-duration:7.2s;}
-.pt-embers span:nth-child(4){left:31%;animation-delay:.6s;animation-duration:6.1s;}
-.pt-embers span:nth-child(5){left:39%;animation-delay:3.1s;animation-duration:5.9s;}
-.pt-embers span:nth-child(6){left:47%;animation-delay:1.9s;animation-duration:6.6s;}
-.pt-embers span:nth-child(7){left:55%;animation-delay:.3s;animation-duration:7.4s;}
-.pt-embers span:nth-child(8){left:63%;animation-delay:2.2s;animation-duration:5.7s;}
-.pt-embers span:nth-child(9){left:71%;animation-delay:3.6s;animation-duration:6.3s;}
-.pt-embers span:nth-child(10){left:78%;animation-delay:1.1s;animation-duration:7.0s;}
-.pt-embers span:nth-child(11){left:85%;animation-delay:2.9s;animation-duration:5.5s;}
-.pt-embers span:nth-child(12){left:92%;animation-delay:.9s;animation-duration:6.9s;}
-.pt-embers span:nth-child(13){left:11%;animation-delay:4.1s;animation-duration:6.4s;}
-.pt-embers span:nth-child(14){left:67%;animation-delay:4.4s;animation-duration:5.8s;}
-@keyframes ptEmberRise{0%{transform:translateY(0) scale(.6);opacity:0;}10%{opacity:.9;}82%{opacity:.35;}100%{transform:translateY(-110vh) scale(1.15);opacity:0;}}
-.pt-inner{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;opacity:0;transition:opacity .7s ease;}
-.page-transition.ready .pt-inner{opacity:1;}
-.pt-inner::before{content:'';position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);width:min(620px,92vw);height:min(460px,60vh);background:radial-gradient(ellipse,rgba(245,217,127,.16) 0%,rgba(245,217,127,.07) 40%,transparent 72%);pointer-events:none;z-index:-1;animation:ptGlowPulse 3.4s ease-in-out infinite;}
-@keyframes ptGlowPulse{0%,100%{opacity:.75;}50%{opacity:1;}}
-.pt-crest{width:clamp(150px,19vw,260px);height:auto;display:block;margin:0 auto 26px;opacity:.95;transform:scale(1);transition:opacity .6s ease,transform .6s ease;animation:ptCrestBreathe 3.2s ease-in-out infinite;}
-.page-transition.hide .pt-crest{opacity:0;transform:scale(.82);}
-@keyframes ptCrestBreathe{0%,100%{filter:drop-shadow(0 0 22px rgba(245,217,127,.34));}50%{filter:drop-shadow(0 0 40px rgba(245,217,127,.6));}}
-.pt-logo{position:relative;font-family:'Cinzel',serif;font-size:clamp(2rem,4.2vw,3.2rem);letter-spacing:9px;opacity:1;transition:opacity .5s ease;background:linear-gradient(100deg,var(--gold) 42%,#fff8e0 50%,var(--gold) 58%);background-size:260% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:ptLogoShine 3.2s ease-in-out .4s infinite;}
-.page-transition.hide .pt-logo{opacity:0;}
-@keyframes ptLogoShine{0%{background-position:180% 0;}45%,100%{background-position:-80% 0;}}
-.pt-line{display:block;width:160px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:24px auto 0;transition:width .5s ease;}
-.page-transition.hide .pt-line{width:0;}
-@media(prefers-reduced-motion:reduce){.pt-bg,.pt-rays,.pt-embers span,.pt-inner::before,.pt-crest,.pt-logo{animation:none!important;}}
+
+/* MOONVALE LOADER */
+#mvLoader{position:fixed;inset:0;z-index:9999;background:#050816;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .5s ease;}
+#mvLoader.hide{opacity:0;pointer-events:none;}
+#mvLoader img{width:min(110px,22vw);height:auto;filter:drop-shadow(0 0 24px rgba(216,192,138,.45));}
+#mvLoader span{font-family:'Cinzel',serif;letter-spacing:7px;font-size:1.5rem;color:#f5d97f;margin-top:18px;}
+@media(min-width:701px){#mvLoader img{width:clamp(110px,10vw,200px);}#mvLoader span{font-size:clamp(1.5rem,2.6vw,2.6rem);margin-top:24px;}}
 </style>
 </head>
 <body>
-<!-- PAGE TRANSITION WITH LOGO -->
-<div class="page-transition" id="pageTransition">
-  <div class="pt-bg"></div>
-  <div class="pt-rays"></div>
-  <div class="pt-embers">
-    <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
-    <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
-  </div>
-  <div class="pt-inner">
-    <img class="pt-crest" src="moonvale-intro-crest.webp" alt="" loading="lazy">
-    <span class="pt-logo">MOONVALE</span>
-    <span class="pt-line"></span>
-  </div>
-</div>
+<div id="mvLoader"><img src="splash-moon.gif" alt=""><span>MOONVALE</span></div>
+<script>
+(function(){
+  var el=document.getElementById('mvLoader');
+  var start=Date.now();
+  window.addEventListener('load',function(){
+    var wait=Math.max(0,450-(Date.now()-start));
+    setTimeout(function(){
+      el.classList.add('hide');
+      setTimeout(function(){el.remove();},500);
+    },wait);
+  });
+})();
+</script>
 
 
 <div id="musicPlayer" onclick="toggleMusic()">
@@ -580,7 +552,7 @@ footer::before{opacity:.08;animation-duration:24s;}
 <!-- NAV -->
 <nav>
   <div class="nav-inner">
-    <a href="index.html" class="logo-nav">MOONVALE</a>
+    <a href="index.html" class="logo-nav"><img src="logo-icon.png" alt="">MOONVALE</a>
     <ul class="nav-links">
       <li><a href="index.html" data-i18n="nav.home">Home</a></li>
       <li><a href="ethernia.html" data-i18n="nav.ethernia">Ethernia</a></li>
@@ -1119,15 +1091,15 @@ function closeMenu(){document.getElementById('mobileMenu').classList.remove('ope
 
 /* ── REGION DATA ── */
 const REGIONS={
-  'lumindor':        {name:'Lumindor',        sub:'The Celestial Capital of Ethernia',       desc:'A city forged in starlight where ancient towers rise above the rivers of eternal dawn. The golden spires of Lumindor have guided every traveller home since the First Age.',    realm:'ethernia',img:'region-lumindor.webp',       url:'lumindor.html',       routes:['rt-lum-ely','rt-syl-lum']},
+  'lumindor':        {name:'Lumindor',        sub:'The Golden Capital',       desc:'A city forged in starlight where ancient towers rise above the rivers of eternal dawn. The golden spires of Lumindor have guided every traveller home since the First Age.',    realm:'ethernia',img:'region-lumindor.webp',       url:'lumindor.html',       routes:['rt-lum-ely','rt-syl-lum']},
   'sylvarith':       {name:'Sylvarith',        sub:'The Worldtree of Sylvarith',              desc:'At the edge of Ethernia, a forest older than memory breathes with emerald light. The roots of Sylvarith run deeper than any map has ever dared to mark.',                       realm:'ethernia',img:'region-sylvarith.webp',      url:'sylvarith.html',      routes:['rt-syl-lum']},
   'aurelith-veil':   {name:'Aurelith Veil',    sub:'Celestial Observatory of the High Peaks', desc:'Above the snowline where the air runs thin and cold, the Veil Observatory watches stars that move against the current of time.',                                                realm:'ethernia',img:'region-aurelith-veil.webp',  url:'aurelith-veil.html',  routes:[]},
   'elarion-vale':    {name:'Elarion Vale',     sub:'The Eternal Gardens',                     desc:'Where flowers bloom in winter and rivers hum with an old half-forgotten song. The Vale has never known drought, nor darkness, nor the silence of an empty sky.',                 realm:'ethernia',img:'region-elarion-vale.webp',   url:'elarion-vale.html',   routes:[]},
   'elynthara':       {name:'Elynthara',        sub:'Lighthouse of Elynthara',                 desc:'A coastal realm where dawn breaks twice — once over the sea and once inside the crystal lighthouse whose beam once reached the farthest star.',                                   realm:'ethernia',img:'region-elynthara.webp',      url:'elynthara.html',      routes:['rt-lum-ely']},
   'drakenfell':      {name:'Drakenfell',       sub:'The Ashen Fortress',                      desc:'A volcanic citadel wreathed in ember and smoke. Its lords forge weapons from cooled lava and keep the mountain paths closed to all but the sworn.',                              realm:'fantasy', img:'region-drakenfell.webp',      url:'drakenfell.html',     routes:['rt-dra-vel']},
-  'nocthaven':       {name:'Nocthaven',        sub:'Black Moon Castle',                       desc:'No moon shines over Nocthaven — it absorbs every light and returns it as violet shadow. The castle keeps its own calendar, and its own silence.',                                realm:'fantasy', img:'region-nocthaven.webp',       url:'nocthaven.html',      routes:['rt-noc-bla']},
+  'nocthaven':       {name:'Nocthaven',        sub:'The Shadow Capital',                       desc:'No moon shines over Nocthaven — it absorbs every light and returns it as violet shadow. The castle keeps its own calendar, and its own silence.',                                realm:'fantasy', img:'region-nocthaven.webp',       url:'nocthaven.html',      routes:['rt-noc-bla']},
   'eldermere':       {name:'Eldermere',        sub:'Root Sanctuary',                          desc:'The oldest forest in the known realms. Trees here grow sideways, root-first, as if the earth itself is turning away from the sky.',                                              realm:'fantasy', img:'region-eldermere.webp',       url:'eldermere.html',      routes:['rt-eld-vel']},
-  'velmorra':        {name:'Velmorra',         sub:'Arcane Observatory',                      desc:'Built atop a ley-line nexus, Velmorra hums with contained magic. Its towers are filled with instruments no one fully understands, calibrated by hands long dust.',               realm:'fantasy', img:'region-velmorra.webp',        url:'velmorra.html',       routes:['rt-dra-vel','rt-eld-vel']},
+  'velmorra':        {name:'Velmorra',         sub:'The Grand Arcane Library',                desc:'Built atop a ley-line nexus, Velmorra holds the greatest collection of arcane knowledge in all of Fantasy. Its endless shelves and spiraling towers guard wisdom older than the kingdoms themselves.',               realm:'fantasy', img:'region-velmorra.webp',        url:'lore-library.html',       routes:['rt-dra-vel','rt-eld-vel']},
   'blacktide-harbor':{name:'Blacktide Harbor',sub:'Tidewatch Lighthouse',                    desc:'Where black ships dock at midnight and carry cargo that casts no shadow. The lighthouse keeper has watched every vessel but recorded none.',                                       realm:'fantasy', img:'region-blacktide-harbor.webp',url:'blacktide-harbor.html', routes:['rt-noc-bla']},
   'leviathan':        {name:'The Ancient Leviathan',sub:'It stirs only when the stars misalign.',           desc:'Older than every crown in Ethernia, the Leviathan swims eternal through the Astral Sea — and when it rises, sailors say the stars themselves dim before it.', realm:'astral', img:'region-leviathan.webp',     url:'lore-library.html',   routes:[]},
   'saltscar':         {name:'Saltscar',sub:'A lawless port carved from salt and shipwrecks — loyal to no crown.', desc:'Built from the bones of a thousand wrecked ships, Saltscar answers to whichever captain holds the harbor that week — and no debt here goes uncollected.', realm:'astral', img:'region-saltscar.webp',        url:'lore-library.html',   routes:[]},
@@ -1140,15 +1112,15 @@ let selectedKey=null, selectedIdx=0;
 
 const REGION_I18N={
   pt:{
-    'lumindor':{sub:'A Capital Celestial de Ethernia',desc:'Uma cidade forjada à luz das estrelas, onde torres milenares se erguem sobre os rios do amanhecer eterno. As torres douradas de Lumindor guiam todo viajante de volta a casa desde a Primeira Era.'},
+    'lumindor':{sub:'A Capital Dourada',desc:'Uma cidade forjada à luz das estrelas, onde torres milenares se erguem sobre os rios do amanhecer eterno. As torres douradas de Lumindor guiam todo viajante de volta a casa desde a Primeira Era.'},
     'sylvarith':{sub:'A Árvore-Mundo de Sylvarith',desc:'Na fronteira de Ethernia, uma floresta mais antiga que a memória respira com uma luz esmeralda. As raízes de Sylvarith mergulham mais fundo do que qualquer mapa jamais ousou registrar.'},
     'aurelith-veil':{sub:'Observatório Celestial dos Altos Picos',desc:'Acima da linha das neves, onde o ar se torna rarefeito e gelado, o Observatório do Véu vigia estrelas que se movem contra a corrente do tempo.'},
     'elarion-vale':{sub:'Os Jardins Eternos',desc:'Onde as flores desabrocham no inverno e os rios sussurram uma canção antiga e quase esquecida. O Vale nunca conheceu a seca, nem a escuridão, nem o silêncio de um céu vazio.'},
     'elynthara':{sub:'Farol de Elynthara',desc:'Um reino costeiro onde o amanhecer nasce duas vezes — uma sobre o mar, outra dentro do farol de cristal, cujo facho já alcançou a estrela mais distante.'},
     'drakenfell':{sub:'A Fortaleza de Cinzas',desc:'Uma cidadela vulcânica envolta em brasas e fumaça. Seus senhores forjam armas a partir da lava solidificada e mantêm os caminhos da montanha fechados a todos, exceto aos juramentados.'},
-    'nocthaven':{sub:'Castelo da Lua Negra',desc:'Nenhuma lua brilha sobre Nocthaven — ela absorve toda a luz e a devolve como sombra violeta. O castelo guarda o seu próprio calendário, e o seu próprio silêncio.'},
+    'nocthaven':{sub:'A Capital das Sombras',desc:'Nenhuma lua brilha sobre Nocthaven — ela absorve toda a luz e a devolve como sombra violeta. O castelo guarda o seu próprio calendário, e o seu próprio silêncio.'},
     'eldermere':{sub:'Santuário das Raízes',desc:'A floresta mais antiga entre os reinos conhecidos. Aqui, as árvores crescem de lado, raiz primeiro, como se a própria terra se afastasse do céu.'},
-    'velmorra':{sub:'Observatório Arcano',desc:'Erguida sobre um nexo de linhas de poder, Velmorra vibra com magia contida. Suas torres estão repletas de instrumentos que ninguém compreende por completo, calibrados por mãos há muito reduzidas a pó.'},
+    'velmorra':{sub:'A Grande Biblioteca Arcana',desc:'Erguida sobre um nexo de linhas de poder, Velmorra guarda a maior coleção de conhecimento arcano de toda a Fantasy. Suas prateleiras infinitas e torres em espiral protegem uma sabedoria mais antiga que os próprios reinos.'},
     'blacktide-harbor':{sub:'Farol da Vigia das Marés',desc:'Onde navios negros atracam à meia-noite, carregando cargas que não projetam sombra. O guardião do farol já viu passar cada embarcação, mas nunca registrou nenhuma.'},
     'leviathan':{name:'O Leviatã Ancestral',sub:'Só desperta quando as estrelas se desalinham.',desc:'Mais antigo que qualquer coroa em Ethernia, o Leviatã nada eternamente pelo Mar Astral — e quando emerge, dizem os marinheiros, até as próprias estrelas se apagam diante dele.'},
     'saltscar':{sub:'Um porto sem lei, talhado em sal e destroços de naufrágios — leal a nenhuma coroa.',desc:'Erguida sobre os ossos de mil navios naufragados, Saltscar obedece a qualquer capitão que domine o porto naquela semana — e nenhuma dívida aqui fica sem ser cobrada.'},
@@ -1157,15 +1129,15 @@ const REGION_I18N={
     'forsaken-reliquary':{name:'O Relicário Abandonado',sub:'Uma ruína sem origem. Um propósito que ninguém recorda.',desc:'Nenhum registro diz quem ergueu estas torres ou o que elas um dia guardaram — apenas que algo pequeno e frio ainda brilha entre as pedras, e toda alma que foi reivindicá-lo escolheu, no fim, deixá-lo onde estava.'}
   },
   es:{
-    'lumindor':{sub:'La Capital Celestial de Ethernia',desc:'Una ciudad forjada en luz estelar, donde antiguas torres se alzan sobre los ríos del amanecer eterno. Las agujas doradas de Lumindor han guiado a cada viajero de vuelta a casa desde la Primera Era.'},
+    'lumindor':{sub:'La Capital Dorada',desc:'Una ciudad forjada en luz estelar, donde antiguas torres se alzan sobre los ríos del amanecer eterno. Las agujas doradas de Lumindor han guiado a cada viajero de vuelta a casa desde la Primera Era.'},
     'sylvarith':{sub:'El Árbol del Mundo de Sylvarith',desc:'En el límite de Ethernia, un bosque más antiguo que la memoria respira con una luz esmeralda. Las raíces de Sylvarith se hunden más profundo de lo que ningún mapa se ha atrevido jamás a marcar.'},
     'aurelith-veil':{sub:'Observatorio Celestial de las Altas Cumbres',desc:'Por encima de la línea de nieve, donde el aire se vuelve frío y escaso, el Observatorio del Velo vigila estrellas que se mueven contra la corriente del tiempo.'},
     'elarion-vale':{sub:'Los Jardines Eternos',desc:'Donde las flores florecen en invierno y los ríos susurran una canción antigua y casi olvidada. El Valle nunca ha conocido la sequía, ni la oscuridad, ni el silencio de un cielo vacío.'},
     'elynthara':{sub:'Faro de Elynthara',desc:'Un reino costero donde el amanecer nace dos veces — una sobre el mar, otra dentro del faro de cristal, cuyo haz alguna vez alcanzó la estrella más lejana.'},
     'drakenfell':{sub:'La Fortaleza de Cenizas',desc:'Una ciudadela volcánica envuelta en brasas y humo. Sus señores forjan armas a partir de lava solidificada y mantienen los senderos de la montaña cerrados a todos, salvo a los juramentados.'},
-    'nocthaven':{sub:'Castillo de la Luna Negra',desc:'Ninguna luna brilla sobre Nocthaven — absorbe toda la luz y la devuelve como sombra violeta. El castillo guarda su propio calendario, y su propio silencio.'},
+    'nocthaven':{sub:'La Capital de las Sombras',desc:'Ninguna luna brilla sobre Nocthaven — absorbe toda la luz y la devuelve como sombra violeta. El castillo guarda su propio calendario, y su propio silencio.'},
     'eldermere':{sub:'Santuario de las Raíces',desc:'El bosque más antiguo entre los reinos conocidos. Aquí los árboles crecen de lado, raíz primero, como si la propia tierra se alejara del cielo.'},
-    'velmorra':{sub:'Observatorio Arcano',desc:'Construida sobre un nexo de líneas ley, Velmorra vibra con magia contenida. Sus torres están repletas de instrumentos que nadie comprende del todo, calibrados por manos hace mucho convertidas en polvo.'},
+    'velmorra':{sub:'La Gran Biblioteca Arcana',desc:'Erguida sobre un nexo de líneas ley, Velmorra guarda la mayor colección de conocimiento arcano de toda Fantasy. Sus estanterías infinitas y torres en espiral protegen una sabiduría más antigua que los propios reinos.'},
     'blacktide-harbor':{sub:'Faro del Vigía de las Mareas',desc:'Donde barcos negros atracan a medianoche, cargando mercancías que no proyectan sombra. El guardián del faro ha visto pasar cada embarcación, pero jamás ha registrado ninguna.'},
     'leviathan':{name:'El Leviatán Ancestral',sub:'Solo despierta cuando las estrellas se desalinean.',desc:'Más antiguo que cualquier corona de Ethernia, el Leviatán nada eternamente por el Mar Astral — y cuando emerge, dicen los marineros, hasta las propias estrellas se apagan ante él.'},
     'saltscar':{sub:'Un puerto sin ley, tallado en sal y restos de naufragios — leal a ninguna corona.',desc:'Construida sobre los huesos de mil barcos naufragados, Saltscar obedece a cualquier capitán que controle el puerto esa semana — y ninguna deuda aquí queda sin cobrar.'},
@@ -1569,53 +1541,5 @@ document.head.appendChild(routeStyle);
 })();
 </script>
 <script src="moonvale-music.js"></script>
-<script>
-// ── PAGE TRANSITION WITH LOGO ──
-(function(){
-  const pt=document.getElementById('pageTransition');
-  const crest=pt.querySelector('.pt-crest');
-  let skipIntro=false;
-  try{skipIntro=sessionStorage.getItem('moonvale.ptSkipIntro')==='1';}catch(e){}
-  try{
-    const navEntries=performance.getEntriesByType('navigation');
-    const navType=navEntries.length?navEntries[0].type:(performance.navigation&&performance.navigation.type===2?'back_forward':'');
-    if(navType==='back_forward')skipIntro=true;
-  }catch(e){}
-  if(skipIntro){
-    try{sessionStorage.removeItem('moonvale.ptSkipIntro');}catch(e){}
-    pt.classList.add('ready');
-  }else{
-    function markReady(){pt.classList.add('ready');}
-    if(crest.complete)markReady();
-    else{crest.addEventListener('load',markReady);crest.addEventListener('error',markReady);}
-  }
-  const currentPage=location.pathname.split('/').pop()||'index.html';
-  document.querySelectorAll('a[href]').forEach(a=>{
-    const href=a.getAttribute('href');
-    if(!href||href.startsWith('#')||href.startsWith('http'))return;
-    const targetPage=href.split('#')[0].split('?')[0];
-    if(targetPage===currentPage){
-      a.addEventListener('click',e=>{
-        e.preventDefault();
-        window.scrollTo({top:0,behavior:'smooth'});
-      });
-      return;
-    }
-    a.addEventListener('click',e=>{
-      e.preventDefault();
-      pt.classList.remove('hide');if(window.MoonvaleMusic)window.MoonvaleMusic.beforeNav();
-      try{sessionStorage.setItem('moonvale.ptSkipIntro','1');}catch(err){}
-      setTimeout(()=>{window.location.href=href;},1400);
-    });
-  });
-  if(skipIntro){pt.classList.add('hide');}else{setTimeout(()=>{pt.classList.add('hide');},2800);}
-  window.addEventListener('pageshow',e=>{
-    if(e.persisted){
-      pt.classList.add('ready');
-      pt.classList.add('hide');
-    }
-  });
-})();
-</script>
 </body>
 </html>

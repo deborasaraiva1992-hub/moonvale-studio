@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="google" content="notranslate">
+<link rel="icon" href="favicon.ico">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#050816">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Page Not Found — Moonvale Studio</title>
+<meta name="description" content="This place does not exist on the map of Moonvale — yet.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --bg:#050816;--gold:#d8c08a;--gold-hi:#f5d97f;--text:#f5f1e8;
+  --dim:rgba(245,241,232,0.65);--border:rgba(216,192,138,0.22);
+}
+body{background:var(--bg);color:var(--text);font-family:'Cormorant Garamond',serif;line-height:1.7;overflow-x:hidden;min-height:100vh;display:flex;flex-direction:column;}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;width:100%;padding:16px 48px;padding-top:calc(16px + env(safe-area-inset-top));background:rgba(5,8,22,.85);backdrop-filter:blur(14px);border-bottom:1px solid rgba(216,192,138,.08);z-index:1000;}
+.nav-inner{max-width:1400px;margin:auto;display:flex;justify-content:space-between;align-items:center;}
+.logo-nav{font-family:'Cinzel',serif;font-size:1.2rem;letter-spacing:5px;color:var(--gold);text-decoration:none;display:flex;align-items:center;gap:8px;}
+.logo-nav img{height:1.4em;width:auto;display:block;}
+.nav-links{display:flex;gap:26px;align-items:center;list-style:none;}
+.nav-links a{text-decoration:none;color:var(--text);font-family:'Cinzel',serif;font-size:.7rem;letter-spacing:2px;transition:color .25s;}
+.nav-links a:hover{color:var(--gold);}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px;}
+.hamburger span{width:24px;height:1.5px;background:var(--gold);}
+.mobile-menu{display:none;position:fixed;inset:0;z-index:1001;background:rgba(5,8,22,.97);flex-direction:column;align-items:center;justify-content:center;gap:28px;padding-top:env(safe-area-inset-top);}
+.mobile-menu.open{display:flex;}
+.mobile-menu a{font-family:'Cinzel',serif;font-size:1.2rem;letter-spacing:4px;text-decoration:none;color:var(--text);transition:color .25s;}
+.mobile-menu a:hover{color:var(--gold);}
+.mobile-close{position:absolute;top:calc(24px + env(safe-area-inset-top));right:24px;background:none;border:0;color:var(--gold);font-size:1.4rem;cursor:pointer;}
+@media(max-width:900px){nav{padding:14px 24px;padding-top:calc(14px + env(safe-area-inset-top));}.nav-links{display:none;}.hamburger{display:flex;}}
+@media(max-width:600px){nav{padding:12px 18px;padding-top:calc(12px + env(safe-area-inset-top));}.logo-nav{font-size:1rem;}}
+
+/* 404 */
+.notfound{
+  flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:140px 24px 80px;position:relative;isolation:isolate;overflow:hidden;
+}
+.notfound-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;}
+.notfound-ship-wrap{position:absolute;left:21%;top:64%;width:min(280px,24vw);transform:translate(-50%,-50%);z-index:-1;animation:shipCross 48s linear infinite;}
+.notfound-ship{
+  width:100%;height:auto;display:block;
+  filter:drop-shadow(0 20px 40px rgba(0,0,0,.5));
+  animation:shipBob 6s ease-in-out infinite;
+}
+@keyframes shipCross{
+  0%{transform:translate(-50%,-50%) translateX(0);opacity:1;}
+  90%{transform:translate(-50%,-50%) translateX(95vw);opacity:1;}
+  96%{transform:translate(-50%,-50%) translateX(103vw);opacity:0;}
+  97%{transform:translate(-50%,-50%) translateX(0);opacity:0;}
+  100%{transform:translate(-50%,-50%) translateX(0);opacity:1;}
+}
+@keyframes shipBob{
+  0%{transform:translateY(0) rotate(-1deg);}
+  50%{transform:translateY(-10px) rotate(1.5deg);}
+  100%{transform:translateY(0) rotate(-1deg);}
+}
+.notfound-glyph{font-family:'Cinzel',serif;font-size:clamp(4.5rem,14vw,8.5rem);font-weight:400;line-height:1;letter-spacing:6px;
+  background:linear-gradient(120deg,#a8895a 0%,var(--gold) 25%,var(--gold-hi) 50%,var(--gold) 75%,#a8895a 100%);
+  background-size:220% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  animation:titleShimmer 8s ease-in-out infinite;margin-bottom:18px;
+  filter:drop-shadow(0 4px 18px rgba(0,0,0,.8));}
+@keyframes titleShimmer{0%{background-position:0% center;}100%{background-position:160% center;}}
+.notfound-title{font-family:'Cinzel',serif;font-size:clamp(1.1rem,2.4vw,1.5rem);letter-spacing:4px;color:var(--text);margin-bottom:16px;text-transform:uppercase;text-shadow:0 2px 10px rgba(0,0,0,.9),0 0 24px rgba(0,0,0,.8);}
+.notfound-text{font-size:clamp(1rem,1.6vw,1.2rem);color:var(--dim);font-style:italic;max-width:520px;margin:0 auto 38px;text-shadow:0 2px 10px rgba(0,0,0,.9),0 0 20px rgba(0,0,0,.85);}
+.notfound-actions{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;}
+.notfound-btn{font-family:'Cinzel',serif;font-size:.72rem;letter-spacing:2.5px;padding:14px 32px;border-radius:3px;text-decoration:none;transition:all .3s;}
+.notfound-btn.primary{background:linear-gradient(120deg,var(--gold),var(--gold-hi));color:#1a1206;}
+.notfound-btn.primary:hover{box-shadow:0 0 24px rgba(216,192,138,.35);transform:translateY(-2px);}
+.notfound-btn.ghost{border:1px solid rgba(216,192,138,.4);color:var(--gold);background:rgba(5,8,22,.3);backdrop-filter:blur(4px);}
+.notfound-btn.ghost:hover{background:rgba(216,192,138,.12);border-color:var(--gold);}
+@media(max-width:700px){.notfound-ship-wrap{width:min(200px,54vw);top:27%;left:68%;}}
+
+/* FOOTER */
+footer{border-top:1px solid rgba(216,192,138,.08);padding:50px 48px 32px;padding-bottom:calc(32px + env(safe-area-inset-bottom));}
+.footer-inner{max-width:1400px;margin:auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;}
+.footer-logo{font-family:'Cinzel',serif;font-size:1.1rem;letter-spacing:5px;color:var(--gold);}
+.footer-copy{font-size:.72rem;color:var(--dim);opacity:.5;}
+@media(max-width:600px){footer{padding:36px 18px 24px;}.footer-inner{flex-direction:column;text-align:center;}}
+
+/* MUSIC PLAYER */
+#musicPlayer{position:fixed;bottom:calc(24px + env(safe-area-inset-bottom));right:24px;z-index:2000;display:flex;align-items:center;gap:10px;background:rgba(5,8,22,.92);border:1px solid rgba(216,192,138,.25);border-radius:50px;padding:10px 18px;backdrop-filter:blur(12px);cursor:pointer;transition:border-color .3s,box-shadow .3s;user-select:none;}
+#musicPlayer:hover{border-color:var(--gold);box-shadow:0 0 20px rgba(216,192,138,.15);}
+#musicIcon{font-size:1rem;color:var(--gold);transition:transform .3s;}
+#musicPlayer:hover #musicIcon{transform:rotate(15deg);}
+#musicLabel{font-family:'Cinzel',serif;font-size:.58rem;letter-spacing:2px;color:var(--dim);}
+#musicVol{width:50px;height:3px;-webkit-appearance:none;appearance:none;background:rgba(216,192,138,.2);border-radius:2px;cursor:pointer;}
+#musicVol::-webkit-slider-thumb{-webkit-appearance:none;width:10px;height:10px;background:var(--gold);border-radius:50%;}
+@media(max-width:600px){#musicPlayer{bottom:calc(14px + env(safe-area-inset-bottom));right:14px;padding:0;border-radius:50%;width:42px;height:42px;justify-content:center;}#musicLabel,#musicVol{display:none;}}
+
+/* MOONVALE LOADER */
+#mvLoader{position:fixed;inset:0;z-index:9999;background:#050816;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .5s ease;}
+#mvLoader.hide{opacity:0;pointer-events:none;}
+#mvLoader img{width:min(110px,22vw);height:auto;filter:drop-shadow(0 0 24px rgba(216,192,138,.45));}
+#mvLoader span{font-family:'Cinzel',serif;letter-spacing:7px;font-size:1.5rem;color:#f5d97f;margin-top:18px;}
+@media(min-width:701px){#mvLoader img{width:clamp(110px,10vw,200px);}#mvLoader span{font-size:clamp(1.5rem,2.6vw,2.6rem);margin-top:24px;}}
+</style>
+</head>
+<body>
+<div id="mvLoader"><img src="splash-moon.gif" alt=""><span>MOONVALE</span></div>
+<script>
+(function(){
+  var el=document.getElementById('mvLoader');
+  var start=Date.now();
+  window.addEventListener('load',function(){
+    var wait=Math.max(0,450-(Date.now()-start));
+    setTimeout(function(){
+      el.classList.add('hide');
+      setTimeout(function(){el.remove();},500);
+    },wait);
+  });
+})();
+</script>
+
+<div id="musicPlayer" onclick="toggleMusic()">
+  <span id="musicIcon">♪</span>
+  <span id="musicLabel">MUSIC OFF</span>
+  <input type="range" id="musicVol" min="0" max="1" step="0.05" value="0.14" oninput="setVol(this.value)" onclick="event.stopPropagation()">
+</div>
+<audio id="bgAudio" loop preload="none"></audio>
+
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="logo-nav"><img src="logo-icon.png" alt="">MOONVALE</a>
+    <ul class="nav-links">
+      <li><a href="index.html">HOME</a></li>
+      <li><a href="ethernia.html">ETHERNIA</a></li>
+      <li><a href="fantasy.html">FANTASY</a></li>
+      <li><a href="lore-library.html">LORE LIBRARY</a></li>
+      <li><a href="artefacts.html">ARTEFACTS</a></li>
+      <li><a href="about.html">ABOUT</a></li>
+    </ul>
+    <div class="hamburger" onclick="document.getElementById('mobileMenu').classList.add('open')"><span></span><span></span><span></span></div>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" onclick="document.getElementById('mobileMenu').classList.remove('open')">✕</button>
+  <a href="index.html">HOME</a>
+  <a href="ethernia.html">ETHERNIA</a>
+  <a href="fantasy.html">FANTASY</a>
+  <a href="lore-library.html">LORE LIBRARY</a>
+  <a href="artefacts.html">ARTEFACTS</a>
+  <a href="about.html">ABOUT</a>
+</div>
+
+<section class="notfound">
+  <img class="notfound-bg" src="404-bg-sky.webp" alt="" aria-hidden="true">
+  <div class="notfound-ship-wrap"><img class="notfound-ship" src="404-ship.webp" alt="" aria-hidden="true"></div>
+  <p class="notfound-glyph">404</p>
+  <h1 class="notfound-title">This Place Is Not on the Map</h1>
+  <p class="notfound-text">No chronicle names this path. Perhaps it was never written — or perhaps it waits to be discovered elsewhere in Moonvale.</p>
+  <div class="notfound-actions">
+    <a href="index.html" class="notfound-btn primary">RETURN HOME</a>
+    <a href="atlas.html" class="notfound-btn ghost">OPEN THE ATLAS</a>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <p class="footer-logo">MOONVALE</p>
+    <p class="footer-copy">© 2026 Moonvale Studio. Todos os direitos reservados.</p>
+  </div>
+</footer>
+
+<script src="moonvale-music.js"></script>
+</body>
+</html>
