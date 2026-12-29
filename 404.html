@@ -37,23 +37,35 @@ nav{position:fixed;top:0;left:0;width:100%;padding:16px 48px;padding-top:calc(16
 /* 404 */
 .notfound{
   flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
-  text-align:center;padding:140px 24px 80px;position:relative;isolation:isolate;
-  background:radial-gradient(ellipse 60% 50% at 50% 35%,rgba(155,142,196,.1),transparent 65%),var(--bg);
+  text-align:center;padding:140px 24px 80px;position:relative;isolation:isolate;overflow:hidden;
 }
-.notfound::before{content:'';position:absolute;inset:0;z-index:-1;background:radial-gradient(circle at 22% 28%,rgba(245,217,127,.16) 0 1px,transparent 2px),radial-gradient(circle at 74% 18%,rgba(245,241,232,.14) 0 1px,transparent 2px),radial-gradient(circle at 62% 62%,rgba(216,192,138,.12) 0 1px,transparent 2px);background-size:260px 260px,340px 340px,420px 420px;opacity:.5;}
+.notfound-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;}
+.notfound-ship{
+  position:absolute;width:min(320px,28vw);height:auto;z-index:-1;
+  top:14%;left:66%;
+  filter:drop-shadow(0 20px 40px rgba(0,0,0,.5));
+  animation:shipDrift 26s ease-in-out infinite;
+}
+@keyframes shipDrift{
+  0%{transform:translate(0,0) rotate(-1deg);}
+  50%{transform:translate(-40px,-22px) rotate(1.5deg);}
+  100%{transform:translate(0,0) rotate(-1deg);}
+}
 .notfound-glyph{font-family:'Cinzel',serif;font-size:clamp(4.5rem,14vw,8.5rem);font-weight:400;line-height:1;letter-spacing:6px;
   background:linear-gradient(120deg,#a8895a 0%,var(--gold) 25%,var(--gold-hi) 50%,var(--gold) 75%,#a8895a 100%);
   background-size:220% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
-  animation:titleShimmer 8s ease-in-out infinite;margin-bottom:18px;}
+  animation:titleShimmer 8s ease-in-out infinite;margin-bottom:18px;
+  filter:drop-shadow(0 4px 18px rgba(0,0,0,.8));}
 @keyframes titleShimmer{0%{background-position:0% center;}100%{background-position:160% center;}}
-.notfound-title{font-family:'Cinzel',serif;font-size:clamp(1.1rem,2.4vw,1.5rem);letter-spacing:4px;color:var(--text);margin-bottom:16px;text-transform:uppercase;}
-.notfound-text{font-size:clamp(1rem,1.6vw,1.2rem);color:var(--dim);font-style:italic;max-width:520px;margin:0 auto 38px;}
+.notfound-title{font-family:'Cinzel',serif;font-size:clamp(1.1rem,2.4vw,1.5rem);letter-spacing:4px;color:var(--text);margin-bottom:16px;text-transform:uppercase;text-shadow:0 2px 10px rgba(0,0,0,.9),0 0 24px rgba(0,0,0,.8);}
+.notfound-text{font-size:clamp(1rem,1.6vw,1.2rem);color:var(--dim);font-style:italic;max-width:520px;margin:0 auto 38px;text-shadow:0 2px 10px rgba(0,0,0,.9),0 0 20px rgba(0,0,0,.85);}
 .notfound-actions{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;}
 .notfound-btn{font-family:'Cinzel',serif;font-size:.72rem;letter-spacing:2.5px;padding:14px 32px;border-radius:3px;text-decoration:none;transition:all .3s;}
 .notfound-btn.primary{background:linear-gradient(120deg,var(--gold),var(--gold-hi));color:#1a1206;}
 .notfound-btn.primary:hover{box-shadow:0 0 24px rgba(216,192,138,.35);transform:translateY(-2px);}
-.notfound-btn.ghost{border:1px solid rgba(216,192,138,.4);color:var(--gold);background:transparent;}
-.notfound-btn.ghost:hover{background:rgba(216,192,138,.08);border-color:var(--gold);}
+.notfound-btn.ghost{border:1px solid rgba(216,192,138,.4);color:var(--gold);background:rgba(5,8,22,.3);backdrop-filter:blur(4px);}
+.notfound-btn.ghost:hover{background:rgba(216,192,138,.12);border-color:var(--gold);}
+@media(max-width:700px){.notfound-ship{width:min(220px,52vw);top:5%;left:56%;transform:none;}}
 
 /* FOOTER */
 footer{border-top:1px solid rgba(216,192,138,.08);padding:50px 48px 32px;padding-bottom:calc(32px + env(safe-area-inset-bottom));}
@@ -108,6 +120,8 @@ footer{border-top:1px solid rgba(216,192,138,.08);padding:50px 48px 32px;padding
 </div>
 
 <section class="notfound">
+  <img class="notfound-bg" src="404-bg-sky.webp" alt="" aria-hidden="true">
+  <img class="notfound-ship" src="404-ship.webp" alt="" aria-hidden="true">
   <p class="notfound-glyph">404</p>
   <h1 class="notfound-title">This Place Is Not on the Map</h1>
   <p class="notfound-text">No chronicle names this path. Perhaps it was never written — or perhaps it waits to be discovered elsewhere in Moonvale.</p>
