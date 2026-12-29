@@ -234,13 +234,13 @@ footer::before{opacity:.08;animation-duration:24s;}
 
 /* GRID */
 .items-section{max-width:1500px;margin:0 auto;padding:0 48px 100px;}
-.realm-group{margin-bottom:56px;display:flex;gap:28px;align-items:stretch;}
+.realm-group{height:420px;margin-bottom:56px;display:flex;gap:28px;align-items:stretch;}
 .realm-group:last-child{margin-bottom:0;}
 
 .realm-ribbon{
   position:relative;flex:0 0 460px;display:flex;gap:14px;align-items:stretch;
 }
-.realm-ribbon-flag{flex:0 0 260px;width:260px;max-width:260px;height:100%;object-fit:contain;object-position:top center;filter:drop-shadow(0 6px 16px rgba(0,0,0,.5));}
+.realm-ribbon-flag{flex:0 0 auto;width:auto;height:100%;object-fit:contain;object-position:top center;filter:drop-shadow(0 6px 16px rgba(0,0,0,.5));}
 .realm-ribbon-text{
   flex:1;min-width:0;color:var(--text);padding-top:4px;
   display:flex;flex-direction:column;align-items:flex-start;
@@ -295,7 +295,7 @@ footer::before{opacity:.08;animation-duration:24s;}
 .item-name{font-family:'Cinzel',serif;font-size:.74rem;letter-spacing:1.5px;color:var(--text);margin-bottom:3px;}
 .item-tag{font-size:.66rem;color:var(--dim);font-style:italic;opacity:.8;}
 @media(max-width:1100px){
-  .realm-group{flex-direction:column;}
+  .realm-group{height:auto;flex-direction:column;}
   .realm-ribbon{flex:none;align-items:center;}
   .realm-ribbon-flag{flex-basis:110px;width:110px;max-width:110px;height:auto;max-height:200px;}
   .realm-ribbon-desc{display:none;}
