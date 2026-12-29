@@ -290,8 +290,9 @@ footer::before{opacity:.08;animation-duration:24s;}
 }
 .item-card:hover::after{left:160%;}
 .item-content{position:absolute;bottom:0;left:0;right:0;padding:16px 14px;z-index:2;text-align:center;}
-.item-name{font-family:'Cinzel',serif;font-size:.74rem;letter-spacing:1.5px;color:var(--text);margin-bottom:3px;text-shadow:0 1px 3px rgba(0,0,0,.95),0 2px 8px rgba(0,0,0,.95),0 0 14px rgba(0,0,0,.9);}
-.item-tag{font-size:.66rem;color:var(--dim);font-style:italic;opacity:.95;text-shadow:0 1px 3px rgba(0,0,0,.95),0 2px 8px rgba(0,0,0,.95),0 0 14px rgba(0,0,0,.9);}
+.item-content-inner{display:inline-block;background:rgba(5,8,22,.72);border-radius:6px;padding:6px 14px;max-width:100%;}
+.item-name{font-family:'Cinzel',serif;font-size:.74rem;letter-spacing:1.5px;color:var(--text);margin-bottom:3px;}
+.item-tag{font-size:.66rem;color:var(--dim);font-style:italic;opacity:.95;}
 @media(max-width:1100px){
   .realm-group{height:auto;flex-direction:column;}
   .realm-ribbon{flex:none;align-items:center;}
@@ -509,35 +510,35 @@ footer::before{opacity:.08;animation-duration:24s;}
         <div class="item-card-media">
         <img src="region-card-lumindor.webp" alt="Lumindor" loading="lazy" onerror="this.style.opacity=0">
         <div class="item-overlay"></div>
-        <div class="item-content"><p class="item-name">Lumindor</p><p class="item-tag">The Golden Capital</p></div>
+        <div class="item-content"><div class="item-content-inner"><p class="item-name">Lumindor</p><p class="item-tag">The Golden Capital</p></div></div>
         </div>
       </a>
       <a href="sylvarith.html" class="item-card">
         <div class="item-card-media">
         <img src="region-card-sylvarith.webp" alt="Sylvarith" loading="lazy" onerror="this.style.opacity=0">
         <div class="item-overlay"></div>
-        <div class="item-content"><p class="item-name">Sylvarith</p><p class="item-tag">The Worldtree of Sylvarith</p></div>
+        <div class="item-content"><div class="item-content-inner"><p class="item-name">Sylvarith</p><p class="item-tag">The Worldtree of Sylvarith</p></div></div>
         </div>
       </a>
       <a href="elarion-vale.html" class="item-card">
         <div class="item-card-media">
         <img src="region-card-elarion-vale.webp" alt="Elarion Vale" loading="lazy" onerror="this.style.opacity=0">
         <div class="item-overlay"></div>
-        <div class="item-content"><p class="item-name">Elarion Vale</p><p class="item-tag">The Eternal Gardens</p></div>
+        <div class="item-content"><div class="item-content-inner"><p class="item-name">Elarion Vale</p><p class="item-tag">The Eternal Gardens</p></div></div>
         </div>
       </a>
       <a href="aurelith-veil.html" class="item-card">
         <div class="item-card-media">
         <img src="region-card-aurelith-veil.webp" alt="Aurelith Veil" loading="lazy" onerror="this.style.opacity=0">
         <div class="item-overlay"></div>
-        <div class="item-content"><p class="item-name">Aurelith Veil</p><p class="item-tag">Celestial Observatory of the High Peaks</p></div>
+        <div class="item-content"><div class="item-content-inner"><p class="item-name">Aurelith Veil</p><p class="item-tag">Celestial Observatory of the High Peaks</p></div></div>
         </div>
       </a>
       <a href="elynthara.html" class="item-card">
         <div class="item-card-media">
         <img src="region-card-elynthara.webp" alt="Elynthara" loading="lazy" onerror="this.style.opacity=0">
         <div class="item-overlay"></div>
-        <div class="item-content"><p class="item-name">Elynthara</p><p class="item-tag">Lighthouse of Elynthara</p></div>
+        <div class="item-content"><div class="item-content-inner"><p class="item-name">Elynthara</p><p class="item-tag">Lighthouse of Elynthara</p></div></div>
         </div>
       </a>
     </div>
@@ -558,35 +559,35 @@ footer::before{opacity:.08;animation-duration:24s;}
         <div class="item-card-media">
         <img src="region-card-nocthaven.webp" alt="Nocthaven" loading="lazy" onerror="this.style.opacity=0">
         <div class="item-overlay"></div>
-        <div class="item-content"><p class="item-name">Nocthaven</p><p class="item-tag">The Shadow Capital</p></div>
+        <div class="item-content"><div class="item-content-inner"><p class="item-name">Nocthaven</p><p class="item-tag">The Shadow Capital</p></div></div>
         </div>
       </a>
       <a href="eldermere.html" class="item-card">
         <div class="item-card-media">
         <img src="region-card-eldermere.webp" alt="Eldermere" loading="lazy" onerror="this.style.opacity=0">
         <div class="item-overlay"></div>
-        <div class="item-content"><p class="item-name">Eldermere</p><p class="item-tag">Root Sanctuary</p></div>
+        <div class="item-content"><div class="item-content-inner"><p class="item-name">Eldermere</p><p class="item-tag">Root Sanctuary</p></div></div>
         </div>
       </a>
       <a href="lore-library.html" class="item-card">
         <div class="item-card-media">
         <img src="region-card-velmorra.webp" alt="Velmorra" loading="lazy" onerror="this.style.opacity=0">
         <div class="item-overlay"></div>
-        <div class="item-content"><p class="item-name">Velmorra</p><p class="item-tag">The Grand Arcane Library</p></div>
+        <div class="item-content"><div class="item-content-inner"><p class="item-name">Velmorra</p><p class="item-tag">The Grand Arcane Library</p></div></div>
         </div>
       </a>
       <a href="drakenfell.html" class="item-card">
         <div class="item-card-media">
         <img src="region-card-drakenfell.webp" alt="Drakenfell" loading="lazy" onerror="this.style.opacity=0">
         <div class="item-overlay"></div>
-        <div class="item-content"><p class="item-name">Drakenfell</p><p class="item-tag">The Ashen Fortress</p></div>
+        <div class="item-content"><div class="item-content-inner"><p class="item-name">Drakenfell</p><p class="item-tag">The Ashen Fortress</p></div></div>
         </div>
       </a>
       <a href="blacktide-harbor.html" class="item-card">
         <div class="item-card-media">
         <img src="region-card-blacktide-harbor.webp" alt="Blacktide Harbor" loading="lazy" onerror="this.style.opacity=0">
         <div class="item-overlay"></div>
-        <div class="item-content"><p class="item-name">Blacktide Harbor</p><p class="item-tag">Tidewatch Lighthouse</p></div>
+        <div class="item-content"><div class="item-content-inner"><p class="item-name">Blacktide Harbor</p><p class="item-tag">Tidewatch Lighthouse</p></div></div>
         </div>
       </a>
     </div>
@@ -607,28 +608,28 @@ footer::before{opacity:.08;animation-duration:24s;}
         <div class="item-card-media">
         <img src="region-isle-whispered.webp" alt="Isle of Whispered Oaths" loading="lazy" onerror="this.style.opacity=0">
         <div class="item-overlay"></div>
-        <div class="item-content"><p class="item-name">Isle of Whispered Oaths</p><p class="item-tag">The Hidden Isle</p></div>
+        <div class="item-content"><div class="item-content-inner"><p class="item-name">Isle of Whispered Oaths</p><p class="item-tag">The Hidden Isle</p></div></div>
         </div>
       </a>
       <a href="lore-library.html" class="item-card">
         <div class="item-card-media">
         <img src="region-astral-crossing.webp" alt="The Astral Crossing" loading="lazy" onerror="this.style.opacity=0">
         <div class="item-overlay"></div>
-        <div class="item-content"><p class="item-name">The Astral Crossing</p><p class="item-tag">Where Two Seas Meet</p></div>
+        <div class="item-content"><div class="item-content-inner"><p class="item-name">The Astral Crossing</p><p class="item-tag">Where Two Seas Meet</p></div></div>
         </div>
       </a>
       <a href="lore-library.html" class="item-card">
         <div class="item-card-media">
         <img src="region-forsaken-reliquary.webp" alt="The Forsaken Reliquary" loading="lazy" onerror="this.style.opacity=0">
         <div class="item-overlay"></div>
-        <div class="item-content"><p class="item-name">The Forsaken Reliquary</p><p class="item-tag">A Ruin Without Origin</p></div>
+        <div class="item-content"><div class="item-content-inner"><p class="item-name">The Forsaken Reliquary</p><p class="item-tag">A Ruin Without Origin</p></div></div>
         </div>
       </a>
       <a href="lore-library.html" class="item-card">
         <div class="item-card-media">
         <img src="region-saltscar.webp" alt="Saltscar" loading="lazy" onerror="this.style.opacity=0">
         <div class="item-overlay"></div>
-        <div class="item-content"><p class="item-name">Saltscar</p><p class="item-tag">A Lawless Port</p></div>
+        <div class="item-content"><div class="item-content-inner"><p class="item-name">Saltscar</p><p class="item-tag">A Lawless Port</p></div></div>
         </div>
       </a>
     </div>
