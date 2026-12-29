@@ -47,19 +47,11 @@ nav{position:fixed;top:0;left:0;width:100%;padding:16px 48px;padding-top:calc(16
   animation:shipDrift 26s ease-in-out infinite;
 }
 @keyframes shipDrift{
-  0%{transform:translate(0,0) rotate(-1deg);}
-  50%{transform:translate(34px,-18px) rotate(1.5deg);}
-  100%{transform:translate(0,0) rotate(-1deg);}
-}
-.notfound-ship-wrap-2{position:absolute;left:82%;top:78%;width:min(150px,13vw);transform:translate(-50%,-50%) scaleX(-1);z-index:-1;opacity:.5;}
-.notfound-ship-2{
-  width:100%;height:auto;display:block;filter:drop-shadow(0 14px 26px rgba(0,0,0,.5)) brightness(.85) saturate(.85);
-  animation:shipDrift2 32s ease-in-out infinite;
-}
-@keyframes shipDrift2{
-  0%{transform:translate(0,0) rotate(1deg);}
-  50%{transform:translate(-26px,14px) rotate(-1.5deg);}
-  100%{transform:translate(0,0) rotate(1deg);}
+  0%{transform:translate(0,0) rotate(-1deg);opacity:1;}
+  88%{transform:translate(70px,-34px) rotate(1.5deg);opacity:1;}
+  96%{transform:translate(78px,-38px) rotate(1.5deg);opacity:0;}
+  97%{transform:translate(0,0) rotate(-1deg);opacity:0;}
+  100%{transform:translate(0,0) rotate(-1deg);opacity:1;}
 }
 .notfound-glyph{font-family:'Cinzel',serif;font-size:clamp(4.5rem,14vw,8.5rem);font-weight:400;line-height:1;letter-spacing:6px;
   background:linear-gradient(120deg,#a8895a 0%,var(--gold) 25%,var(--gold-hi) 50%,var(--gold) 75%,#a8895a 100%);
@@ -75,7 +67,7 @@ nav{position:fixed;top:0;left:0;width:100%;padding:16px 48px;padding-top:calc(16
 .notfound-btn.primary:hover{box-shadow:0 0 24px rgba(216,192,138,.35);transform:translateY(-2px);}
 .notfound-btn.ghost{border:1px solid rgba(216,192,138,.4);color:var(--gold);background:rgba(5,8,22,.3);backdrop-filter:blur(4px);}
 .notfound-btn.ghost:hover{background:rgba(216,192,138,.12);border-color:var(--gold);}
-@media(max-width:700px){.notfound-ship-wrap{width:min(200px,54vw);top:27%;left:68%;}.notfound-ship-wrap-2{width:min(100px,28vw);left:16%;top:17%;}}
+@media(max-width:700px){.notfound-ship-wrap{width:min(200px,54vw);top:27%;left:68%;}}
 
 /* FOOTER */
 footer{border-top:1px solid rgba(216,192,138,.08);padding:50px 48px 32px;padding-bottom:calc(32px + env(safe-area-inset-bottom));}
@@ -132,7 +124,6 @@ footer{border-top:1px solid rgba(216,192,138,.08);padding:50px 48px 32px;padding
 <section class="notfound">
   <img class="notfound-bg" src="404-bg-sky.webp" alt="" aria-hidden="true">
   <div class="notfound-ship-wrap"><img class="notfound-ship" src="404-ship.webp" alt="" aria-hidden="true"></div>
-  <div class="notfound-ship-wrap-2"><img class="notfound-ship-2" src="404-ship-2.webp" alt="" aria-hidden="true"></div>
   <p class="notfound-glyph">404</p>
   <h1 class="notfound-title">This Place Is Not on the Map</h1>
   <p class="notfound-text">No chronicle names this path. Perhaps it was never written — or perhaps it waits to be discovered elsewhere in Moonvale.</p>
