@@ -25,7 +25,8 @@ body{background:var(--bg);color:var(--text);font-family:'Cormorant Garamond',ser
 /* NAV */
 nav{position:fixed;top:0;left:0;width:100%;padding:16px 48px;padding-top:calc(16px + env(safe-area-inset-top));background:rgba(5,8,22,.85);backdrop-filter:blur(14px);border-bottom:1px solid rgba(216,192,138,.08);z-index:1000;}
 .nav-inner{max-width:1400px;margin:auto;display:flex;justify-content:space-between;align-items:center;}
-.logo-nav{font-family:'Cinzel',serif;font-size:1.2rem;letter-spacing:5px;color:var(--gold);text-decoration:none;}
+.logo-nav{font-family:'Cinzel',serif;font-size:1.2rem;letter-spacing:5px;color:var(--gold);text-decoration:none;display:flex;align-items:center;gap:8px;}
+.logo-nav img{height:1.4em;width:auto;display:block;}
 .nav-links{display:flex;gap:26px;align-items:center;list-style:none;}
 .nav-links a{text-decoration:none;color:var(--text);font-family:'Cinzel',serif;font-size:.7rem;letter-spacing:2px;transition:color .25s;}
 .nav-links a:hover{color:var(--gold);}
@@ -129,7 +130,7 @@ footer{border-top:1px solid rgba(216,192,138,.08);padding:50px 48px 32px;padding
 
 <nav>
   <div class="nav-inner">
-    <a href="index.html" class="logo-nav">MOONVALE</a>
+    <a href="index.html" class="logo-nav"><img src="logo-icon.png" alt="">MOONVALE</a>
     <ul class="nav-links">
       <li><a href="index.html">HOME</a></li>
       <li><a href="ethernia.html">ETHERNIA</a></li>

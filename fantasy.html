@@ -35,7 +35,8 @@ nav{
   border-bottom:1px solid rgba(216,192,138,.08);z-index:1000;
 }
 .nav-inner{max-width:1400px;margin:auto;display:flex;justify-content:space-between;align-items:center;}
-.logo-nav{font-family:'Cinzel',serif;font-size:1.2rem;letter-spacing:5px;color:var(--gold);text-decoration:none;}
+.logo-nav{font-family:'Cinzel',serif;font-size:1.2rem;letter-spacing:5px;color:var(--gold);text-decoration:none;display:flex;align-items:center;gap:8px;}
+.logo-nav img{height:1.4em;width:auto;display:block;}
 .nav-links{display:flex;gap:26px;align-items:center;list-style:none;}
 .nav-links a{text-decoration:none;color:var(--text);font-family:'Cinzel',serif;font-size:.7rem;letter-spacing:2px;transition:color .25s;}
 .nav-links a:hover{color:var(--gold);}
@@ -352,7 +353,7 @@ footer::before{opacity:.08;animation-duration:24s;}
 <!-- NAV -->
 <nav>
   <div class="nav-inner">
-    <a href="index.html" class="logo-nav">MOONVALE</a>
+    <a href="index.html" class="logo-nav"><img src="logo-icon.png" alt="">MOONVALE</a>
     <ul class="nav-links">
       <li><a href="index.html" data-i18n="nav.home">HOME</a></li>
       <li><a href="ethernia.html" data-i18n="nav.ethernia">ETHERNIA</a></li>
