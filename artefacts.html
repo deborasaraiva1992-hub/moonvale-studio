@@ -368,9 +368,28 @@ footer::before{opacity:.08;animation-duration:24s;}
 @media(prefers-reduced-motion:reduce){.hero-primary-cta,.hero-btn,.atlas-banner-btn{animation:none!important}}
 
 
+
+/* MOONVALE LOADER */
+#mvLoader{position:fixed;inset:0;z-index:9999;background:#050816;display:flex;align-items:center;justify-content:center;transition:opacity .5s ease;}
+#mvLoader.hide{opacity:0;pointer-events:none;}
+#mvLoader img{width:min(110px,22vw);height:auto;filter:drop-shadow(0 0 24px rgba(216,192,138,.45));}
 </style>
 </head>
 <body>
+<div id="mvLoader"><img src="splash-moon.gif" alt=""></div>
+<script>
+(function(){
+  var el=document.getElementById('mvLoader');
+  var start=Date.now();
+  window.addEventListener('load',function(){
+    var wait=Math.max(0,450-(Date.now()-start));
+    setTimeout(function(){
+      el.classList.add('hide');
+      setTimeout(function(){el.remove();},500);
+    },wait);
+  });
+})();
+</script>
 
 
 <canvas id="particles-canvas"></canvas>

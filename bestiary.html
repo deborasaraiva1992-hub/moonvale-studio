@@ -330,9 +330,28 @@ footer::before{content:'';position:absolute;inset:0;pointer-events:none;backgrou
 .fade-in{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease;}
 .fade-in.visible{opacity:1;transform:translateY(0);}
 
+
+/* MOONVALE LOADER */
+#mvLoader{position:fixed;inset:0;z-index:9999;background:#050816;display:flex;align-items:center;justify-content:center;transition:opacity .5s ease;}
+#mvLoader.hide{opacity:0;pointer-events:none;}
+#mvLoader img{width:min(110px,22vw);height:auto;filter:drop-shadow(0 0 24px rgba(216,192,138,.45));}
 </style>
 </head>
 <body>
+<div id="mvLoader"><img src="splash-moon.gif" alt=""></div>
+<script>
+(function(){
+  var el=document.getElementById('mvLoader');
+  var start=Date.now();
+  window.addEventListener('load',function(){
+    var wait=Math.max(0,450-(Date.now()-start));
+    setTimeout(function(){
+      el.classList.add('hide');
+      setTimeout(function(){el.remove();},500);
+    },wait);
+  });
+})();
+</script>
 
 <canvas id="particles-canvas"></canvas>
 <div class="mist-layer"></div>

@@ -91,9 +91,28 @@ footer{border-top:1px solid rgba(216,192,138,.08);padding:50px 48px 32px;padding
 #musicVol{width:50px;height:3px;-webkit-appearance:none;appearance:none;background:rgba(216,192,138,.2);border-radius:2px;cursor:pointer;}
 #musicVol::-webkit-slider-thumb{-webkit-appearance:none;width:10px;height:10px;background:var(--gold);border-radius:50%;}
 @media(max-width:600px){#musicPlayer{bottom:calc(14px + env(safe-area-inset-bottom));right:14px;padding:0;border-radius:50%;width:42px;height:42px;justify-content:center;}#musicLabel,#musicVol{display:none;}}
+
+/* MOONVALE LOADER */
+#mvLoader{position:fixed;inset:0;z-index:9999;background:#050816;display:flex;align-items:center;justify-content:center;transition:opacity .5s ease;}
+#mvLoader.hide{opacity:0;pointer-events:none;}
+#mvLoader img{width:min(110px,22vw);height:auto;filter:drop-shadow(0 0 24px rgba(216,192,138,.45));}
 </style>
 </head>
 <body>
+<div id="mvLoader"><img src="splash-moon.gif" alt=""></div>
+<script>
+(function(){
+  var el=document.getElementById('mvLoader');
+  var start=Date.now();
+  window.addEventListener('load',function(){
+    var wait=Math.max(0,450-(Date.now()-start));
+    setTimeout(function(){
+      el.classList.add('hide');
+      setTimeout(function(){el.remove();},500);
+    },wait);
+  });
+})();
+</script>
 
 <div id="musicPlayer" onclick="toggleMusic()">
   <span id="musicIcon">♪</span>

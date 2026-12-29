@@ -5,11 +5,6 @@
 <meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 
-<!-- Preload the intro/transition screen's art so it doesn't pop in late -->
-<link rel="preload" as="image" href="moonvale-intro-crest.webp">
-<link rel="preload" as="image" href="moonvale-intro-starfield.webp" media="(min-width: 701px)">
-<link rel="preload" as="image" href="moonvale-intro-starfield-mobile.webp" media="(max-width: 700px)">
-
 <title>Moonvale Studio — Between Stars And Stories</title>
 
 <!-- META TAGS & OPEN GRAPH -->
@@ -793,9 +788,28 @@ footer::before{opacity:.08;animation-duration:24s;}
   .hero-primary-cta{margin-top:22px!important;}
 }
 
+
+/* MOONVALE LOADER */
+#mvLoader{position:fixed;inset:0;z-index:9999;background:#050816;display:flex;align-items:center;justify-content:center;transition:opacity .5s ease;}
+#mvLoader.hide{opacity:0;pointer-events:none;}
+#mvLoader img{width:min(110px,22vw);height:auto;filter:drop-shadow(0 0 24px rgba(216,192,138,.45));}
 </style>
 </head>
 <body>
+<div id="mvLoader"><img src="splash-moon.gif" alt=""></div>
+<script>
+(function(){
+  var el=document.getElementById('mvLoader');
+  var start=Date.now();
+  window.addEventListener('load',function(){
+    var wait=Math.max(0,450-(Date.now()-start));
+    setTimeout(function(){
+      el.classList.add('hide');
+      setTimeout(function(){el.remove();},500);
+    },wait);
+  });
+})();
+</script>
 
 <!-- SCROLL INDICATOR -->
 <div id="scrollIndicator"></div>
