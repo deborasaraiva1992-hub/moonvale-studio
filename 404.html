@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Page Not Found — Moonvale Studio</title>
+<meta name="description" content="This place does not exist on the map of Moonvale — yet.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --bg:#050816;--gold:#d8c08a;--gold-hi:#f5d97f;--text:#f5f1e8;
+  --dim:rgba(245,241,232,0.65);--border:rgba(216,192,138,0.22);
+}
+body{background:var(--bg);color:var(--text);font-family:'Cormorant Garamond',serif;line-height:1.7;overflow-x:hidden;min-height:100vh;display:flex;flex-direction:column;}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;width:100%;padding:16px 48px;padding-top:calc(16px + env(safe-area-inset-top));background:rgba(5,8,22,.85);backdrop-filter:blur(14px);border-bottom:1px solid rgba(216,192,138,.08);z-index:1000;}
+.nav-inner{max-width:1400px;margin:auto;display:flex;justify-content:space-between;align-items:center;}
+.logo-nav{font-family:'Cinzel',serif;font-size:1.2rem;letter-spacing:5px;color:var(--gold);text-decoration:none;}
+.nav-links{display:flex;gap:26px;align-items:center;list-style:none;}
+.nav-links a{text-decoration:none;color:var(--text);font-family:'Cinzel',serif;font-size:.7rem;letter-spacing:2px;transition:color .25s;}
+.nav-links a:hover{color:var(--gold);}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px;}
+.hamburger span{width:24px;height:1.5px;background:var(--gold);}
+.mobile-menu{display:none;position:fixed;inset:0;z-index:1001;background:rgba(5,8,22,.97);flex-direction:column;align-items:center;justify-content:center;gap:28px;padding-top:env(safe-area-inset-top);}
+.mobile-menu.open{display:flex;}
+.mobile-menu a{font-family:'Cinzel',serif;font-size:1.2rem;letter-spacing:4px;text-decoration:none;color:var(--text);transition:color .25s;}
+.mobile-menu a:hover{color:var(--gold);}
+.mobile-close{position:absolute;top:calc(24px + env(safe-area-inset-top));right:24px;background:none;border:0;color:var(--gold);font-size:1.4rem;cursor:pointer;}
+@media(max-width:900px){nav{padding:14px 24px;padding-top:calc(14px + env(safe-area-inset-top));}.nav-links{display:none;}.hamburger{display:flex;}}
+@media(max-width:600px){nav{padding:12px 18px;padding-top:calc(12px + env(safe-area-inset-top));}.logo-nav{font-size:1rem;}}
+
+/* 404 */
+.notfound{
+  flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:140px 24px 80px;position:relative;isolation:isolate;
+  background:radial-gradient(ellipse 60% 50% at 50% 35%,rgba(155,142,196,.1),transparent 65%),var(--bg);
+}
+.notfound::before{content:'';position:absolute;inset:0;z-index:-1;background:radial-gradient(circle at 22% 28%,rgba(245,217,127,.16) 0 1px,transparent 2px),radial-gradient(circle at 74% 18%,rgba(245,241,232,.14) 0 1px,transparent 2px),radial-gradient(circle at 62% 62%,rgba(216,192,138,.12) 0 1px,transparent 2px);background-size:260px 260px,340px 340px,420px 420px;opacity:.5;}
+.notfound-glyph{font-family:'Cinzel',serif;font-size:clamp(4.5rem,14vw,8.5rem);font-weight:400;line-height:1;letter-spacing:6px;
+  background:linear-gradient(120deg,#a8895a 0%,var(--gold) 25%,var(--gold-hi) 50%,var(--gold) 75%,#a8895a 100%);
+  background-size:220% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  animation:titleShimmer 8s ease-in-out infinite;margin-bottom:18px;}
+@keyframes titleShimmer{0%{background-position:0% center;}100%{background-position:160% center;}}
+.notfound-title{font-family:'Cinzel',serif;font-size:clamp(1.1rem,2.4vw,1.5rem);letter-spacing:4px;color:var(--text);margin-bottom:16px;text-transform:uppercase;}
+.notfound-text{font-size:clamp(1rem,1.6vw,1.2rem);color:var(--dim);font-style:italic;max-width:520px;margin:0 auto 38px;}
+.notfound-actions{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;}
+.notfound-btn{font-family:'Cinzel',serif;font-size:.72rem;letter-spacing:2.5px;padding:14px 32px;border-radius:3px;text-decoration:none;transition:all .3s;}
+.notfound-btn.primary{background:linear-gradient(120deg,var(--gold),var(--gold-hi));color:#1a1206;}
+.notfound-btn.primary:hover{box-shadow:0 0 24px rgba(216,192,138,.35);transform:translateY(-2px);}
+.notfound-btn.ghost{border:1px solid rgba(216,192,138,.4);color:var(--gold);background:transparent;}
+.notfound-btn.ghost:hover{background:rgba(216,192,138,.08);border-color:var(--gold);}
+
+/* FOOTER */
+footer{border-top:1px solid rgba(216,192,138,.08);padding:50px 48px 32px;padding-bottom:calc(32px + env(safe-area-inset-bottom));}
+.footer-inner{max-width:1400px;margin:auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;}
+.footer-logo{font-family:'Cinzel',serif;font-size:1.1rem;letter-spacing:5px;color:var(--gold);}
+.footer-copy{font-size:.72rem;color:var(--dim);opacity:.5;}
+@media(max-width:600px){footer{padding:36px 18px 24px;}.footer-inner{flex-direction:column;text-align:center;}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="logo-nav">MOONVALE</a>
+    <ul class="nav-links">
+      <li><a href="index.html">HOME</a></li>
+      <li><a href="ethernia.html">ETHERNIA</a></li>
+      <li><a href="fantasy.html">FANTASY</a></li>
+      <li><a href="lore-library.html">LORE LIBRARY</a></li>
+      <li><a href="artefacts.html">ARTEFACTS</a></li>
+      <li><a href="about.html">ABOUT</a></li>
+    </ul>
+    <div class="hamburger" onclick="document.getElementById('mobileMenu').classList.add('open')"><span></span><span></span><span></span></div>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" onclick="document.getElementById('mobileMenu').classList.remove('open')">✕</button>
+  <a href="index.html">HOME</a>
+  <a href="ethernia.html">ETHERNIA</a>
+  <a href="fantasy.html">FANTASY</a>
+  <a href="lore-library.html">LORE LIBRARY</a>
+  <a href="artefacts.html">ARTEFACTS</a>
+  <a href="about.html">ABOUT</a>
+</div>
+
+<section class="notfound">
+  <p class="notfound-glyph">404</p>
+  <h1 class="notfound-title">This Place Is Not on the Map</h1>
+  <p class="notfound-text">No chronicle names this path. Perhaps it was never written — or perhaps it waits to be discovered elsewhere in Moonvale.</p>
+  <div class="notfound-actions">
+    <a href="index.html" class="notfound-btn primary">RETURN HOME</a>
+    <a href="atlas.html" class="notfound-btn ghost">OPEN THE ATLAS</a>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <p class="footer-logo">MOONVALE</p>
+    <p class="footer-copy">© 2026 Moonvale Studio. Todos os direitos reservados.</p>
+  </div>
+</footer>
+
+</body>
+</html>
