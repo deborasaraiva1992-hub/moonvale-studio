@@ -40,18 +40,23 @@ nav{position:fixed;top:0;left:0;width:100%;padding:16px 48px;padding-top:calc(16
   text-align:center;padding:140px 24px 80px;position:relative;isolation:isolate;overflow:hidden;
 }
 .notfound-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;}
-.notfound-ship-wrap{position:absolute;left:21%;top:64%;width:min(280px,24vw);transform:translate(-50%,-50%);z-index:-1;}
+.notfound-ship-wrap{position:absolute;left:21%;top:64%;width:min(280px,24vw);transform:translate(-50%,-50%);z-index:-1;animation:shipCross 48s linear infinite;}
 .notfound-ship{
   width:100%;height:auto;display:block;
   filter:drop-shadow(0 20px 40px rgba(0,0,0,.5));
-  animation:shipDrift 26s ease-in-out infinite;
+  animation:shipBob 6s ease-in-out infinite;
 }
-@keyframes shipDrift{
-  0%{transform:translate(0,0) rotate(-1deg);opacity:1;}
-  88%{transform:translate(70px,-34px) rotate(1.5deg);opacity:1;}
-  96%{transform:translate(78px,-38px) rotate(1.5deg);opacity:0;}
-  97%{transform:translate(0,0) rotate(-1deg);opacity:0;}
-  100%{transform:translate(0,0) rotate(-1deg);opacity:1;}
+@keyframes shipCross{
+  0%{transform:translate(-50%,-50%) translateX(0);opacity:1;}
+  90%{transform:translate(-50%,-50%) translateX(95vw);opacity:1;}
+  96%{transform:translate(-50%,-50%) translateX(103vw);opacity:0;}
+  97%{transform:translate(-50%,-50%) translateX(0);opacity:0;}
+  100%{transform:translate(-50%,-50%) translateX(0);opacity:1;}
+}
+@keyframes shipBob{
+  0%{transform:translateY(0) rotate(-1deg);}
+  50%{transform:translateY(-10px) rotate(1.5deg);}
+  100%{transform:translateY(0) rotate(-1deg);}
 }
 .notfound-glyph{font-family:'Cinzel',serif;font-size:clamp(4.5rem,14vw,8.5rem);font-weight:400;line-height:1;letter-spacing:6px;
   background:linear-gradient(120deg,#a8895a 0%,var(--gold) 25%,var(--gold-hi) 50%,var(--gold) 75%,#a8895a 100%);
