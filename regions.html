@@ -261,10 +261,10 @@ footer::before{opacity:.08;animation-duration:24s;}
 
 .items-grid{
   flex:1;display:grid;grid-template-columns:repeat(5,1fr);gap:18px;
-  align-items:start;min-width:0;
+  align-items:stretch;min-width:0;
 }
 .item-card{
-  position:relative;aspect-ratio:2/3;border-radius:8px;overflow:hidden;
+  position:relative;height:100%;border-radius:8px;overflow:hidden;
   text-decoration:none;display:block;border:1px solid var(--border);
   transition:transform .35s,box-shadow .35s,border-color .35s;
 }
@@ -299,6 +299,7 @@ footer::before{opacity:.08;animation-duration:24s;}
   .realm-ribbon{flex:none;align-items:center;}
   .realm-ribbon-flag{flex-basis:110px;width:110px;max-width:110px;height:auto;max-height:200px;}
   .realm-ribbon-desc{display:none;}
+  .item-card{height:auto;aspect-ratio:2/3;}
 }
 @media(max-width:700px){
   .items-grid{grid-template-columns:repeat(2,1fr);}
