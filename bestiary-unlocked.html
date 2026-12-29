@@ -162,15 +162,6 @@ footer::before{content:'';position:absolute;inset:0;pointer-events:none;backgrou
 #particles-canvas{position:fixed;inset:0;z-index:0;pointer-events:none;}
 .mist-layer{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse at 50% 100%,rgba(208,82,58,.05),transparent 60%);}
 
-/* PAGE TRANSITION */
-.page-transition{position:fixed;inset:0;z-index:3000;background:#050816;display:flex;align-items:center;justify-content:center;opacity:1;transition:opacity 1s ease;}
-.page-transition.hide{opacity:0;pointer-events:none;}
-.page-transition .pt-inner{opacity:0;transition:opacity .8s ease;text-align:center;}
-.page-transition.ready .pt-inner{opacity:1;}
-.pt-crest{width:60px;margin-bottom:14px;opacity:.9;}
-.pt-logo{display:block;font-family:'Cinzel',serif;letter-spacing:8px;color:var(--gold);font-size:1.1rem;}
-.pt-line{display:block;width:40px;height:1px;background:var(--gold);margin:10px auto 0;}
-.pt-bg,.pt-rays,.pt-embers{position:absolute;inset:0;}
 
 /* FULL-BLEED: hero + catalogue artwork stretch edge to edge, like every
    other hero banner on the site — no side margins, no boxed frame. */
@@ -306,14 +297,6 @@ footer::before{content:'';position:absolute;inset:0;pointer-events:none;backgrou
 </head>
 <body>
 
-<div class="page-transition" id="pageTransition">
-  <div class="pt-bg"></div><div class="pt-rays"></div><div class="pt-embers"></div>
-  <div class="pt-inner">
-    <img class="pt-crest" src="moonvale-intro-crest.webp" alt="" loading="lazy">
-    <span class="pt-logo">MOONVALE</span>
-    <span class="pt-line"></span>
-  </div>
-</div>
 
 <canvas id="particles-canvas"></canvas>
 <div class="mist-layer"></div>
@@ -475,35 +458,6 @@ footer::before{content:'';position:absolute;inset:0;pointer-events:none;backgrou
 <script src="moonvale-i18n.js"></script>
 <script src="moonvale-music.js"></script>
 <script>
-// PAGE TRANSITION (same pattern as the rest of the site)
-(function(){
-  const pt=document.getElementById('pageTransition');
-  const crest=pt.querySelector('.pt-crest');
-  let skipIntro=false;
-  try{skipIntro=sessionStorage.getItem('moonvale.ptSkipIntro')==='1';}catch(e){}
-  try{
-    const navEntries=performance.getEntriesByType('navigation');
-    const navType=navEntries.length?navEntries[0].type:(performance.navigation&&performance.navigation.type===2?'back_forward':'');
-    if(navType==='back_forward')skipIntro=true;
-  }catch(e){}
-  if(skipIntro){try{sessionStorage.removeItem('moonvale.ptSkipIntro');}catch(e){}pt.classList.add('ready');}
-  else{function markReady(){pt.classList.add('ready');}if(crest.complete)markReady();else{crest.addEventListener('load',markReady);crest.addEventListener('error',markReady);}}
-  const currentPage=location.pathname.split('/').pop()||'index.html';
-  document.querySelectorAll('a[href]').forEach(a=>{
-    const href=a.getAttribute('href');
-    if(!href||href.startsWith('#')||href.startsWith('http'))return;
-    const targetPage=href.split('#')[0].split('?')[0];
-    if(targetPage===currentPage){a.addEventListener('click',e=>{e.preventDefault();window.scrollTo({top:0,behavior:'smooth'});});return;}
-    a.addEventListener('click',e=>{
-      e.preventDefault();
-      pt.classList.remove('hide');if(window.MoonvaleMusic)window.MoonvaleMusic.beforeNav();
-      try{sessionStorage.setItem('moonvale.ptSkipIntro','1');}catch(err){}
-      setTimeout(()=>{window.location.href=href;},1400);
-    });
-  });
-  if(skipIntro){pt.classList.add('hide');}else{setTimeout(()=>{pt.classList.add('hide');},2800);}
-  window.addEventListener('pageshow',e=>{if(e.persisted){pt.classList.add('ready');pt.classList.add('hide');}});
-})();
 
 // EMBER PARTICLES
 (function(){
