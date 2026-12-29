@@ -164,7 +164,9 @@ footer::before{opacity:.08;animation-duration:24s;}
 @media(max-width:430px){.footer-col h5{font-size:.5rem!important;letter-spacing:1px!important;}.footer-col ul li a{font-size:.62rem!important;}}
 
 /* BREADCRUMB */
-.crumb{position:absolute;top:10px;left:0;right:0;z-index:4;max-width:1400px;margin:0 auto;padding:0 48px;font-family:'Cinzel',serif;font-size:.62rem;letter-spacing:1.5px;color:var(--dim);text-shadow:0 0 6px rgba(5,8,22,.95),0 0 12px rgba(5,8,22,.9),0 1px 3px rgba(5,8,22,1);}
+.crumb{position:absolute;top:10px;left:0;right:0;z-index:4;max-width:1400px;margin:0 auto;padding:0 48px;font-family:'Cinzel',serif;font-size:.62rem;letter-spacing:1.5px;color:var(--dim);text-shadow:0 0 6px rgba(5,8,22,.95),0 0 12px rgba(5,8,22,.9),0 1px 3px rgba(5,8,22,1);display:flex;align-items:center;gap:8px;}
+.crumb-home{display:inline-flex;}
+.crumb-home img{width:14px;height:auto;opacity:.75;}
 .crumb a{color:var(--dim);text-decoration:none;}
 .crumb a:hover{color:var(--gold);}
 
@@ -385,7 +387,7 @@ footer::before{opacity:.08;animation-duration:24s;}
 </div>
 
 <div class="coll-top-frame">
-<p class="crumb"><a href="artefacts.html" data-i18n="coll.crumb.artefacts">Artefacts</a> / Epic Fantasy Kingdoms</p>
+<p class="crumb"><a href="index.html" class="crumb-home" aria-label="Home"><img src="icon-breadcrumb-home.webp" alt=""></a><a href="artefacts.html" data-i18n="coll.crumb.artefacts">Artefacts</a> / Epic Fantasy Kingdoms</p>
 
 <section class="coll-hero fade-in">
   <div class="coll-hero-media"><img src="artefacts-epic-fantasy-kingdoms-hero.webp" alt="Epic Fantasy Kingdoms — a majestic walled city rising over mountains at golden hour" loading="lazy"></div>
