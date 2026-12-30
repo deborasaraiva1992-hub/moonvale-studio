@@ -219,6 +219,7 @@ footer::before{opacity:.08;animation-duration:24s;}
 /* ── REGION PAGE ── */
 .rgn-hero{position:relative;width:100vw;margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);aspect-ratio:2000/667;overflow:hidden;margin-top:69px;}
 .rgn-hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
+.rgn-hero-overlay{position:absolute;inset:0;background:linear-gradient(to bottom,transparent 55%,rgba(5,8,22,1) 100%);}
 .rgn-hero-sub{position:absolute;left:12%;top:54%;width:40%;font-family:'Cinzel',serif;font-size:clamp(.72rem,1.25vw,1.05rem);letter-spacing:2px;color:var(--gold);text-align:center;text-shadow:0 2px 10px rgba(0,0,0,.8);}
 .rgn-hero-quote{position:absolute;left:16%;top:70%;width:32%;font-size:clamp(.78rem,1.2vw,1rem);font-style:italic;color:rgba(245,241,232,.9);text-align:center;text-shadow:0 2px 10px rgba(0,0,0,.85);}
 @media(max-width:900px){.rgn-hero{aspect-ratio:900/667;}.rgn-hero-bg{object-position:30% center;}.rgn-hero-sub,.rgn-hero-quote{left:6%;width:88%;}}
@@ -232,7 +233,9 @@ footer::before{opacity:.08;animation-duration:24s;}
   .rgn-hero-mobile-text .rgn-hero-quote{position:static;width:auto;font-size:.8rem;font-style:italic;color:rgba(245,241,232,.85);}
 }
 
-.rgn-crumb{max-width:1400px;margin:0 auto;padding:22px 48px 0;font-family:'Cinzel',serif;font-size:.62rem;letter-spacing:2px;color:var(--dim);opacity:.6;}
+.rgn-crumb{max-width:1400px;margin:0 auto;padding:22px 48px 0;font-family:'Cinzel',serif;font-size:.62rem;letter-spacing:2px;color:var(--dim);opacity:.6;display:flex;align-items:center;gap:8px;}
+.rgn-crumb-home{display:inline-flex;}
+.rgn-crumb-home img{width:14px;height:auto;opacity:.75;}
 .rgn-crumb a{color:var(--dim);text-decoration:none;}
 .rgn-crumb a:hover{color:var(--gold);}
 .rgn-crumb span{color:var(--gold);opacity:.8;}
@@ -390,6 +393,7 @@ footer::before{opacity:.08;animation-duration:24s;}
 <!-- HERO -->
 <section class="rgn-hero">
   <img class="rgn-hero-bg" src="lumindor-hero.webp" alt="Lumindor, the Golden Capital of Ethernia">
+  <div class="rgn-hero-overlay"></div>
   <p class="rgn-hero-sub">THE CITY OF LIGHT</p>
   <p class="rgn-hero-quote">A city where knowledge shines as brightly as the stars.</p>
 </section>
@@ -401,6 +405,7 @@ footer::before{opacity:.08;animation-duration:24s;}
 
 <!-- BREADCRUMB -->
 <div class="rgn-crumb">
+  <a href="index.html" class="rgn-crumb-home" aria-label="Home"><img src="icon-breadcrumb-home.webp" alt=""></a>
   <a href="lore-library.html">LORE LIBRARY</a> &nbsp;/&nbsp; <a href="regions.html">REGIONS</a> &nbsp;/&nbsp; <span>LUMINDOR</span>
 </div>
 
