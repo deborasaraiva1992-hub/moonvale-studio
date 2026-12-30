@@ -219,17 +219,15 @@ footer::before{opacity:.08;animation-duration:24s;}
 /* ── REGION PAGE ── */
 .rgn-hero{position:relative;width:100vw;margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);aspect-ratio:2000/667;overflow:hidden;margin-top:69px;}
 .rgn-hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
-.rgn-hero-eyebrow{position:absolute;left:8%;top:19%;width:40%;font-family:'Cinzel',serif;font-size:clamp(.6rem,.95vw,.85rem);letter-spacing:4px;color:var(--gold-hi);text-align:center;text-shadow:0 2px 10px rgba(0,0,0,.8);}
-.rgn-hero-sub{position:absolute;left:8%;top:54%;width:40%;font-family:'Cinzel',serif;font-size:clamp(.72rem,1.25vw,1.05rem);letter-spacing:2px;color:var(--gold);text-align:center;text-shadow:0 2px 10px rgba(0,0,0,.8);}
-.rgn-hero-quote{position:absolute;left:12%;top:70%;width:32%;font-size:clamp(.78rem,1.2vw,1rem);font-style:italic;color:rgba(245,241,232,.9);text-align:center;text-shadow:0 2px 10px rgba(0,0,0,.85);}
-@media(max-width:900px){.rgn-hero{aspect-ratio:900/667;}.rgn-hero-bg{object-position:30% center;}.rgn-hero-eyebrow,.rgn-hero-sub,.rgn-hero-quote{left:6%;width:88%;}}
+.rgn-hero-sub{position:absolute;left:12%;top:54%;width:40%;font-family:'Cinzel',serif;font-size:clamp(.72rem,1.25vw,1.05rem);letter-spacing:2px;color:var(--gold);text-align:center;text-shadow:0 2px 10px rgba(0,0,0,.8);}
+.rgn-hero-quote{position:absolute;left:16%;top:70%;width:32%;font-size:clamp(.78rem,1.2vw,1rem);font-style:italic;color:rgba(245,241,232,.9);text-align:center;text-shadow:0 2px 10px rgba(0,0,0,.85);}
+@media(max-width:900px){.rgn-hero{aspect-ratio:900/667;}.rgn-hero-bg{object-position:30% center;}.rgn-hero-sub,.rgn-hero-quote{left:6%;width:88%;}}
 .rgn-hero-mobile-text{display:none;}
 @media(max-width:600px){
   .rgn-hero{aspect-ratio:5/3;margin-bottom:0;}
   .rgn-hero-bg{object-position:left top;}
-  .rgn-hero .rgn-hero-eyebrow,.rgn-hero .rgn-hero-sub,.rgn-hero .rgn-hero-quote{display:none;}
+  .rgn-hero .rgn-hero-sub,.rgn-hero .rgn-hero-quote{display:none;}
   .rgn-hero-mobile-text{display:block;text-align:center;background:var(--bg);padding:28px 20px 20px;}
-  .rgn-hero-mobile-text .rgn-hero-eyebrow{position:static;width:auto;font-family:'Cinzel',serif;font-size:.6rem;letter-spacing:3px;color:var(--gold-hi);margin-bottom:12px;}
   .rgn-hero-mobile-text .rgn-hero-sub{position:static;width:auto;font-family:'Cinzel',serif;font-size:.85rem;letter-spacing:2px;color:var(--gold);margin-bottom:14px;}
   .rgn-hero-mobile-text .rgn-hero-quote{position:static;width:auto;font-size:.8rem;font-style:italic;color:rgba(245,241,232,.85);}
 }
@@ -392,12 +390,10 @@ footer::before{opacity:.08;animation-duration:24s;}
 <!-- HERO -->
 <section class="rgn-hero">
   <img class="rgn-hero-bg" src="lumindor-hero.webp" alt="Lumindor, the Golden Capital of Ethernia">
-  <p class="rgn-hero-eyebrow">THE REALMS OF ETHERNIA</p>
   <p class="rgn-hero-sub">THE CITY OF LIGHT</p>
   <p class="rgn-hero-quote">A city where knowledge shines as brightly as the stars.</p>
 </section>
 <div class="rgn-hero-mobile-text">
-  <p class="rgn-hero-eyebrow">THE REALMS OF ETHERNIA</p>
   <p class="rgn-hero-sub">THE CITY OF LIGHT</p>
   <p class="rgn-hero-quote">A city where knowledge shines as brightly as the stars.</p>
 </div>
