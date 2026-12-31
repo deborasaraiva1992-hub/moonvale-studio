@@ -216,34 +216,119 @@ footer::before{opacity:.08;animation-duration:24s;}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;}}
 
-/* ── DETAIL SKELETON (unrevealed archive fragment) ── */
-.detail-hero{max-width:720px;margin:0 auto;padding:24px 48px 110px;text-align:center;}
-.detail-kicker{font-family:'Cinzel',serif;font-size:.62rem;letter-spacing:5px;margin-bottom:20px;opacity:.85;}
-.detail-kicker.realm-ethernia{color:var(--gold);}
-.detail-kicker.realm-fantasy{color:var(--fan);}
-.detail-title{font-family:'Cinzel',serif;font-weight:400;font-size:clamp(2.1rem,6vw,3.6rem);letter-spacing:5px;color:var(--gold-hi);line-height:1.15;margin-bottom:10px;text-shadow:0 0 40px rgba(245,217,127,.22);text-wrap:balance;}
-.detail-tag{font-size:1.05rem;color:var(--dim);font-style:italic;margin-bottom:50px;}
-.unrevealed{width:168px;height:168px;margin:0 auto 26px;border-radius:50%;position:relative;display:flex;align-items:center;justify-content:center;border:1px double rgba(216,192,138,.35);}
-.unrevealed::before{content:'';position:absolute;inset:11px;border-radius:50%;border:1px solid rgba(216,192,138,.16);}
-.unrevealed.realm-ethernia{background:radial-gradient(circle at 50% 42%,rgba(216,192,138,.16),transparent 72%);border-color:rgba(216,192,138,.4);}
-.unrevealed.realm-fantasy{background:radial-gradient(circle at 50% 42%,rgba(155,142,196,.16),transparent 72%);border-color:rgba(155,142,196,.42);}
-.unrevealed.realm-fantasy::before{border-color:rgba(155,142,196,.2);}
-.unrevealed .sym{font-size:2.1rem;opacity:.85;animation:sigilPulse 7s ease-in-out infinite;}
-.unrevealed.realm-ethernia .sym{color:var(--gold-hi);text-shadow:0 0 26px rgba(245,217,127,.45);}
-.unrevealed.realm-fantasy .sym{color:#c8b8e8;text-shadow:0 0 26px rgba(155,142,196,.45);}
-@keyframes sigilPulse{0%,100%{opacity:.62;transform:scale(1);}50%{opacity:1;transform:scale(1.06);}}
-.detail-note{font-size:.78rem;color:var(--dim);opacity:.6;font-style:italic;margin-bottom:46px;}
-.detail-teaser{margin-bottom:56px;}
-.detail-teaser p{font-size:clamp(1rem,1.6vw,1.15rem);line-height:1.85;color:rgba(245,241,232,.82);font-style:italic;}
-.detail-writing{font-family:'Cinzel',serif;font-size:.86rem;letter-spacing:4px;color:var(--gold);opacity:.85;margin-bottom:10px;}
-.detail-writing-sub{font-size:.86rem;color:var(--dim);font-style:italic;opacity:.68;margin-bottom:42px;max-width:480px;margin-left:auto;margin-right:auto;}
-.detail-ctas{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;}
-.detail-btn{display:inline-flex;align-items:center;gap:8px;padding:13px 30px;border:1px solid rgba(216,192,138,.45);border-radius:3px;font-family:'Cinzel',serif;font-size:.66rem;letter-spacing:2.5px;color:var(--gold);text-decoration:none;background:rgba(216,192,138,.05);transition:all .3s;}
-.detail-btn:hover{border-color:var(--gold);background:rgba(216,192,138,.12);box-shadow:0 0 22px rgba(216,192,138,.16);}
-.detail-btn.secondary{border-color:rgba(155,142,196,.4);color:#c8b8e8;background:rgba(155,142,196,.04);}
-.detail-btn.secondary:hover{border-color:var(--fan);background:rgba(155,142,196,.1);box-shadow:0 0 22px rgba(155,142,196,.14);}
-@media(max-width:900px){.detail-hero{padding:20px 24px 90px;}}
-@media(max-width:600px){.detail-hero{padding:16px 18px 70px;}.detail-title{letter-spacing:3px;}.unrevealed{width:130px;height:130px;margin-bottom:20px;}.detail-tag{margin-bottom:38px;}.detail-teaser{margin-bottom:44px;}.detail-ctas{flex-direction:column;align-items:center;}.detail-btn{width:100%;max-width:280px;justify-content:center;}}
+/* ── REGION PAGE ── */
+.rgn-hero{position:relative;width:100vw;margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);aspect-ratio:2000/667;overflow:hidden;margin-top:69px;}
+.rgn-hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
+.rgn-hero-overlay{position:absolute;inset:0;background:linear-gradient(to bottom,transparent 55%,rgba(5,8,22,1) 100%);}
+.rgn-hero-sub{position:absolute;left:11.6%;top:50.8%;width:44%;font-family:'Cinzel',serif;font-size:clamp(.85rem,1.55vw,1.3rem);letter-spacing:2px;color:var(--gold);text-align:center;text-shadow:0 2px 10px rgba(0,0,0,.8);}
+.rgn-hero-quote{position:absolute;left:11%;top:71.5%;width:42%;font-size:clamp(1.15rem,2.1vw,1.65rem);line-height:1.3;font-style:italic;color:rgba(245,241,232,.92);text-align:center;text-shadow:0 2px 10px rgba(0,0,0,.85);}
+@media(max-width:900px){.rgn-hero{aspect-ratio:900/667;}.rgn-hero-bg{object-position:30% center;}.rgn-hero-sub,.rgn-hero-quote{left:6%;width:88%;}}
+.rgn-hero-mobile-text{display:none;}
+@media(max-width:600px){
+  .rgn-hero{aspect-ratio:5/3;margin-bottom:0;}
+  .rgn-hero-bg{object-position:left top;}
+  .rgn-hero .rgn-hero-sub,.rgn-hero .rgn-hero-quote{display:none;}
+  .rgn-hero-mobile-text{display:block;text-align:center;background:var(--bg);padding:28px 20px 20px;}
+  .rgn-hero-mobile-text .rgn-hero-sub{position:static;width:auto;font-family:'Cinzel',serif;font-size:.85rem;letter-spacing:2px;color:var(--gold);margin-bottom:14px;}
+  .rgn-hero-mobile-text .rgn-hero-quote{position:static;width:auto;font-size:.8rem;font-style:italic;color:rgba(245,241,232,.85);}
+}
+
+.rgn-crumb{margin:0 auto;padding:22px 48px 0;font-family:'Cinzel',serif;font-size:.62rem;letter-spacing:2px;color:var(--dim);opacity:.6;display:flex;align-items:center;gap:8px;}
+.rgn-crumb-home{display:inline-flex;}
+.rgn-crumb-home img{width:14px;height:auto;opacity:.75;}
+.rgn-crumb a{color:var(--dim);text-decoration:none;}
+.rgn-crumb a:hover{color:var(--gold);}
+.rgn-crumb span{color:var(--gold);opacity:.8;}
+
+/* TABS */
+.rgn-tabs{position:sticky;top:69px;z-index:50;background:rgba(5,8,22,.92);backdrop-filter:blur(10px);border-bottom:1px solid rgba(216,192,138,.15);margin-top:36px;}
+.rgn-tabs-inner{max-width:1400px;margin:0 auto;padding:0 48px;display:flex;gap:clamp(20px,3vw,48px);justify-content:center;flex-wrap:wrap;}
+.rgn-tab{font-family:'Cinzel',serif;font-size:.7rem;letter-spacing:3px;color:var(--dim);background:none;border:0;padding:18px 2px;cursor:pointer;position:relative;transition:color .3s;}
+.rgn-tab::after{content:'';position:absolute;left:0;right:0;bottom:0;height:2px;background:linear-gradient(90deg,transparent,var(--gold-hi),transparent);opacity:0;transform:scaleX(.5);transition:opacity .3s,transform .3s;}
+.rgn-tab:hover{color:var(--gold);}
+.rgn-tab.active{color:var(--gold-hi);}
+.rgn-tab.active::after{opacity:1;transform:scaleX(1);}
+@media(max-width:600px){.rgn-tabs-inner{padding:0 16px;gap:16px;}.rgn-tab{font-size:.6rem;letter-spacing:2px;padding:14px 0;}}
+
+.rgn-section{max-width:1400px;margin:0 auto;padding:70px 48px;}
+#tab-overview{padding-top:8px;}
+.rgn-section.hidden{display:none;}
+@media(max-width:900px){.rgn-section{padding:50px 24px;}}
+@media(max-width:600px){.rgn-section{padding:40px 16px;}}
+
+/* OVERVIEW */
+.rgn-overview-panel{position:relative;width:100vw;margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);aspect-ratio:1774/887;overflow:hidden;}
+.rgn-overview-panel img{width:100%;height:100%;object-fit:cover;display:block;}
+.rgn-ov-single{position:absolute;left:22%;top:14%;width:23%;color:#49331f;}
+.ov-desc{font-family:'Cormorant Garamond',serif;font-size:clamp(1rem,1.2vw,1.25rem);line-height:1.5;font-weight:500;letter-spacing:.1px;text-align:left;}
+.ov-desc b{font-weight:700;}
+.rgn-ov-secondary-wrap{position:absolute;left:11%;top:32.5%;width:34.5%;height:17.5%;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#49331f;}
+.ov-divider{text-align:center;color:#b8923f;font-size:.8rem;margin:4px 0;opacity:.85;}
+.ov-desc-secondary{font-family:'Cormorant Garamond',serif;font-size:clamp(1rem,1.1vw,1.1875rem);line-height:1.5;font-style:italic;text-align:center;margin:0;}
+.rgn-ov-profile{position:absolute;left:11%;top:0;width:34.5%;height:100%;}
+.rgn-ov-profile-row{position:absolute;left:0;width:100%;display:flex;align-items:baseline;padding-left:21%;transform:translateY(-50%);}
+.rgn-ov-profile-row:nth-child(1){top:56.7%;}
+.rgn-ov-profile-row:nth-child(2){top:64%;}
+.rgn-ov-profile-row:nth-child(3){top:70.2%;}
+.rgn-ov-profile-row:nth-child(4){top:77.6%;}
+.rgn-ov-profile-row:nth-child(5){top:84.6%;}
+.rgn-ov-profile-row b{font-family:'Cinzel',serif;font-size:13px;letter-spacing:1.2px;color:#f5d97f;width:112px;flex-shrink:0;}
+.rgn-ov-profile-row span{font-family:'Cormorant Garamond',serif;font-size:17px;color:#e8e0cc;}
+.rgn-ov-map-caption{position:absolute;left:72.05%;top:85.3%;width:380px;height:70px;transform:translate(-50%,-50%);}
+@media(max-width:1024px){.rgn-ov-map-caption{transform:translate(-50%,-50%) scale(.889);}}
+@media(max-width:700px){.rgn-ov-map-caption{transform:translate(-50%,-50%) scale(.75);}}
+.rgn-ov-fallback{display:none;max-width:720px;margin:24px auto 0;}
+.rgn-ov-fallback h3{font-family:'Cinzel',serif;font-size:1.2rem;color:var(--gold-hi);letter-spacing:2px;margin-bottom:14px;}
+.rgn-ov-fallback p{font-size:.95rem;line-height:1.75;color:var(--dim);margin-bottom:22px;}
+.rgn-ov-fallback-profile{border:1px solid rgba(216,192,138,.25);border-radius:6px;padding:18px 22px;}
+.rgn-ov-fallback-profile .rgn-ov-profile-row{position:static;transform:none;padding-left:0;margin-bottom:8px;display:flex;}
+.rgn-ov-fallback-profile .rgn-ov-profile-row b{color:var(--gold);}
+.rgn-ov-fallback-profile .rgn-ov-profile-row span{color:var(--dim);}
+@media(max-width:900px){.rgn-overview-panel{display:none;}.rgn-ov-fallback{display:block;}}
+
+.rgn-subtitle{text-align:center;font-family:'Cinzel',serif;font-size:1.1rem;letter-spacing:4px;color:var(--gold);margin:64px 0 36px;position:relative;}
+.rgn-subtitle span{background:var(--bg);padding:0 24px;position:relative;z-index:1;}
+.rgn-subtitle::before{content:'';position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(216,192,138,.2);}
+
+.rgn-places-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+.rgn-place-card{border:1px solid rgba(216,192,138,.2);border-radius:8px;padding:30px 22px;text-align:center;transition:border-color .3s,transform .3s;}
+.rgn-place-card:hover{border-color:rgba(216,192,138,.5);transform:translateY(-4px);}
+.rgn-place-icon{font-size:1.6rem;color:var(--gold);margin-bottom:14px;}
+.rgn-place-card h4{font-family:'Cinzel',serif;font-size:.95rem;letter-spacing:1.5px;color:var(--gold-hi);margin-bottom:8px;}
+.rgn-place-card p{font-size:.82rem;color:var(--dim);font-style:italic;line-height:1.5;}
+@media(max-width:700px){.rgn-places-grid{grid-template-columns:1fr;}}
+
+.rgn-history-text{max-width:780px;margin:0 auto;}
+.rgn-history-text p{font-size:1.02rem;line-height:1.9;color:rgba(245,241,232,.85);margin-bottom:22px;}
+.rgn-history-text p:first-child::first-letter{font-family:'Cinzel',serif;font-size:3.2rem;color:var(--gold-hi);float:left;line-height:.8;margin:.08em .1em 0 0;}
+
+.rgn-gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+.rgn-gallery-grid img{width:100%;height:100%;aspect-ratio:4/3;object-fit:cover;border-radius:6px;display:block;transition:transform .4s;}
+.rgn-gallery-grid a{display:block;overflow:hidden;border-radius:6px;border:1px solid rgba(216,192,138,.15);}
+.rgn-gallery-grid a:hover img{transform:scale(1.06);}
+@media(max-width:700px){.rgn-gallery-grid{grid-template-columns:1fr 1fr;}}
+
+/* RELATED CONTENT */
+.rgn-related{background:rgba(216,192,138,.03);border-top:1px solid rgba(216,192,138,.1);}
+.rgn-related-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;}
+.rgn-related-card{display:block;text-decoration:none;border:1px solid rgba(216,192,138,.2);border-radius:8px;padding:26px 18px;text-align:center;transition:border-color .3s,transform .3s,background .3s;}
+.rgn-related-card:hover{border-color:var(--gold);transform:translateY(-3px);background:rgba(216,192,138,.05);}
+.rgn-related-icon{font-size:1.4rem;color:var(--gold);margin-bottom:12px;}
+.rgn-related-card h5{font-family:'Cinzel',serif;font-size:.62rem;letter-spacing:2.5px;color:var(--gold);opacity:.75;margin-bottom:6px;}
+.rgn-related-card p{font-size:.82rem;color:var(--dim);line-height:1.4;}
+@media(max-width:700px){.rgn-related-grid{grid-template-columns:1fr 1fr;}}
+@media(max-width:420px){.rgn-related-grid{grid-template-columns:1fr;}}
+
+.rgn-back{display:flex;justify-content:center;padding:48px 0 0;}
+.rgn-back-btn{display:inline-flex;align-items:center;gap:10px;padding:14px 32px;border:1px solid rgba(216,192,138,.4);border-radius:3px;font-family:'Cinzel',serif;font-size:.68rem;letter-spacing:2.5px;color:var(--gold);text-decoration:none;background:rgba(216,192,138,.05);transition:all .3s;}
+.rgn-back-btn:hover{border-color:var(--gold);background:rgba(216,192,138,.12);box-shadow:0 0 22px rgba(216,192,138,.16);}
+
+.rgn-soon{text-align:center;padding:60px 24px;}
+.rgn-soon-sigil{width:84px;height:84px;margin:0 auto 22px;border-radius:50%;border:1px double rgba(216,192,138,.35);display:flex;align-items:center;justify-content:center;}
+.rgn-soon-sigil span{font-size:1.4rem;color:var(--gold-hi);opacity:.85;animation:sigilPulse 7s ease-in-out infinite;}
+@keyframes sigilPulse{0%,100%{opacity:.6;transform:scale(1);}50%{opacity:1;transform:scale(1.05);}}
+.rgn-soon h4{font-family:'Cinzel',serif;font-size:.85rem;letter-spacing:4px;color:var(--gold);opacity:.85;margin-bottom:10px;}
+.rgn-soon p{font-size:.88rem;color:var(--dim);font-style:italic;opacity:.7;max-width:420px;margin:0 auto;}
 
 .ripple{position:absolute;border-radius:50%;background:rgba(216,192,138,.2);transform:scale(0);pointer-events:none;}
 @keyframes rippleAnim{to{transform:scale(3);opacity:0;}}
@@ -312,30 +397,112 @@ footer::before{opacity:.08;animation-duration:24s;}
   <a href="about.html" data-i18n="nav.about" onclick="closeMenu()">ABOUT</a>
 </div>
 
+<!-- HERO -->
+<section class="rgn-hero">
+  <img class="rgn-hero-bg" src="lumindor-hero.webp" alt="Lumindor, the Golden Capital of Ethernia">
+  <div class="rgn-hero-overlay"></div>
+  <p class="rgn-hero-sub">THE CITY OF LIGHT</p>
+  <p class="rgn-hero-quote">A city where knowledge shines<br>as brightly as the stars.</p>
+</section>
+<div class="rgn-hero-mobile-text">
+  <p class="rgn-hero-sub">THE CITY OF LIGHT</p>
+  <p class="rgn-hero-quote">A city where knowledge shines as brightly as the stars.</p>
+</div>
+<h1 style="position:absolute;width:1px;height:1px;overflow:hidden;">Lumindor — The Golden Capital</h1>
+
 <!-- BREADCRUMB -->
-<div class="breadcrumb">
+<div class="rgn-crumb">
+  <a href="index.html" class="rgn-crumb-home" aria-label="Home"><img src="icon-breadcrumb-home.webp" alt=""></a>
   <a href="lore-library.html">LORE LIBRARY</a> &nbsp;/&nbsp; <a href="regions.html">REGIONS</a> &nbsp;/&nbsp; <span>LUMINDOR</span>
 </div>
 
-<!-- DETAIL — unrevealed archive fragment -->
-<section class="detail-hero fade-in">
-  <p class="detail-kicker realm-ethernia">✦ &nbsp; ETHERNIA · REALM OF LIGHT</p>
-  <h1 class="detail-title">LUMINDOR</h1>
-  <p class="detail-tag">The Golden Capital</p>
-
-  <div class="unrevealed realm-ethernia"><span class="sym">✦</span></div>
-  <p class="detail-note">This land has not yet been charted in full.</p>
-
-  <div class="detail-teaser">
-    <p>Lumindor, The Golden Capital, appears upon the Atlas, yet its chronicle has not yet been set into the archive.</p>
+<!-- TABS -->
+<div class="rgn-tabs">
+  <div class="rgn-tabs-inner">
+    <button class="rgn-tab active" data-tab="overview">OVERVIEW</button>
+    <button class="rgn-tab" data-tab="places">PLACES</button>
+    <button class="rgn-tab" data-tab="history">HISTORY</button>
+    <button class="rgn-tab" data-tab="gallery">GALLERY</button>
   </div>
+</div>
 
-  <h2 class="detail-writing">THE STORY IS STILL BEING WRITTEN</h2>
-  <p class="detail-writing-sub">This fragment of Moonvale will reveal itself in time. Return when the archive has grown.</p>
+<!-- OVERVIEW -->
+<section class="rgn-section" id="tab-overview">
+  <div class="rgn-overview-panel">
+    <img src="lumindor-overview-panel.webp" alt="Lumindor region profile and annotated map">
+    <div class="rgn-ov-single">
+      <p class="ov-desc"><b>umindor</b>, the City of Light, stands as a beacon of knowledge and wonder within Ethernia. Its magnificent towers rise toward the heavens, where the study of stars and the pursuit of wisdom have shaped the heart of the city.</p>
+    </div>
+    <div class="rgn-ov-secondary-wrap">
+      <p class="ov-divider">✦</p>
+      <p class="ov-desc-secondary">A place where ancient knowledge meets celestial beauty,<br>home to those who seek the skies' mysteries.<br>Knowledge here is the light that guides the future.</p>
+      <p class="ov-divider">✦</p>
+    </div>
+    <div class="rgn-ov-profile">
+      <div class="rgn-ov-profile-row"><b>WORLD</b><span>Ethernia</span></div>
+      <div class="rgn-ov-profile-row"><b>TYPE</b><span>Capital · Cultural · Scholarly</span></div>
+      <div class="rgn-ov-profile-row"><b>INHABITANTS</b><span>Humans · Elves · Mixed Peoples</span></div>
+      <div class="rgn-ov-profile-row"><b>SYMBOL</b><span>The Radiant Star</span></div>
+      <div class="rgn-ov-profile-row"><b>ESSENCE</b><span>Knowledge · Creation · Harmony</span></div>
+    </div>
+    <svg class="rgn-ov-map-caption" width="380" height="70" viewBox="0 0 380 70">
+      <path id="lumindorRibbonArc" d="M10,15 Q190,58 370,15" fill="none"/>
+      <text font-family="'Cinzel',serif" font-size="18" font-weight="600" letter-spacing="2" fill="#76501F"><textPath href="#lumindorRibbonArc" startOffset="50%" text-anchor="middle">LUMINDOR &amp; SURROUNDINGS</textPath></text>
+    </svg>
+  </div>
+  <div class="rgn-ov-fallback">
+    <h3>Overview</h3>
+    <p>Lumindor, the City of Light, stands as a beacon of knowledge and wonder within Ethernia. Its magnificent towers rise toward the heavens, where the study of stars and the pursuit of wisdom have shaped the heart of the city.</p>
+    <p>A place where ancient knowledge meets celestial beauty, Lumindor is home to those who seek to understand the mysteries of the skies and the magic woven into the world.</p>
+    <p>Here, knowledge is more than power — it is the light that guides the future.</p>
+    <div class="rgn-ov-fallback-profile">
+      <div class="rgn-ov-profile-row"><b>WORLD</b><span>Ethernia</span></div>
+      <div class="rgn-ov-profile-row"><b>TYPE</b><span>Capital · Cultural · Scholarly</span></div>
+      <div class="rgn-ov-profile-row"><b>INHABITANTS</b><span>Humans · Elves · Mixed Peoples</span></div>
+      <div class="rgn-ov-profile-row"><b>SYMBOL</b><span>The Radiant Star</span></div>
+      <div class="rgn-ov-profile-row"><b>ESSENCE</b><span>Knowledge · Creation · Harmony</span></div>
+    </div>
+  </div>
+</section>
 
-  <div class="detail-ctas">
-    <a href="regions.html" class="detail-btn">RETURN TO THE ARCHIVE</a>
-    <a href="lore-library.html" class="detail-btn secondary">CONTINUE THE JOURNEY</a>
+<!-- PLACES -->
+<section class="rgn-section hidden" id="tab-places">
+  <div class="rgn-soon">
+    <div class="rgn-soon-sigil"><span>✦</span></div>
+    <h4>KEY PLACES — COMING SOON</h4>
+    <p>The Observatory, the Grand Library and the Sun Terraces await their chronicle.</p>
+  </div>
+</section>
+
+<!-- HISTORY -->
+<section class="rgn-section hidden" id="tab-history">
+  <div class="rgn-soon">
+    <div class="rgn-soon-sigil"><span>✦</span></div>
+    <h4>HISTORY — COMING SOON</h4>
+    <p>The story of Lumindor's founding is still being written into the archive.</p>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="rgn-section hidden" id="tab-gallery">
+  <div class="rgn-soon">
+    <div class="rgn-soon-sigil"><span>✦</span></div>
+    <h4>GALLERY — COMING SOON</h4>
+    <p>More views of Lumindor will be added to the archive soon.</p>
+  </div>
+</section>
+
+<!-- RELATED CONTENT -->
+<section class="rgn-section rgn-related">
+  <p class="rgn-subtitle"><span>RELATED CONTENT</span></p>
+  <div class="rgn-related-grid">
+    <a class="rgn-related-card" href="characters.html"><div class="rgn-related-icon">☺</div><h5>CHARACTERS</h5><p>People whose stories are tied to Lumindor.</p></a>
+    <a class="rgn-related-card" href="chronicles.html"><div class="rgn-related-icon">✎</div><h5>CHRONICLES</h5><p>Stories and events involving Lumindor.</p></a>
+    <a class="rgn-related-card" href="relics.html"><div class="rgn-related-icon">✦</div><h5>RELICS</h5><p>Artefacts of knowledge, magic and celestial study.</p></a>
+    <a class="rgn-related-card" href="bestiary.html"><div class="rgn-related-icon">✦</div><h5>BESTIARY</h5><p>Creatures that inhabit Lumindor and its surroundings.</p></a>
+  </div>
+  <div class="rgn-back">
+    <a href="regions.html" class="rgn-back-btn">← RETURN TO REGIONS</a>
   </div>
 </section>
 
@@ -410,6 +577,20 @@ document.addEventListener('click',e=>{
 
 function openMenu(){document.getElementById('mobileMenu').classList.add('open');}
 function closeMenu(){document.getElementById('mobileMenu').classList.remove('open');}
+
+(function(){
+  const tabs=document.querySelectorAll('.rgn-tab');
+  tabs.forEach(tab=>{
+    tab.addEventListener('click',()=>{
+      tabs.forEach(t=>t.classList.remove('active'));
+      tab.classList.add('active');
+      document.querySelectorAll('.rgn-section[id^="tab-"]').forEach(sec=>{
+        sec.classList.toggle('hidden',sec.id!=='tab-'+tab.dataset.tab);
+      });
+      document.querySelector('.rgn-tabs').scrollIntoView({behavior:'smooth',block:'start'});
+    });
+  });
+})();
 </script>
 </body>
 </html>
