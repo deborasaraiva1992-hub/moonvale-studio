@@ -274,10 +274,9 @@ footer::before{opacity:.08;animation-duration:24s;}
 .rgn-ov-profile-row:nth-child(5){top:84.6%;}
 .rgn-ov-profile-row b{font-family:'Cinzel',serif;font-size:13px;letter-spacing:1.2px;color:#f5d97f;width:112px;flex-shrink:0;}
 .rgn-ov-profile-row span{font-family:'Cormorant Garamond',serif;font-size:17px;color:#e8e0cc;}
-.rgn-ov-map-caption{position:absolute;left:53%;top:79.5%;width:44%;text-align:center;white-space:nowrap;text-transform:uppercase;font-family:'Cinzel',serif;font-size:18px;font-weight:600;letter-spacing:2px;color:#76501F;}
-.rgn-ov-map-caption span{display:inline-block;}
-@media(max-width:1024px){.rgn-ov-map-caption{font-size:16px;}}
-@media(max-width:700px){.rgn-ov-map-caption{font-size:13.5px;}}
+.rgn-ov-map-caption{position:absolute;left:75%;top:82%;width:380px;height:44px;transform:translate(-50%,-50%);}
+@media(max-width:1024px){.rgn-ov-map-caption{transform:translate(-50%,-50%) scale(.889);}}
+@media(max-width:700px){.rgn-ov-map-caption{transform:translate(-50%,-50%) scale(.75);}}
 .rgn-ov-fallback{display:none;max-width:720px;margin:24px auto 0;}
 .rgn-ov-fallback h3{font-family:'Cinzel',serif;font-size:1.2rem;color:var(--gold-hi);letter-spacing:2px;margin-bottom:14px;}
 .rgn-ov-fallback p{font-size:.95rem;line-height:1.75;color:var(--dim);margin-bottom:22px;}
@@ -446,7 +445,10 @@ footer::before{opacity:.08;animation-duration:24s;}
       <div class="rgn-ov-profile-row"><b>SYMBOL</b><span>The Radiant Star</span></div>
       <div class="rgn-ov-profile-row"><b>ESSENCE</b><span>Knowledge · Creation · Harmony</span></div>
     </div>
-    <p class="rgn-ov-map-caption"><span style="transform:translateY(0.00px) rotate(1.50deg)">L</span><span style="transform:translateY(0.26px) rotate(1.36deg)">U</span><span style="transform:translateY(0.50px) rotate(1.23deg)">M</span><span style="transform:translateY(0.71px) rotate(1.09deg)">I</span><span style="transform:translateY(0.89px) rotate(0.95deg)">N</span><span style="transform:translateY(1.05px) rotate(0.82deg)">D</span><span style="transform:translateY(1.19px) rotate(0.68deg)">O</span><span style="transform:translateY(1.30px) rotate(0.55deg)">R</span><span style="transform:translateY(1.39px) rotate(0.41deg)">&nbsp;</span><span style="transform:translateY(1.45px) rotate(0.27deg)">&amp;</span><span style="transform:translateY(1.49px) rotate(0.14deg)">&nbsp;</span><span style="transform:translateY(1.50px) rotate(-0.00deg)">S</span><span style="transform:translateY(1.49px) rotate(-0.14deg)">U</span><span style="transform:translateY(1.45px) rotate(-0.27deg)">R</span><span style="transform:translateY(1.39px) rotate(-0.41deg)">R</span><span style="transform:translateY(1.30px) rotate(-0.55deg)">O</span><span style="transform:translateY(1.19px) rotate(-0.68deg)">U</span><span style="transform:translateY(1.05px) rotate(-0.82deg)">N</span><span style="transform:translateY(0.89px) rotate(-0.95deg)">D</span><span style="transform:translateY(0.71px) rotate(-1.09deg)">I</span><span style="transform:translateY(0.50px) rotate(-1.23deg)">N</span><span style="transform:translateY(0.26px) rotate(-1.36deg)">G</span><span style="transform:translateY(0.00px) rotate(-1.50deg)">S</span></p>
+    <svg class="rgn-ov-map-caption" width="380" height="44" viewBox="0 0 380 44">
+      <path id="lumindorRibbonArc" d="M10,20 Q190,32 370,20" fill="none"/>
+      <text font-family="'Cinzel',serif" font-size="18" font-weight="600" letter-spacing="2" fill="#76501F"><textPath href="#lumindorRibbonArc" startOffset="50%" text-anchor="middle">LUMINDOR &amp; SURROUNDINGS</textPath></text>
+    </svg>
   </div>
   <div class="rgn-ov-fallback">
     <h3>Overview</h3>
