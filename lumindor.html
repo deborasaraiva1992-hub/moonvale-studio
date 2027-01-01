@@ -290,6 +290,21 @@ footer::before{opacity:.08;animation-duration:24s;}
 .rgn-subtitle span{background:var(--bg);padding:0 24px;position:relative;z-index:1;}
 .rgn-subtitle::before{content:'';position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(216,192,138,.2);}
 
+.rgn-identity{max-width:1200px;margin:72px auto 0;padding:0 24px;text-align:center;}
+.rgn-identity-title{font-family:'Cinzel',serif;font-size:clamp(1.5rem,3vw,2.2rem);letter-spacing:5px;color:var(--gold-hi);margin-bottom:10px;display:flex;align-items:center;justify-content:center;gap:18px;}
+.rgn-identity-title::before,.rgn-identity-title::after{content:'';flex:1;max-width:120px;height:1px;background:linear-gradient(90deg,transparent,rgba(216,192,138,.5));}
+.rgn-identity-title::after{background:linear-gradient(90deg,rgba(216,192,138,.5),transparent);}
+.rgn-identity-subtitle{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.05rem;letter-spacing:1px;color:var(--dim);margin-bottom:48px;}
+.rgn-pillars-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;}
+.rgn-pillar-card{position:relative;padding:30px 20px 26px;border:1px solid rgba(216,192,138,.35);border-radius:10px;background:linear-gradient(180deg,rgba(216,192,138,.05),rgba(216,192,138,.01));}
+.rgn-pillar-card::before{content:'';position:absolute;inset:6px;border:1px solid rgba(216,192,138,.18);border-radius:6px;pointer-events:none;}
+.rgn-pillar-card::after{content:'✦';position:absolute;top:-11px;left:50%;transform:translateX(-50%);color:var(--gold-hi);font-size:.9rem;background:var(--bg);padding:0 8px;}
+.rgn-pillar-icon{width:92px;height:92px;object-fit:contain;margin:0 auto 18px;display:block;filter:drop-shadow(0 0 10px rgba(216,192,138,.25));}
+.rgn-pillar-card h4{font-family:'Cinzel',serif;font-size:.82rem;letter-spacing:2.5px;color:var(--gold);margin-bottom:12px;}
+.rgn-pillar-card p{font-size:.88rem;line-height:1.55;color:var(--dim);}
+@media(max-width:900px){.rgn-pillars-grid{grid-template-columns:1fr 1fr;}}
+@media(max-width:560px){.rgn-pillars-grid{grid-template-columns:1fr;}}
+
 .rgn-places-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
 .rgn-place-card{border:1px solid rgba(216,192,138,.2);border-radius:8px;padding:30px 22px;text-align:center;transition:border-color .3s,transform .3s;}
 .rgn-place-card:hover{border-color:rgba(216,192,138,.5);transform:translateY(-4px);}
@@ -461,6 +476,32 @@ footer::before{opacity:.08;animation-duration:24s;}
       <div class="rgn-ov-profile-row"><b>INHABITANTS</b><span>Humans · Elves · Mixed Peoples</span></div>
       <div class="rgn-ov-profile-row"><b>SYMBOL</b><span>The Radiant Star</span></div>
       <div class="rgn-ov-profile-row"><b>ESSENCE</b><span>Knowledge · Creation · Harmony</span></div>
+    </div>
+  </div>
+  <div class="rgn-identity">
+    <h3 class="rgn-identity-title">REGIONAL IDENTITY</h3>
+    <p class="rgn-identity-subtitle">The Pillars That Define Lumindor</p>
+    <div class="rgn-pillars-grid">
+      <div class="rgn-pillar-card">
+        <img class="rgn-pillar-icon" src="lumindor-pillar-knowledge.webp" alt="Knowledge">
+        <h4>KNOWLEDGE</h4>
+        <p>Wisdom and discovery shape every scholar's path.</p>
+      </div>
+      <div class="rgn-pillar-card">
+        <img class="rgn-pillar-icon" src="lumindor-pillar-celestial.webp" alt="Celestial Heritage">
+        <h4>CELESTIAL HERITAGE</h4>
+        <p>An ancient bond with the stars and the heavens above.</p>
+      </div>
+      <div class="rgn-pillar-card">
+        <img class="rgn-pillar-icon" src="lumindor-pillar-light.webp" alt="The Eternal Light">
+        <h4>THE ETERNAL LIGHT</h4>
+        <p>A sacred well whose light flows eternal, like water.</p>
+      </div>
+      <div class="rgn-pillar-card">
+        <img class="rgn-pillar-icon" src="lumindor-pillar-dawn.webp" alt="The First Dawn">
+        <h4>THE FIRST DAWN</h4>
+        <p>The origin of Lumindor, born beneath the First Dawn.</p>
+      </div>
     </div>
   </div>
 </section>
